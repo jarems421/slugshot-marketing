@@ -303,6 +303,34 @@
         ],
         "style": "loud, breathless, hyped young guy who just ran in, enthusiastic"
       }
+    },
+    "POTENTIAL": {
+      "actor": "potential_man",
+      "caption": "#8fb4ff",
+      "status": "draft (2026-11-28, Potential Man parody; owner to judge by ear)",
+      "gender": "male",
+      "persona": "Parody of the 'Potential Man' anime meme: calm, low, edgy, smug; all talk, no feats.",
+      "gemini": {
+        "voice": "Enceladus",
+        "pitch": -1.5,
+        "shared_delivery": false,
+        "style": "A calm, low, cool anime rival. Quiet, unbothered, a little breathy and smug, speaks slowly like he is too powerful to raise his voice. Deadpan, half-asleep confidence. Never shouts.",
+        "note": "sound-alike direction for the anime archetype; no cloning or samples of any real voice actor"
+      }
+    },
+    "GOATKU": {
+      "actor": "goat_ku",
+      "caption": "#ffb347",
+      "status": "draft (2026-11-28, Goat Ku parody; owner to judge by ear)",
+      "gender": "male",
+      "persona": "Parody of a cheerful shonen hero: bright, raspy, naive, always excited to fight a strong guy.",
+      "gemini": {
+        "voice": "Achird",
+        "pitch": 2.5,
+        "shared_delivery": false,
+        "style": "A bright, raspy, cheerful young anime hero. Big friendly energy, a little nasal and scratchy, naive and excited, like every fight is a fun game. Loud and warm, grinning while he talks.",
+        "note": "sound-alike direction for the anime archetype; no cloning or samples of any real voice actor"
+      }
     }
   },
   "gemini_delivery": "TikTok storytime performance: animated and emotionally committed, real pitch and pace changes, punchy stress on the key word, reacting as if it is happening right now; never a flat read"

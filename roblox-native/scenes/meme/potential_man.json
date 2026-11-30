@@ -1,0 +1,2582 @@
+{
+ "id": "potential_man",
+ "note": "video 1, 2026-11-28 batch: Potential Man meme parody (owner's idea and beats); summit -> plaza -> grove -> duel over the whirlpool",
+ "hero_shots": false,
+ "hero_shots_why": "filmed before hero shots (2026-11-30); set true to re-film its shots as hero shots",
+ "format": "vertical",
+ "truth": {
+  "mode": "staged_fiction",
+  "source": "staged_runtime",
+  "gameplay_mechanics": "fictional",
+  "match_outcome": "n/a",
+  "label": "Fictional story"
+ },
+ "dialogue": "out/dialogue/potential-man/dialogue.json",
+ "set": {
+  "kind": "place",
+  "origin": [
+   19,
+   0,
+   20
+  ],
+  "yaw": 0
+ },
+ "marks": {
+  "pk": [
+   117.9,
+   11.45,
+   -20,
+   90
+  ],
+  "mesa": [
+   129,
+   0,
+   -20,
+   0
+  ],
+  "pi": [
+   -12,
+   0,
+   -19,
+   225
+  ],
+  "kid": [
+   -4,
+   0,
+   -19,
+   90
+  ],
+  "kid_look": [
+   -12,
+   1.8,
+   -19,
+   0
+  ],
+  "pm_chest_i": [
+   -12,
+   1.9,
+   -19,
+   0
+  ],
+  "pm_down": [
+   -14.6,
+   0,
+   -19,
+   -90
+  ],
+  "pd": [
+   -46,
+   0,
+   -44,
+   -90
+  ],
+  "pd_chest": [
+   -46,
+   1.9,
+   -44,
+   0
+  ],
+  "gk": [
+   -32,
+   0,
+   -44,
+   90
+  ],
+  "gk_sky": [
+   -32,
+   48,
+   -44,
+   90
+  ],
+  "duel_c": [
+   -39,
+   0,
+   -44,
+   0
+  ],
+  "fly_end": [
+   -87,
+   -55.2,
+   -47,
+   -90
+  ],
+  "gk_edge": [
+   -51.5,
+   0,
+   -45,
+   -90
+  ],
+  "gk_push": [
+   102.5,
+   0.5,
+   -6.5,
+   -90
+  ],
+  "gk_run_a": [
+   84,
+   1,
+   1,
+   -90
+  ],
+  "gk_run_b": [
+   101.5,
+   0.5,
+   -4.5,
+   -90
+  ],
+  "gk_flop": [
+   103.8,
+   0.5,
+   -5.2,
+   0
+  ],
+  "gk_hidden": [
+   99,
+   0.6,
+   10,
+   0
+  ],
+  "shadow_hide": [
+   -23,
+   -60,
+   -32,
+   225
+  ],
+  "shadow_intro": [
+   -20,
+   0,
+   -28,
+   225
+  ],
+  "shadow_low": [
+   -54,
+   -70,
+   -44,
+   -90
+  ],
+  "shadow_up": [
+   -54,
+   -3,
+   -44,
+   -90
+  ],
+  "ram_hide": [
+   -27.0,
+   -60,
+   -48.5,
+   0
+  ],
+  "ram_grin": [
+   -51.2,
+   0,
+   -47.5,
+   200
+  ],
+  "away": [
+   11,
+   1.8,
+   -12,
+   0
+  ],
+  "lens_i": [
+   1,
+   2.5,
+   -6,
+   0
+  ],
+  "ring_kai": [
+   -30.57,
+   0,
+   -36.93,
+   50.0
+  ],
+  "home_kai": [
+   -40.8,
+   0,
+   -30.6,
+   0
+  ],
+  "ring_raf": [
+   -28.51,
+   0,
+   -40.69,
+   72.5
+  ],
+  "home_raf": [
+   -34.5,
+   0,
+   -27.0,
+   47
+  ],
+  "ring_mira": [
+   -28.04,
+   0,
+   -44.96,
+   95.0
+  ],
+  "home_mira": [
+   -29,
+   0,
+   -32,
+   94
+  ],
+  "ring_juno": [
+   -29.24,
+   0,
+   -49.08,
+   117.5
+  ],
+  "home_juno": [
+   -23,
+   0,
+   -27,
+   141
+  ],
+  "ring_nova": [
+   -33.4,
+   0,
+   -52.4,
+   140.0
+  ],
+  "home_nova": [
+   -44,
+   0,
+   -24,
+   188
+  ],
+  "ring_egg_gojo": [
+   -35.69,
+   0,
+   -54.49,
+   162.5
+  ],
+  "home_egg_gojo": [
+   -31.0,
+   0,
+   -19.0,
+   235
+  ],
+  "ring_egg_sukuna": [
+   -39.96,
+   0,
+   -54.96,
+   -175.0
+  ],
+  "home_egg_sukuna": [
+   -24,
+   0,
+   -35,
+   282
+  ],
+  "ring_egg_vegeta": [
+   -43.0,
+   0,
+   -55.5,
+   -152.5
+  ],
+  "home_egg_vegeta": [
+   -37,
+   0,
+   -35,
+   329
+  ],
+  "ring_dex": [
+   -47.4,
+   0,
+   -54.1,
+   -130.0
+  ],
+  "walk_kai": [
+   -31.5,
+   0,
+   -25.9,
+   0
+  ],
+  "walk_raf": [
+   -42.8,
+   0,
+   -31.6,
+   0
+  ],
+  "walk_juno": [
+   -33,
+   0,
+   -34,
+   0
+  ],
+  "walk_nova": [
+   -25,
+   0,
+   -23,
+   0
+  ],
+  "home_dex_n": [
+   -20,
+   0,
+   -32,
+   200
+  ]
+ },
+ "actors": {
+  "potential_man": {
+   "kind": "human",
+   "human": "potential_man",
+   "mark": "pk",
+   "auto_look": false,
+   "ground": false
+  },
+  "mesa": {
+   "kind": "clone",
+   "asset": "Workspace.HubArt.hub-rock",
+   "mark": "mesa",
+   "scale": 0.3,
+   "ground": false,
+   "outline": false
+  },
+  "goat_ku": {
+   "kind": "human",
+   "human": "goat_ku",
+   "mark": "gk_push",
+   "blaster": false,
+   "loaded": "Rammstone"
+  },
+  "dex": {
+   "kind": "human",
+   "human": "dex",
+   "mark": "kid",
+   "blaster": true,
+   "loaded": "Floppy",
+   "auto_look": false
+  },
+  "shadow": {
+   "kind": "slug",
+   "species": "Inferno",
+   "mark": "shadow_hide",
+   "scale": 4.2,
+   "silhouette": true,
+   "ground": false,
+   "auto_look": false,
+   "fill": 0,
+   "wheel": {
+    "turns": [
+     71.36
+    ],
+    "above": 0.08
+   }
+  },
+  "rammstone": {
+   "kind": "slug",
+   "species": "Rammstone",
+   "mark": "ram_hide",
+   "scale": 0.9,
+   "ground": false,
+   "auto_look": false
+  },
+  "kai": {
+   "kind": "human",
+   "human": "kai",
+   "mark": "home_kai",
+   "phase": 0.0,
+   "auto_look": false
+  },
+  "raf": {
+   "kind": "human",
+   "human": "raf",
+   "mark": "home_raf",
+   "phase": 0.7,
+   "auto_look": false
+  },
+  "mira": {
+   "kind": "human",
+   "human": "mira",
+   "mark": "home_mira",
+   "phase": 1.4,
+   "auto_look": false
+  },
+  "juno": {
+   "kind": "human",
+   "human": "juno",
+   "mark": "home_juno",
+   "phase": 2.1,
+   "auto_look": false
+  },
+  "nova": {
+   "kind": "human",
+   "human": "nova",
+   "mark": "home_nova",
+   "phase": 2.8,
+   "auto_look": false
+  },
+  "egg_gojo": {
+   "kind": "human",
+   "human": "egg_gojo",
+   "mark": "home_egg_gojo",
+   "phase": 3.5,
+   "auto_look": false
+  },
+  "egg_sukuna": {
+   "kind": "human",
+   "human": "egg_sukuna",
+   "mark": "home_egg_sukuna",
+   "phase": 4.2,
+   "auto_look": false
+  },
+  "egg_vegeta": {
+   "kind": "human",
+   "human": "egg_vegeta",
+   "mark": "home_egg_vegeta",
+   "phase": 4.9,
+   "auto_look": false
+  }
+ },
+ "ambient": {
+  "seed": 28,
+  "clear": [
+   "pi",
+   "kid",
+   "pd",
+   "gk",
+   "duel_c"
+  ],
+  "clear_radius": 4,
+  "groups": [
+   {
+    "zone": [
+     -15,
+     -42,
+     5,
+     -28
+    ],
+    "people": 0,
+    "slugs": 4,
+    "activities": [
+     "stroll"
+    ]
+   },
+   {
+    "zone": [
+     -6,
+     -38,
+     6,
+     -26
+    ],
+    "people": 2,
+    "slugs": 1,
+    "activities": [
+     "show_off"
+    ],
+    "until": "L17.end"
+   }
+  ]
+ },
+ "slowmo": [
+  {
+   "from": 73.63,
+   "until": 74.3,
+   "rate": 0.25,
+   "ramp": 0.06
+  }
+ ],
+ "shots": [
+  {
+   "preset": "close_up",
+   "until": "L3.start",
+   "target": "potential_man",
+   "size": 7,
+   "side": 11,
+   "eye": -1.5,
+   "headroom": 0.6,
+   "fov": 60
+  },
+  {
+   "preset": "orbit_reveal",
+   "until": "L3.end+0.2",
+   "target": "potential_man",
+   "radius": 11,
+   "height": -1.0,
+   "from": -55,
+   "to": 15,
+   "fov": 50
+  },
+  {
+   "preset": "wide",
+   "until": "L4.end+0.2",
+   "target": "potential_man",
+   "size": 5.2,
+   "side": 8,
+   "fov": 46
+  },
+  {
+   "preset": "medium",
+   "until": "L5.end+0.2",
+   "target": "potential_man",
+   "size": 2.2,
+   "side": 6,
+   "fov": 40
+  },
+  {
+   "preset": "medium",
+   "until": "L6.start+2.25",
+   "target": "potential_man",
+   "size": 2.6,
+   "side": 32,
+   "fov": 40
+  },
+  {
+   "preset": "push_in",
+   "until": "L6.end+0.2",
+   "target": "shadow",
+   "from_size": 1.7,
+   "size": 1.15,
+   "side": 0,
+   "eye": -0.35,
+   "headroom": 0.05,
+   "fov": 46
+  },
+  {
+   "preset": "close_up",
+   "until": "L7.end+0.2",
+   "target": "potential_man",
+   "size": 1.6,
+   "side": 16,
+   "fov": 36
+  },
+  {
+   "preset": "wide",
+   "until": "L8.end+0.2",
+   "target": "mira",
+   "size": 4.2,
+   "side": 20,
+   "fov": 44
+  },
+  {
+   "preset": "over_shoulder",
+   "until": "L9.end+0.25",
+   "from": "potential_man",
+   "target": "dex",
+   "shoulder": 1,
+   "back": 2.4,
+   "offset": 1.3,
+   "eye": 0.35,
+   "fov": 50
+  },
+  {
+   "preset": "medium",
+   "until": "L10.end+0.25",
+   "target": "potential_man",
+   "size": 3.0,
+   "side": 35,
+   "fov": 42
+  },
+  {
+   "preset": "close_up",
+   "until": "L11.end+0.25",
+   "target": "potential_man",
+   "size": 1.6,
+   "side": -80,
+   "eye": 0.4,
+   "fov": 38
+  },
+  {
+   "preset": "wide",
+   "until": "L12.end+0.2",
+   "target": "raf",
+   "size": 4.0,
+   "side": -15,
+   "fov": 44
+  },
+  {
+   "preset": "medium",
+   "until": "L13.end+0.25",
+   "target": "potential_man",
+   "size": 2.4,
+   "side": 24,
+   "fov": 40
+  },
+  {
+   "preset": "split",
+   "until": "L14.end+0.25",
+   "views": [
+    {
+     "preset": "medium",
+     "target": "potential_man",
+     "size": 2.6,
+     "side": 20,
+     "fov": 40
+    },
+    {
+     "preset": "medium",
+     "target": "goat_ku",
+     "size": 2.8,
+     "side": 60,
+     "eye": 0.8,
+     "headroom": 0.5,
+     "fov": 42
+    }
+   ]
+  },
+  {
+   "preset": "close_up",
+   "until": "L15.start+2.95",
+   "target": "potential_man",
+   "size": 6,
+   "side": -18,
+   "eye": -1.3,
+   "headroom": 0.5,
+   "fov": 58
+  },
+  {
+   "preset": "close_up",
+   "until": "L15.end+0.25",
+   "target": "potential_man",
+   "size": 1.5,
+   "side": 12,
+   "fov": 34
+  },
+  {
+   "preset": "follow",
+   "until": "L16.start+3.05",
+   "target": "goat_ku",
+   "offset": [
+    11,
+    4,
+    5
+   ],
+   "look": [
+    0,
+    0.6,
+    -2
+   ],
+   "fov": 50
+  },
+  {
+   "preset": "medium",
+   "until": "L16.end+0.25",
+   "target": "goat_ku",
+   "size": 2.8,
+   "side": 60,
+   "eye": 0.5,
+   "fov": 44
+  },
+  {
+   "preset": "push_in",
+   "until": "L17.end+0.25",
+   "target": "potential_man",
+   "from_size": 2.0,
+   "size": 1.3,
+   "side": -10,
+   "fov": 34
+  },
+  {
+   "preset": "wide",
+   "until": "L18.end+0.25",
+   "target": "potential_man",
+   "size": 4.5,
+   "side": 180,
+   "eye": 0.4,
+   "fov": 50
+  },
+  {
+   "preset": "medium",
+   "until": "L19.end+0.25",
+   "target": "goat_ku",
+   "size": 2.4,
+   "side": 30,
+   "fov": 40
+  },
+  {
+   "preset": "wide",
+   "until": "L20.end+0.25",
+   "target": "goat_ku",
+   "size": 9,
+   "side": -20,
+   "eye": 1.2,
+   "fov": 50
+  },
+  {
+   "preset": "close_up",
+   "until": "L21.start+3.4",
+   "target": "potential_man",
+   "size": 1.8,
+   "side": 28,
+   "fov": 36
+  },
+  {
+   "preset": "push_in",
+   "until": "L21.end+0.2",
+   "target": "potential_man",
+   "from_size": 3.2,
+   "size": 1.7,
+   "side": 20,
+   "eye": -0.25,
+   "fov": 38
+  },
+  {
+   "preset": "over_shoulder",
+   "until": "L22.end+0.2",
+   "from": "goat_ku",
+   "target": "potential_man",
+   "shoulder": 1,
+   "back": 2.8,
+   "offset": 1.7,
+   "eye": 0.3,
+   "fov": 52
+  },
+  {
+   "preset": "medium",
+   "until": "L23.end+0.1",
+   "target": "goat_ku",
+   "size": 2.4,
+   "side": 35,
+   "fov": 42
+  },
+  {
+   "preset": "over_shoulder",
+   "until": 74.7,
+   "from": "goat_ku",
+   "target": "potential_man",
+   "shoulder": 1,
+   "back": 3.5,
+   "offset": 1.4,
+   "eye": 0.4,
+   "fov": 55,
+   "shake": 0.2
+  },
+  {
+   "preset": "static_wide",
+   "until": 76.2,
+   "target": "fly_end",
+   "distance": 29,
+   "height": 50,
+   "fov": 52
+  },
+  {
+   "preset": "close_up",
+   "until": "L24.end+0.2",
+   "target": "potential_man",
+   "size": 2.2,
+   "side": 0,
+   "eye": 0.8,
+   "fov": 40
+  },
+  {
+   "preset": "close_up",
+   "until": "L25.end+0.3",
+   "target": "goat_ku",
+   "size": 3.0,
+   "side": -15,
+   "eye": -0.45,
+   "fov": 42
+  },
+  {
+   "preset": "wide",
+   "until": "L26.start+1.95",
+   "target": "goat_ku",
+   "size": 6,
+   "side": 40,
+   "eye": 0.5,
+   "fov": 50
+  },
+  {
+   "preset": "close_up",
+   "until": "L26.end+1.2",
+   "target": "potential_man",
+   "size": 1.8,
+   "side": 8,
+   "eye": 0.6,
+   "fov": 36
+  }
+ ],
+ "timeline": [
+  {
+   "time": 0.0,
+   "actor": "potential_man",
+   "action": "gesture",
+   "move": "sit",
+   "duration": 7.4
+  },
+  {
+   "time": 0.0,
+   "actor": "potential_man",
+   "action": "gesture",
+   "move": "arms_crossed",
+   "duration": 7.4
+  },
+  {
+   "time": 0.0,
+   "actor": "potential_man",
+   "action": "express",
+   "set": {
+    "squint": 2.0,
+    "smirk": 0.7
+   },
+   "ease": 0.05
+  },
+  {
+   "time": "L3.end+0.130",
+   "actor": "potential_man",
+   "action": "move_to",
+   "mark": "pi",
+   "duration": 0.02
+  },
+  {
+   "time": "L3.end+0.130",
+   "actor": "potential_man",
+   "action": "express",
+   "set": {
+    "squint": 0.45,
+    "smirk": 0.7
+   },
+   "ease": 0.02
+  },
+  {
+   "time": "L4.start",
+   "actor": "potential_man",
+   "action": "gesture",
+   "move": "arms_crossed",
+   "duration": 6.0
+  },
+  {
+   "time": "L4.start+0.2",
+   "actor": "kai",
+   "action": "move_to",
+   "mark": "walk_kai"
+  },
+  {
+   "time": "L4.start+0.6",
+   "actor": "raf",
+   "action": "move_to",
+   "mark": "walk_raf"
+  },
+  {
+   "time": "L4.start+1.0",
+   "actor": "juno",
+   "action": "move_to",
+   "mark": "walk_juno"
+  },
+  {
+   "time": "L4.start+1.4",
+   "actor": "nova",
+   "action": "move_to",
+   "mark": "walk_nova"
+  },
+  {
+   "time": "L5.start-0.2",
+   "actor": "potential_man",
+   "action": "look",
+   "target": "lens_i"
+  },
+  {
+   "time": "L5.start",
+   "actor": "potential_man",
+   "action": "express",
+   "set": {
+    "squint": 2.0,
+    "smirk": 0.9
+   },
+   "ease": 0.2
+  },
+  {
+   "time": "L6.start",
+   "actor": "potential_man",
+   "action": "express",
+   "set": {
+    "squint": 0.5,
+    "smirk": 0.6
+   },
+   "ease": 0.3
+  },
+  {
+   "time": "L6.start+2.180",
+   "actor": "shadow",
+   "action": "move_to",
+   "mark": "shadow_intro",
+   "duration": 0.02
+  },
+  {
+   "time": "L6.end+0.130",
+   "actor": "shadow",
+   "action": "move_to",
+   "mark": "shadow_hide",
+   "duration": 0.02
+  },
+  {
+   "time": "L7.start",
+   "actor": "potential_man",
+   "action": "gesture",
+   "move": "hand_sign",
+   "duration": 3.2
+  },
+  {
+   "time": "L7.start",
+   "actor": "potential_man",
+   "action": "express",
+   "set": {
+    "squint": 0.8,
+    "smirk": 0.4,
+    "angry": 0.3
+   },
+   "ease": 0.3
+  },
+  {
+   "time": "L7.start",
+   "actor": "potential_man",
+   "action": "look",
+   "target": "lens_i"
+  },
+  {
+   "time": "L8.start-0.6",
+   "actor": "kai",
+   "action": "face",
+   "target": "pi",
+   "duration": 0.5
+  },
+  {
+   "time": "L8.start-0.1",
+   "actor": "kai",
+   "action": "look",
+   "target": "potential_man"
+  },
+  {
+   "time": "L8.start-0.6",
+   "actor": "raf",
+   "action": "face",
+   "target": "pi",
+   "duration": 0.5
+  },
+  {
+   "time": "L8.start-0.1",
+   "actor": "raf",
+   "action": "look",
+   "target": "potential_man"
+  },
+  {
+   "time": "L8.start-0.6",
+   "actor": "mira",
+   "action": "face",
+   "target": "pi",
+   "duration": 0.5
+  },
+  {
+   "time": "L8.start-0.1",
+   "actor": "mira",
+   "action": "look",
+   "target": "potential_man"
+  },
+  {
+   "time": "L8.start-0.6",
+   "actor": "juno",
+   "action": "face",
+   "target": "pi",
+   "duration": 0.5
+  },
+  {
+   "time": "L8.start-0.1",
+   "actor": "juno",
+   "action": "look",
+   "target": "potential_man"
+  },
+  {
+   "time": "L8.start+0.9",
+   "actor": "mira",
+   "action": "gesture",
+   "move": "shrug",
+   "duration": 1.4
+  },
+  {
+   "time": "L8.start+1.0",
+   "actor": "raf",
+   "action": "gesture",
+   "move": "head_shake",
+   "duration": 1.4
+  },
+  {
+   "time": "L8.start+1.1",
+   "actor": "kai",
+   "action": "gesture",
+   "move": "shrug",
+   "duration": 1.4
+  },
+  {
+   "time": "L8.start+1.2",
+   "actor": "juno",
+   "action": "gesture",
+   "move": "tilt",
+   "duration": 1.4
+  },
+  {
+   "time": "L8.end+0.130",
+   "actor": "potential_man",
+   "action": "face",
+   "target": "kid",
+   "duration": 0.02
+  },
+  {
+   "time": "L8.end+0.130",
+   "actor": "potential_man",
+   "action": "look",
+   "target": "kid_look"
+  },
+  {
+   "time": "L9.start+0.2",
+   "actor": "dex",
+   "action": "aim",
+   "target": "pm_chest_i",
+   "duration": 1.2
+  },
+  {
+   "time": "L9.start+0.95",
+   "actor": "dex",
+   "action": "shoot",
+   "slug": "Floppy",
+   "target": "pm_chest_i",
+   "speed": 5.5
+  },
+  {
+   "time": "L10.start+0.05",
+   "actor": "potential_man",
+   "action": "gesture",
+   "move": "flinch",
+   "weight": 0.5
+  },
+  {
+   "time": "L10.start+0.1",
+   "actor": "potential_man",
+   "action": "express",
+   "set": {
+    "react": 0.6,
+    "smirk": 0
+   },
+   "ease": 0.1
+  },
+  {
+   "time": "L10.start+1.35",
+   "actor": "potential_man",
+   "action": "move_to",
+   "mark": "pm_down",
+   "gait": "fly",
+   "duration": 0.5,
+   "arc": 0.6,
+   "tumble": 86
+  },
+  {
+   "time": "L10.start+1.35",
+   "actor": "potential_man",
+   "action": "gesture",
+   "move": "hands_up",
+   "weight": 0.8,
+   "duration": 0.5
+  },
+  {
+   "time": "L11.start-0.2",
+   "actor": "potential_man",
+   "action": "express",
+   "set": {
+    "react": 0,
+    "squint": 0.5,
+    "smirk": 0.8
+   },
+   "ease": 0.3
+  },
+  {
+   "time": "L11.end+0.180",
+   "actor": "potential_man",
+   "action": "move_to",
+   "mark": "pi",
+   "duration": 0.02
+  },
+  {
+   "time": "L12.start",
+   "actor": "mira",
+   "action": "gesture",
+   "move": "facepalm",
+   "duration": 1.6
+  },
+  {
+   "time": "L12.start+0.15",
+   "actor": "raf",
+   "action": "gesture",
+   "move": "disagree",
+   "duration": 1.5
+  },
+  {
+   "time": "L12.start+0.3",
+   "actor": "kai",
+   "action": "gesture",
+   "move": "head_shake",
+   "duration": 1.5
+  },
+  {
+   "time": "L12.start+0.2",
+   "actor": "juno",
+   "action": "express",
+   "set": {
+    "squint": 0.8,
+    "smirk": 0
+   },
+   "ease": 0.2
+  },
+  {
+   "time": "L13.start-0.1",
+   "actor": "potential_man",
+   "action": "gesture",
+   "move": "hands_pockets",
+   "duration": 3.8
+  },
+  {
+   "time": "L13.start",
+   "actor": "potential_man",
+   "action": "look",
+   "target": "away"
+  },
+  {
+   "time": "L13.start",
+   "actor": "potential_man",
+   "action": "express",
+   "set": {
+    "squint": 0.6,
+    "smirk": 1.0
+   },
+   "ease": 0.3
+  },
+  {
+   "time": "L13.end+0.180",
+   "actor": "potential_man",
+   "action": "move_to",
+   "mark": "pk",
+   "duration": 0.02
+  },
+  {
+   "time": "L13.end+0.180",
+   "actor": "potential_man",
+   "action": "express",
+   "set": {
+    "squint": 2.0,
+    "smirk": 0.7
+   },
+   "ease": 0.02
+  },
+  {
+   "time": "L13.end+0.180",
+   "actor": "potential_man",
+   "action": "look",
+   "target": "none"
+  },
+  {
+   "time": "L13.end+0.180",
+   "actor": "potential_man",
+   "action": "gesture",
+   "move": "sit",
+   "duration": 16
+  },
+  {
+   "time": "L13.end+0.180",
+   "actor": "potential_man",
+   "action": "gesture",
+   "move": "arms_crossed",
+   "duration": 16
+  },
+  {
+   "time": "L14.start-0.4",
+   "actor": "goat_ku",
+   "action": "gesture",
+   "move": "pushup",
+   "duration": 5.0
+  },
+  {
+   "time": "L14.start-0.4",
+   "actor": "goat_ku",
+   "action": "express",
+   "set": {
+    "angry": 0.4,
+    "smile": 0.2
+   },
+   "ease": 0.2
+  },
+  {
+   "time": "L15.end+0.180",
+   "actor": "goat_ku",
+   "action": "move_to",
+   "mark": "gk_run_a",
+   "duration": 0.02
+  },
+  {
+   "time": "L16.start",
+   "actor": "goat_ku",
+   "action": "move_to",
+   "mark": "gk_run_b",
+   "gait": "run",
+   "speed": 8.5
+  },
+  {
+   "time": "L16.start",
+   "actor": "goat_ku",
+   "action": "express",
+   "set": {
+    "angry": 0.5,
+    "smile": 0.4,
+    "open": 0.4
+   },
+   "ease": 0.2
+  },
+  {
+   "time": "L16.start+3.15",
+   "actor": "goat_ku",
+   "action": "move_to",
+   "mark": "gk_flop",
+   "gait": "fly",
+   "duration": 0.45,
+   "arc": 0.5,
+   "tumble": -84
+  },
+  {
+   "time": "L16.start+3.6",
+   "actor": "goat_ku",
+   "action": "express",
+   "set": {
+    "squint": 2.0,
+    "angry": 0,
+    "open": 0.6
+   },
+   "ease": 0.2
+  },
+  {
+   "time": "L17.start+0.8",
+   "actor": "potential_man",
+   "action": "express",
+   "set": {
+    "smirk": 1.0,
+    "smile": 0.5
+   },
+   "ease": 0.8
+  },
+  {
+   "time": "L17.end+0.180",
+   "actor": "potential_man",
+   "action": "move_to",
+   "mark": "pd",
+   "duration": 0.02
+  },
+  {
+   "time": "L17.end+0.180",
+   "actor": "goat_ku",
+   "action": "move_to",
+   "mark": "gk_sky",
+   "duration": 0.02
+  },
+  {
+   "time": "L17.end+0.180",
+   "actor": "potential_man",
+   "action": "express",
+   "set": {
+    "squint": 0.5,
+    "smirk": 0.6,
+    "smile": 0
+   },
+   "ease": 0.02
+  },
+  {
+   "time": "L17.end+0.180",
+   "actor": "potential_man",
+   "action": "look",
+   "target": "none"
+  },
+  {
+   "time": "L17.end+0.180",
+   "actor": "goat_ku",
+   "action": "express",
+   "set": {
+    "squint": 0,
+    "open": 0,
+    "smile": 0.8,
+    "angry": 0
+   },
+   "ease": 0.02
+  },
+  {
+   "time": "L17.end+0.180",
+   "actor": "kai",
+   "action": "move_to",
+   "mark": "home_kai",
+   "duration": 0.02
+  },
+  {
+   "time": "L17.end+0.180",
+   "actor": "raf",
+   "action": "move_to",
+   "mark": "home_raf",
+   "duration": 0.02
+  },
+  {
+   "time": "L17.end+0.180",
+   "actor": "mira",
+   "action": "move_to",
+   "mark": "home_mira",
+   "duration": 0.02
+  },
+  {
+   "time": "L17.end+0.180",
+   "actor": "juno",
+   "action": "move_to",
+   "mark": "home_juno",
+   "duration": 0.02
+  },
+  {
+   "time": "L17.end+0.180",
+   "actor": "nova",
+   "action": "move_to",
+   "mark": "home_nova",
+   "duration": 0.02
+  },
+  {
+   "time": "L17.end+0.180",
+   "actor": "egg_gojo",
+   "action": "move_to",
+   "mark": "home_egg_gojo",
+   "duration": 0.02
+  },
+  {
+   "time": "L17.end+0.180",
+   "actor": "egg_sukuna",
+   "action": "move_to",
+   "mark": "home_egg_sukuna",
+   "duration": 0.02
+  },
+  {
+   "time": "L17.end+0.180",
+   "actor": "egg_vegeta",
+   "action": "move_to",
+   "mark": "home_egg_vegeta",
+   "duration": 0.02
+  },
+  {
+   "time": "L17.end+0.180",
+   "actor": "dex",
+   "action": "move_to",
+   "mark": "home_dex_n",
+   "duration": 0.02
+  },
+  {
+   "time": "L18.start+1.25",
+   "actor": "goat_ku",
+   "action": "move_to",
+   "mark": "gk",
+   "gait": "fly",
+   "duration": 0.42,
+   "arc": 0
+  },
+  {
+   "time": "L18.start+1.67",
+   "actor": "goat_ku",
+   "action": "gesture",
+   "move": "land",
+   "weight": 1.0
+  },
+  {
+   "time": "L18.start+1.0",
+   "actor": "potential_man",
+   "action": "look",
+   "target": "gk_sky"
+  },
+  {
+   "time": "L18.start+1.7",
+   "actor": "potential_man",
+   "action": "look",
+   "target": "goat_ku"
+  },
+  {
+   "time": "L18.start+1.750",
+   "actor": "kai",
+   "action": "look",
+   "target": "goat_ku"
+  },
+  {
+   "time": "L18.start+1.750",
+   "actor": "kai",
+   "action": "gesture",
+   "move": "disbelief"
+  },
+  {
+   "time": "L18.start+1.750",
+   "actor": "kai",
+   "action": "express",
+   "set": {
+    "open": 0.8,
+    "smile": 0
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L18.start+1.800",
+   "actor": "raf",
+   "action": "look",
+   "target": "goat_ku"
+  },
+  {
+   "time": "L18.start+1.800",
+   "actor": "raf",
+   "action": "gesture",
+   "move": "disbelief"
+  },
+  {
+   "time": "L18.start+1.800",
+   "actor": "raf",
+   "action": "express",
+   "set": {
+    "open": 0.8,
+    "smile": 0
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L18.start+1.850",
+   "actor": "mira",
+   "action": "look",
+   "target": "goat_ku"
+  },
+  {
+   "time": "L18.start+1.850",
+   "actor": "mira",
+   "action": "gesture",
+   "move": "disbelief"
+  },
+  {
+   "time": "L18.start+1.850",
+   "actor": "mira",
+   "action": "express",
+   "set": {
+    "open": 0.8,
+    "smile": 0
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L18.start+1.900",
+   "actor": "juno",
+   "action": "look",
+   "target": "goat_ku"
+  },
+  {
+   "time": "L18.start+1.900",
+   "actor": "juno",
+   "action": "gesture",
+   "move": "disbelief"
+  },
+  {
+   "time": "L18.start+1.900",
+   "actor": "juno",
+   "action": "express",
+   "set": {
+    "open": 0.8,
+    "smile": 0
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L18.start+1.950",
+   "actor": "nova",
+   "action": "look",
+   "target": "goat_ku"
+  },
+  {
+   "time": "L18.start+1.950",
+   "actor": "nova",
+   "action": "gesture",
+   "move": "disbelief"
+  },
+  {
+   "time": "L18.start+1.950",
+   "actor": "nova",
+   "action": "express",
+   "set": {
+    "open": 0.8,
+    "smile": 0
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L18.start+2.000",
+   "actor": "egg_gojo",
+   "action": "look",
+   "target": "goat_ku"
+  },
+  {
+   "time": "L18.start+2.000",
+   "actor": "egg_gojo",
+   "action": "gesture",
+   "move": "disbelief"
+  },
+  {
+   "time": "L18.start+2.000",
+   "actor": "egg_gojo",
+   "action": "express",
+   "set": {
+    "open": 0.8,
+    "smile": 0
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L18.start+2.050",
+   "actor": "egg_sukuna",
+   "action": "look",
+   "target": "goat_ku"
+  },
+  {
+   "time": "L18.start+2.050",
+   "actor": "egg_sukuna",
+   "action": "gesture",
+   "move": "disbelief"
+  },
+  {
+   "time": "L18.start+2.050",
+   "actor": "egg_sukuna",
+   "action": "express",
+   "set": {
+    "open": 0.8,
+    "smile": 0
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L18.start+2.100",
+   "actor": "egg_vegeta",
+   "action": "look",
+   "target": "goat_ku"
+  },
+  {
+   "time": "L18.start+2.100",
+   "actor": "egg_vegeta",
+   "action": "gesture",
+   "move": "disbelief"
+  },
+  {
+   "time": "L18.start+2.100",
+   "actor": "egg_vegeta",
+   "action": "express",
+   "set": {
+    "open": 0.8,
+    "smile": 0
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L18.start+2.150",
+   "actor": "dex",
+   "action": "look",
+   "target": "goat_ku"
+  },
+  {
+   "time": "L18.start+2.150",
+   "actor": "dex",
+   "action": "gesture",
+   "move": "disbelief"
+  },
+  {
+   "time": "L18.start+2.150",
+   "actor": "dex",
+   "action": "express",
+   "set": {
+    "open": 0.8,
+    "smile": 0
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L19.start",
+   "actor": "goat_ku",
+   "action": "gesture",
+   "move": "wave",
+   "mask": "upper",
+   "duration": 1.2
+  },
+  {
+   "time": "L19.start",
+   "actor": "goat_ku",
+   "action": "look",
+   "target": "potential_man"
+  },
+  {
+   "time": "L19.start",
+   "actor": "goat_ku",
+   "action": "express",
+   "set": {
+    "smile": 1.0,
+    "open": 0
+   },
+   "ease": 0.2
+  },
+  {
+   "time": "L19.start+2.1",
+   "actor": "goat_ku",
+   "action": "gesture",
+   "move": "cheer",
+   "duration": 1.0
+  },
+  {
+   "time": "L20.start-0.25",
+   "actor": "kai",
+   "action": "move_to",
+   "mark": "ring_kai",
+   "gait": "run"
+  },
+  {
+   "time": "L20.start+1.9",
+   "actor": "kai",
+   "action": "look",
+   "target": "duel_c"
+  },
+  {
+   "time": "L20.start-0.22",
+   "actor": "raf",
+   "action": "move_to",
+   "mark": "ring_raf",
+   "gait": "run"
+  },
+  {
+   "time": "L20.start+1.9",
+   "actor": "raf",
+   "action": "look",
+   "target": "duel_c"
+  },
+  {
+   "time": "L20.start-0.19",
+   "actor": "mira",
+   "action": "move_to",
+   "mark": "ring_mira",
+   "gait": "run"
+  },
+  {
+   "time": "L20.start+1.9",
+   "actor": "mira",
+   "action": "look",
+   "target": "duel_c"
+  },
+  {
+   "time": "L20.start-0.16",
+   "actor": "juno",
+   "action": "move_to",
+   "mark": "ring_juno",
+   "gait": "run"
+  },
+  {
+   "time": "L20.start+1.9",
+   "actor": "juno",
+   "action": "look",
+   "target": "duel_c"
+  },
+  {
+   "time": "L20.start-0.13",
+   "actor": "nova",
+   "action": "move_to",
+   "mark": "ring_nova",
+   "gait": "run"
+  },
+  {
+   "time": "L20.start+1.9",
+   "actor": "nova",
+   "action": "look",
+   "target": "duel_c"
+  },
+  {
+   "time": "L20.start-0.10",
+   "actor": "egg_gojo",
+   "action": "move_to",
+   "mark": "ring_egg_gojo",
+   "gait": "run"
+  },
+  {
+   "time": "L20.start+1.9",
+   "actor": "egg_gojo",
+   "action": "look",
+   "target": "duel_c"
+  },
+  {
+   "time": "L20.start-0.07",
+   "actor": "egg_sukuna",
+   "action": "move_to",
+   "mark": "ring_egg_sukuna",
+   "gait": "run"
+  },
+  {
+   "time": "L20.start+1.9",
+   "actor": "egg_sukuna",
+   "action": "look",
+   "target": "duel_c"
+  },
+  {
+   "time": "L20.start-0.04",
+   "actor": "egg_vegeta",
+   "action": "move_to",
+   "mark": "ring_egg_vegeta",
+   "gait": "run"
+  },
+  {
+   "time": "L20.start+1.9",
+   "actor": "egg_vegeta",
+   "action": "look",
+   "target": "duel_c"
+  },
+  {
+   "time": "L20.start-0.01",
+   "actor": "dex",
+   "action": "move_to",
+   "mark": "ring_dex",
+   "gait": "run"
+  },
+  {
+   "time": "L20.start+1.9",
+   "actor": "dex",
+   "action": "look",
+   "target": "duel_c"
+  },
+  {
+   "time": "L20.start+0.000",
+   "actor": "kai",
+   "action": "express",
+   "set": {
+    "open": 0.3,
+    "smile": 0.5
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L20.start+0.060",
+   "actor": "raf",
+   "action": "express",
+   "set": {
+    "open": 0.3,
+    "smile": 0.5
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L20.start+0.120",
+   "actor": "mira",
+   "action": "express",
+   "set": {
+    "open": 0.3,
+    "smile": 0.5
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L20.start+0.180",
+   "actor": "juno",
+   "action": "express",
+   "set": {
+    "open": 0.3,
+    "smile": 0.5
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L20.start+0.240",
+   "actor": "nova",
+   "action": "express",
+   "set": {
+    "open": 0.3,
+    "smile": 0.5
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L20.start+0.300",
+   "actor": "egg_gojo",
+   "action": "express",
+   "set": {
+    "open": 0.3,
+    "smile": 0.5
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L20.start+0.360",
+   "actor": "egg_sukuna",
+   "action": "express",
+   "set": {
+    "open": 0.3,
+    "smile": 0.5
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L20.start+0.420",
+   "actor": "egg_vegeta",
+   "action": "express",
+   "set": {
+    "open": 0.3,
+    "smile": 0.5
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L20.start+0.480",
+   "actor": "dex",
+   "action": "express",
+   "set": {
+    "open": 0.3,
+    "smile": 0.5
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L21.start",
+   "actor": "potential_man",
+   "action": "look",
+   "target": "goat_ku"
+  },
+  {
+   "time": "L21.start",
+   "actor": "potential_man",
+   "action": "express",
+   "set": {
+    "squint": 0.6,
+    "smirk": 1.0
+   },
+   "ease": 0.3
+  },
+  {
+   "time": "L21.start+3.45",
+   "actor": "potential_man",
+   "action": "gesture",
+   "move": "hand_sign",
+   "duration": 8.4
+  },
+  {
+   "time": "L21.start+3.5",
+   "actor": "potential_man",
+   "action": "express",
+   "set": {
+    "angry": 0.4,
+    "squint": 1.0
+   },
+   "ease": 0.4
+  },
+  {
+   "time": "L21.start+0.5",
+   "actor": "goat_ku",
+   "action": "equip"
+  },
+  {
+   "time": "L21.start+0.5",
+   "actor": "goat_ku",
+   "action": "look",
+   "target": "potential_man"
+  },
+  {
+   "time": "L21.end+0.130",
+   "actor": "shadow",
+   "action": "move_to",
+   "mark": "shadow_low",
+   "duration": 0.02
+  },
+  {
+   "time": "L22.start",
+   "actor": "shadow",
+   "action": "move_to",
+   "mark": "shadow_up",
+   "duration": 1.4
+  },
+  {
+   "time": "L22.start+0.400",
+   "actor": "kai",
+   "action": "look",
+   "target": "shadow"
+  },
+  {
+   "time": "L22.start+0.400",
+   "actor": "kai",
+   "action": "gesture",
+   "move": "cower"
+  },
+  {
+   "time": "L22.start+0.400",
+   "actor": "kai",
+   "action": "express",
+   "set": {
+    "open": 0.7,
+    "smile": 0
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L22.start+0.460",
+   "actor": "raf",
+   "action": "look",
+   "target": "shadow"
+  },
+  {
+   "time": "L22.start+0.460",
+   "actor": "raf",
+   "action": "gesture",
+   "move": "cower"
+  },
+  {
+   "time": "L22.start+0.460",
+   "actor": "raf",
+   "action": "express",
+   "set": {
+    "open": 0.7,
+    "smile": 0
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L22.start+0.520",
+   "actor": "mira",
+   "action": "look",
+   "target": "shadow"
+  },
+  {
+   "time": "L22.start+0.520",
+   "actor": "mira",
+   "action": "gesture",
+   "move": "cower"
+  },
+  {
+   "time": "L22.start+0.520",
+   "actor": "mira",
+   "action": "express",
+   "set": {
+    "open": 0.7,
+    "smile": 0
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L22.start+0.580",
+   "actor": "juno",
+   "action": "look",
+   "target": "shadow"
+  },
+  {
+   "time": "L22.start+0.580",
+   "actor": "juno",
+   "action": "gesture",
+   "move": "cower"
+  },
+  {
+   "time": "L22.start+0.580",
+   "actor": "juno",
+   "action": "express",
+   "set": {
+    "open": 0.7,
+    "smile": 0
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L22.start+0.640",
+   "actor": "nova",
+   "action": "look",
+   "target": "shadow"
+  },
+  {
+   "time": "L22.start+0.640",
+   "actor": "nova",
+   "action": "gesture",
+   "move": "cower"
+  },
+  {
+   "time": "L22.start+0.640",
+   "actor": "nova",
+   "action": "express",
+   "set": {
+    "open": 0.7,
+    "smile": 0
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L22.start+0.700",
+   "actor": "egg_gojo",
+   "action": "look",
+   "target": "shadow"
+  },
+  {
+   "time": "L22.start+0.700",
+   "actor": "egg_gojo",
+   "action": "gesture",
+   "move": "cower"
+  },
+  {
+   "time": "L22.start+0.700",
+   "actor": "egg_gojo",
+   "action": "express",
+   "set": {
+    "open": 0.7,
+    "smile": 0
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L22.start+0.6",
+   "actor": "goat_ku",
+   "action": "look",
+   "target": "shadow"
+  },
+  {
+   "time": "L22.start+0.6",
+   "actor": "goat_ku",
+   "action": "express",
+   "set": {
+    "smile": 0.6,
+    "react": 0.3
+   },
+   "ease": 0.3
+  },
+  {
+   "time": "L23.start-0.4",
+   "actor": "goat_ku",
+   "action": "aim",
+   "target": "pd_chest",
+   "duration": 1.2
+  },
+  {
+   "time": "L23.start-0.3",
+   "actor": "goat_ku",
+   "action": "look",
+   "target": "potential_man"
+  },
+  {
+   "time": "L23.start+0.35",
+   "actor": "goat_ku",
+   "action": "shoot",
+   "slug": "Rammstone",
+   "target": "pd_chest",
+   "speed": 14
+  },
+  {
+   "time": 73.75,
+   "actor": "potential_man",
+   "action": "gesture",
+   "move": "flinch",
+   "weight": 1.0
+  },
+  {
+   "time": 73.75,
+   "actor": "potential_man",
+   "action": "express",
+   "set": {
+    "react": 1.0,
+    "smirk": 0,
+    "squint": 0,
+    "open": 1.0,
+    "angry": 0
+   },
+   "ease": 0.05
+  },
+  {
+   "time": 73.78,
+   "actor": "potential_man",
+   "action": "move_to",
+   "mark": "fly_end",
+   "gait": "fly",
+   "duration": 2.1,
+   "arc": 7,
+   "tumble": -360
+  },
+  {
+   "time": 73.8,
+   "actor": "shadow",
+   "action": "move_to",
+   "mark": "shadow_low",
+   "duration": 0.02
+  },
+  {
+   "time": 73.85,
+   "actor": "kai",
+   "action": "look",
+   "target": "potential_man"
+  },
+  {
+   "time": 73.85,
+   "actor": "kai",
+   "action": "gesture",
+   "move": "disbelief"
+  },
+  {
+   "time": 73.85,
+   "actor": "kai",
+   "action": "express",
+   "set": {
+    "open": 0.9,
+    "smile": 0
+   },
+   "ease": 0.15
+  },
+  {
+   "time": 73.88,
+   "actor": "raf",
+   "action": "look",
+   "target": "potential_man"
+  },
+  {
+   "time": 73.88,
+   "actor": "raf",
+   "action": "gesture",
+   "move": "disbelief"
+  },
+  {
+   "time": 73.88,
+   "actor": "raf",
+   "action": "express",
+   "set": {
+    "open": 0.9,
+    "smile": 0
+   },
+   "ease": 0.15
+  },
+  {
+   "time": 73.91,
+   "actor": "mira",
+   "action": "look",
+   "target": "potential_man"
+  },
+  {
+   "time": 73.91,
+   "actor": "mira",
+   "action": "gesture",
+   "move": "disbelief"
+  },
+  {
+   "time": 73.91,
+   "actor": "mira",
+   "action": "express",
+   "set": {
+    "open": 0.9,
+    "smile": 0
+   },
+   "ease": 0.15
+  },
+  {
+   "time": 73.94,
+   "actor": "juno",
+   "action": "look",
+   "target": "potential_man"
+  },
+  {
+   "time": 73.94,
+   "actor": "juno",
+   "action": "gesture",
+   "move": "disbelief"
+  },
+  {
+   "time": 73.94,
+   "actor": "juno",
+   "action": "express",
+   "set": {
+    "open": 0.9,
+    "smile": 0
+   },
+   "ease": 0.15
+  },
+  {
+   "time": 73.97,
+   "actor": "nova",
+   "action": "look",
+   "target": "potential_man"
+  },
+  {
+   "time": 73.97,
+   "actor": "nova",
+   "action": "gesture",
+   "move": "disbelief"
+  },
+  {
+   "time": 73.97,
+   "actor": "nova",
+   "action": "express",
+   "set": {
+    "open": 0.9,
+    "smile": 0
+   },
+   "ease": 0.15
+  },
+  {
+   "time": 74.0,
+   "actor": "egg_gojo",
+   "action": "look",
+   "target": "potential_man"
+  },
+  {
+   "time": 74.0,
+   "actor": "egg_gojo",
+   "action": "gesture",
+   "move": "disbelief"
+  },
+  {
+   "time": 74.0,
+   "actor": "egg_gojo",
+   "action": "express",
+   "set": {
+    "open": 0.9,
+    "smile": 0
+   },
+   "ease": 0.15
+  },
+  {
+   "time": 74.03,
+   "actor": "egg_sukuna",
+   "action": "look",
+   "target": "potential_man"
+  },
+  {
+   "time": 74.03,
+   "actor": "egg_sukuna",
+   "action": "gesture",
+   "move": "disbelief"
+  },
+  {
+   "time": 74.03,
+   "actor": "egg_sukuna",
+   "action": "express",
+   "set": {
+    "open": 0.9,
+    "smile": 0
+   },
+   "ease": 0.15
+  },
+  {
+   "time": 74.06,
+   "actor": "egg_vegeta",
+   "action": "look",
+   "target": "potential_man"
+  },
+  {
+   "time": 74.06,
+   "actor": "egg_vegeta",
+   "action": "gesture",
+   "move": "disbelief"
+  },
+  {
+   "time": 74.06,
+   "actor": "egg_vegeta",
+   "action": "express",
+   "set": {
+    "open": 0.9,
+    "smile": 0
+   },
+   "ease": 0.15
+  },
+  {
+   "time": 74.09,
+   "actor": "dex",
+   "action": "look",
+   "target": "potential_man"
+  },
+  {
+   "time": 74.09,
+   "actor": "dex",
+   "action": "gesture",
+   "move": "disbelief"
+  },
+  {
+   "time": 74.09,
+   "actor": "dex",
+   "action": "express",
+   "set": {
+    "open": 0.9,
+    "smile": 0
+   },
+   "ease": 0.15
+  },
+  {
+   "time": 75.88,
+   "cue": {
+    "type": "vfx",
+    "effect": "burst",
+    "actor": "potential_man"
+   }
+  },
+  {
+   "time": "L24.start-0.350",
+   "actor": "goat_ku",
+   "action": "move_to",
+   "mark": "gk_edge",
+   "duration": 0.02
+  },
+  {
+   "time": "L24.start-0.350",
+   "actor": "rammstone",
+   "action": "move_to",
+   "mark": "ram_grin",
+   "duration": 0.02
+  },
+  {
+   "time": "L24.start-0.25",
+   "actor": "potential_man",
+   "action": "express",
+   "set": {
+    "react": 0,
+    "open": 0,
+    "squint": 0.6,
+    "smirk": 0.7
+   },
+   "ease": 0.3
+  },
+  {
+   "time": "L24.start-0.25",
+   "actor": "potential_man",
+   "action": "look",
+   "target": "lens_i"
+  },
+  {
+   "time": "L25.start-0.1",
+   "actor": "goat_ku",
+   "action": "gesture",
+   "move": "wave",
+   "mask": "upper",
+   "duration": 1.4
+  },
+  {
+   "time": "L25.start-0.1",
+   "actor": "goat_ku",
+   "action": "look",
+   "target": "fly_end"
+  },
+  {
+   "time": "L25.start-0.3",
+   "actor": "rammstone",
+   "action": "look",
+   "target": "camera"
+  },
+  {
+   "time": "L25.start",
+   "actor": "rammstone",
+   "action": "express",
+   "set": {
+    "react": 1,
+    "smile": 1
+   },
+   "ease": 0.2
+  },
+  {
+   "time": "L26.start-0.050",
+   "actor": "rammstone",
+   "action": "move_to",
+   "mark": "ram_hide",
+   "duration": 0.02
+  },
+  {
+   "time": "L26.start+0.000",
+   "actor": "kai",
+   "action": "look",
+   "target": "goat_ku"
+  },
+  {
+   "time": "L26.start+0.000",
+   "actor": "kai",
+   "action": "gesture",
+   "move": "cheer"
+  },
+  {
+   "time": "L26.start+0.000",
+   "actor": "kai",
+   "action": "express",
+   "set": {
+    "smile": 1,
+    "open": 0.5
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L26.start+0.060",
+   "actor": "raf",
+   "action": "look",
+   "target": "goat_ku"
+  },
+  {
+   "time": "L26.start+0.060",
+   "actor": "raf",
+   "action": "gesture",
+   "move": "cheer"
+  },
+  {
+   "time": "L26.start+0.060",
+   "actor": "raf",
+   "action": "express",
+   "set": {
+    "smile": 1,
+    "open": 0.5
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L26.start+0.120",
+   "actor": "mira",
+   "action": "look",
+   "target": "goat_ku"
+  },
+  {
+   "time": "L26.start+0.120",
+   "actor": "mira",
+   "action": "gesture",
+   "move": "cheer"
+  },
+  {
+   "time": "L26.start+0.120",
+   "actor": "mira",
+   "action": "express",
+   "set": {
+    "smile": 1,
+    "open": 0.5
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L26.start+0.180",
+   "actor": "juno",
+   "action": "look",
+   "target": "goat_ku"
+  },
+  {
+   "time": "L26.start+0.180",
+   "actor": "juno",
+   "action": "gesture",
+   "move": "cheer"
+  },
+  {
+   "time": "L26.start+0.180",
+   "actor": "juno",
+   "action": "express",
+   "set": {
+    "smile": 1,
+    "open": 0.5
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L26.start+0.240",
+   "actor": "nova",
+   "action": "look",
+   "target": "goat_ku"
+  },
+  {
+   "time": "L26.start+0.240",
+   "actor": "nova",
+   "action": "gesture",
+   "move": "cheer"
+  },
+  {
+   "time": "L26.start+0.240",
+   "actor": "nova",
+   "action": "express",
+   "set": {
+    "smile": 1,
+    "open": 0.5
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L26.start+0.300",
+   "actor": "egg_gojo",
+   "action": "look",
+   "target": "goat_ku"
+  },
+  {
+   "time": "L26.start+0.300",
+   "actor": "egg_gojo",
+   "action": "gesture",
+   "move": "cheer"
+  },
+  {
+   "time": "L26.start+0.300",
+   "actor": "egg_gojo",
+   "action": "express",
+   "set": {
+    "smile": 1,
+    "open": 0.5
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L26.start+0.100",
+   "actor": "egg_sukuna",
+   "action": "look",
+   "target": "goat_ku"
+  },
+  {
+   "time": "L26.start+0.100",
+   "actor": "egg_sukuna",
+   "action": "gesture",
+   "move": "laugh"
+  },
+  {
+   "time": "L26.start+0.100",
+   "actor": "egg_sukuna",
+   "action": "express",
+   "set": {
+    "smile": 1,
+    "open": 0.5
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L26.start+0.160",
+   "actor": "egg_vegeta",
+   "action": "look",
+   "target": "goat_ku"
+  },
+  {
+   "time": "L26.start+0.160",
+   "actor": "egg_vegeta",
+   "action": "gesture",
+   "move": "laugh"
+  },
+  {
+   "time": "L26.start+0.160",
+   "actor": "egg_vegeta",
+   "action": "express",
+   "set": {
+    "smile": 1,
+    "open": 0.5
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L26.start+0.220",
+   "actor": "dex",
+   "action": "look",
+   "target": "goat_ku"
+  },
+  {
+   "time": "L26.start+0.220",
+   "actor": "dex",
+   "action": "gesture",
+   "move": "laugh"
+  },
+  {
+   "time": "L26.start+0.220",
+   "actor": "dex",
+   "action": "express",
+   "set": {
+    "smile": 1,
+    "open": 0.5
+   },
+   "ease": 0.15
+  },
+  {
+   "time": "L26.start+0.2",
+   "actor": "goat_ku",
+   "action": "gesture",
+   "move": "hands_up",
+   "duration": 1.6
+  },
+  {
+   "time": "L26.start+2.6",
+   "actor": "potential_man",
+   "action": "express",
+   "set": {
+    "smirk": 0.9,
+    "squint": 0.7
+   },
+   "ease": 0.4
+  }
+ ],
+ "capture": {
+  "ui": "hidden",
+  "sample": 0.5
+ }
+}

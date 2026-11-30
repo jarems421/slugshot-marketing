@@ -1,0 +1,33 @@
+# Video 1 (2026-11-28 batch): "Potential Man". Meme parody skit (owner's idea and beats; script by Claude at the owner's request).
+# Anti-huss hook card (hook ON in the hook test), sound condition A (our beds + SFX). Parody lookalikes: owner exception 2026-11-28.
+# Game truth: Floppy deals 7 damage, no knockback, never transforms (he tumbles); Rammstone transforms mid-flight (CAPTURE);
+# Shove Punch is built in the game's test range (review pending). Skit: no on-screen label (owner 2026-11-28), "skit" in hashtags.
+# The [beat 0.8] after L1 leaves room for the huss huss huss clip. L1's take said 'not a drill': cut before 'drill' (1.44 s).
+NARRATOR (an urgent alarm announcement, like a siren blaring, loud and clipped): ALERT! This is NOT a
+[beat 0.8]
+NARRATOR (alarm announcement, firm, slamming it shut): video. Sit down.
+NARRATOR (hushed awe, building suspense, a dramatic pause before the name): In my town, there's a guy everyone calls... Potential Man.
+NARRATOR (dramatic, emphatic, hitting WHOLE hard): He claims he's the strongest fighter in the WHOLE cavern.
+POTENTIAL (calm, low, eyes closed, bored, smug): I haven't even used one percent.
+NARRATOR (dramatic, ominous, slowing down): And whenever he's losing, he says he'll summon his strongest slug.
+POTENTIAL (slow, low, menacing whisper): If I summon it... it's over.
+NARRATOR (dramatic, each word its own hit, then deadpan): Nobody. Has ever. Seen it.
+NARRATOR (building, storytelling, fast): Last week, a kid shot Floppy at him.
+NARRATOR (outraged disbelief, hitting DOWN): Seven damage. He went DOWN.
+POTENTIAL (flat on the floor, perfectly calm, unbothered): I let him win.
+NARRATOR (exasperated, emphatic): The whole town is SICK of him.
+POTENTIAL (smug, looking away, hands in pockets): Tell Goat Ku I'll fight him. Whenever.
+NARRATOR (dramatic, building, epic training-montage energy): So Goat Ku trained. A thousand push-ups. Every single day.
+NARRATOR (comic switch, flat and unimpressed): Potential Man trained too. He sat on a rock. With his eyes closed.
+NARRATOR (intense, rising, faster): Goat Ku ran laps round the entire cavern until his legs gave up.
+NARRATOR (deadpan, slow): Potential Man visualised winning.
+NARRATOR (hushed, then exploding on LANDED): Then, one day, Goat Ku LANDED.
+GOATKU (bright, cheerful, friendly, zero tension, excited): Hey! You're the strong guy, right? Let's fight!
+NARRATOR (urgent, excited, fast): The whole town ran to watch.
+POTENTIAL (slow, smug, dramatic, building to the word slug): Fine. You've forced me... to summon... my strongest slug.
+NARRATOR (hushed, awed, ominous): The shadow rose. The wheel turned...
+GOATKU (cheerful, casual, like throwing a ball for a dog): Go, Rammstone!
+[beat 2.6]
+NARRATOR (completely deadpan, after a long silence): He's still in the water.
+GOATKU (waving, cheerful, oblivious): Bye bye!
+NARRATOR (dramatic, final, landing the punchline slowly): Goat Ku trained. Potential Man just... had potential.
