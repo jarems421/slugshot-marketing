@@ -28,14 +28,14 @@ Apply the [production quality bar](../../../docs/production-quality.md) before c
 ## Workflow
 
 1. **Interpret the script**: [references/script-to-edit.md](references/script-to-edit.md). Turn it into a beat table: time, picture, words, job of the beat, emphasis, sound.
-2. **Pick the playbook** for the format: [references/format-playbooks.md](references/format-playbooks.md).
+2. **Pick the playbook** for the format: [references/format-playbooks.md](references/format-playbooks.md). Then plan the beats with the edit toolkit (`ss edit plan`): for every phase, the research-backed tools that could apply, each with its deciding question and evidence. Choose per beat; nothing is mandatory. See [references/edit-toolkit.md](references/edit-toolkit.md).
 3. **Make the decisions**: pacing and cuts in [references/pacing-cuts-zooms.md](references/pacing-cuts-zooms.md); captions and layout in [references/captions-and-hierarchy.md](references/captions-and-hierarchy.md); voice, music, SFX and silence in [references/audio-design.md](references/audio-design.md).
 4. **Build** with the toolkit (commands in `docs/COMMANDS.md`):
    - character dialogue: `ss dialogue` → Roblox scene (slugshot-roblox-production) → `ss assemble` with `"dialogue"`, line-anchored `"sfx"` and the `cavern_bed` ambience (worked example: `jobs/bench/floppy-seven-qwenclone.json`);
    - one clip: `ss render --format X`;
    - several scenes, stills, cards or a script: `ss assemble jobs\<edit>.json` (use `"sync": "script"` so scenes follow the narration);
    - several hooks: `ss batch`.
-5. **Check**: `ss qc` (technical) and `ss sheet <video>` (frames to look at). Then use the creative review in [references/review-and-approval.md](references/review-and-approval.md), which also says what needs a person or Gemini.
+5. **Check**: `ss qc` (technical), `ss edit check <edit.json>` (advisory notes against the format), `ss sheet <video>` (frames to look at) and, for a finished cut, `ss edit review <video> --format X` (Gemini first viewer, about $0.05). Then use the creative review in [references/review-and-approval.md](references/review-and-approval.md), which also says what needs a person or Gemini.
 6. **Record the hypothesis.** Every variant in `exports/share/variants_log.csv` should map to one question (e.g. "underdog hook vs direct pitch"), so results can teach something.
 
 ## The ten rules that matter most

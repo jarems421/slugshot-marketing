@@ -241,6 +241,7 @@ def main():
         "scenes": scenes, "narration": f"{name}/narration.wav" if mix else None, "captions": caption_prop,
         "emphasis": edit.get("emphasis", []), "hook": edit.get("hook", ""), "hookSeconds": edit.get("hook_seconds", 2.5),
         "accent": edit.get("accent", preset["accent"]), "captionTop": preset["captionTop"],
+        "captionWords": edit.get("caption_words", preset.get("captionWords", 0)),
         "label": edit.get("label", preset["label"]), "endCard": edit.get("end_card", preset["endCard"]),
         "endCardTitle": edit.get("end_title", preset["endCardTitle"]),
         "endCardSubtitle": edit.get("end_subtitle", preset["endCardSubtitle"]), "endCardSeconds": 2,

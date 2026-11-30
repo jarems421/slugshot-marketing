@@ -2,7 +2,7 @@
 
 Owner-supplied creative intelligence for scripts, characters and direction. **Reference, not canon**: nothing here is an approved claim, game fact or owner decision unless marked. Game truth (`docs/game-truth.md`, `../slugshot/docs/status.md`) always overrides it.
 
-For collecting new references, see [Creative reference packs and the Apify pilot](reference-packs.md).
+For collecting new references, see [Creative reference packs and the Apify pilot](reference-packs.md). For measured editing patterns (the owner's reference devlog, our TOP vs FLOP sample, the creator study), see the [edit study](edit-study.md).
 
 | File | What | Status |
 |---|---|---|

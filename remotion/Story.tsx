@@ -26,6 +26,7 @@ export type StoryProps = {
 	hookSeconds: number;
 	accent: string;
 	captionTop: number;
+	captionWords?: number; // >0: short caption pages of this many words (WORLD: 1, edit-study §9); 0 or absent: preset pages
 	label: string; // tag for the whole video
 	endCard: boolean;
 	endCardTitle: string;
@@ -87,7 +88,7 @@ export const Story: React.FC<StoryProps> = (p) => {
 			})}
 			<Sequence durationInFrames={body}>
 				{p.narration ? <Audio src={staticFile(p.narration)} /> : null}
-				{p.captions ? <Captions file={p.captions} accent={p.accent} top={p.captionTop} emphasis={p.emphasis} hide={hide} /> : null}
+				{p.captions ? <Captions file={p.captions} accent={p.accent} top={p.captionTop} emphasis={p.emphasis} hide={hide} maxWords={p.captionWords ?? 0} /> : null}
 				{p.hook ? <Hook text={p.hook} seconds={p.hookSeconds} accent={p.accent} /> : null}
 				{p.label ? <Label text={p.label} /> : null}
 			</Sequence>

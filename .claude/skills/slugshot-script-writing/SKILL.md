@@ -26,6 +26,7 @@ Our own posted results override all of the above once they exist.
 2. **Originality and IP.**
    - Original premises and dialogue. No copied or reskinned scripts.
    - Borrow a format's grammar, never someone's exact edit, lines, characters, footage or music.
+   - Owner exception (2026-11-28, risk accepted): parody lookalikes of anime/meme characters (e.g. a "Potential Man" Megumi caricature) are allowed in meme videos, built by us in the inked Roblox style. Never use the franchise's official art, clips, music or voice lines.
    - No impersonating real streamers, no cloned voices, no fake endorsements or invented quotes.
 3. **Audience suitability (kids to 18).**
    - No sexual innuendo, slurs or swearing.
@@ -52,7 +53,7 @@ Our own posted results override all of the above once they exist.
 
 ## Format modules
 
-- **In My World / In This Town:** [references/format-in-my-world.md](references/format-in-my-world.md). It holds verified findings, conventions and cautions, plus the evidence ([references/evidence.md](references/evidence.md)) and Gemini's formula routes as TEST ([references/formulas.md](references/formulas.md)).
+- **In My World / In This Town:** [references/format-in-my-world.md](references/format-in-my-world.md). It holds verified findings, conventions and cautions, the 30 Nov fast-grower findings (personal stakes, trend riding, character voices), plus the evidence ([references/evidence.md](references/evidence.md)) and Gemini's formula routes as TEST ([references/formulas.md](references/formulas.md)).
 - **Memes, powerscaling humour, streamer-moment recreations:** [references/format-memes.md](references/format-memes.md) (research in progress; general craft applies meanwhile).
 - **Anything else** (gameplay skits, character comedy, aura parodies, documentary voice): use the core process and craft. Don't import another format's findings.
 

@@ -1,0 +1,1178 @@
+{
+ "_about": "Edit toolkit: what the edit research found, as tools per phase of a video, not rules. For each beat, ask each candidate tool's question; use it only if the answer is yes and it serves the line. Read by scripts/edit_toolkit.py (ss edit). Evidence: docs/creative/edit-study.md (sections in 'source'). Strength labels follow the video-editing skill: A platform guidance, B published research, C creator practice (here: measured on other creators' videos), D our hypothesis, S a Slugshot result, O an owner decision. Confidence says how much the measurement itself can be trusted.",
+ "version": 1,
+ "updated": "2026-11-30",
+ "phases": {
+  "hook": {
+   "when": "first 1-3 s",
+   "job": "state the premise and its stakes, and show them"
+  },
+  "setup": {
+   "when": "after the hook",
+   "job": "give the rule, the context or the goal the payoff depends on"
+  },
+  "escalation": {
+   "when": "middle",
+   "job": "each beat bigger, worse or stranger than the last"
+  },
+  "turn": {
+   "when": "the point where things change",
+   "job": "reversal, complication or the moment of decision"
+  },
+  "payoff": {
+   "when": "the result the video promised",
+   "job": "show it on screen, at full size"
+  },
+  "punchline": {
+   "when": "a joke lands",
+   "job": "land it fast and leave"
+  },
+  "ending": {
+   "when": "last 1-3 s",
+   "job": "end on the payoff, a punchline or a loop; at most a tiny call to action"
+  },
+  "throughout": {
+   "when": "the whole video",
+   "job": "captions, music bed, pacing"
+  }
+ },
+ "formats": {
+  "story_time": {
+   "presets": [
+    "WORLD"
+   ],
+   "emphasis": "The premise, the story and the characters' acting. Pictures stay inside the story world; few sounds. New fast-growing accounts cut on nearly every phrase with steady frames and lots of faces (§8).",
+   "observed": {
+    "picture_changes_per_min": {
+     "top": 26.5,
+     "bottom": 30.2,
+     "confidence": "high",
+     "source": "§6 (calibrated: 1.08x measured, rho 0.93)"
+    },
+    "new_angles_per_min": {
+     "top": 17.0,
+     "bottom": 17.8,
+     "confidence": "high",
+     "source": "§6"
+    },
+    "character_closeups_per_min": {
+     "top": 5.4,
+     "bottom": 7.1,
+     "confidence": "high",
+     "source": "§6"
+    },
+    "meme_pictures_per_video": {
+     "value": 0.13,
+     "confidence": "high",
+     "source": "§6: 4 in 30 Shorts"
+    },
+    "sfx_per_min": {
+     "top": 2.6,
+     "bottom": 6.3,
+     "confidence": "low",
+     "source": "§6; Gemini sound counts, see sound_counts note"
+    },
+    "first_sfx_s": {
+     "top": 22.4,
+     "bottom": 8.8,
+     "confidence": "low",
+     "source": "§6"
+    },
+    "motion": {
+     "top": 13.7,
+     "bottom": 17.2,
+     "confidence": "high",
+     "source": "§5: measured, p = 0.035"
+    },
+    "fast_grower_picture_changes_per_min": {
+     "value": 49.6,
+     "confidence": "medium",
+     "source": "§8: 8 videos from 6 new accounts growing 1-9k followers a day (pictures reliable, sample small)"
+    },
+    "fast_grower_character_closeup_share": {
+     "value": 0.29,
+     "confidence": "medium",
+     "source": "§8: vs 0.19-0.22 established"
+    },
+    "words_per_caption": {
+     "value": 2,
+     "confidence": "medium",
+     "source": "§9: story median 2, fast-growers 1 (Gemini caption estimate)"
+    }
+   },
+   "picture_tools": [
+    "story_new_angle",
+    "character_closeup",
+    "detail_closeup",
+    "hold_payoff",
+    "punch_in",
+    "hero_shot",
+    "text_card",
+    "phrase_cut"
+   ],
+   "sound_tools": [
+    "sfx_impact",
+    "sfx_story_foley",
+    "music_stop",
+    "silence_before_punchline",
+    "hero_impact_sound"
+   ],
+   "avoid": [
+    "meme_reaction",
+    "sfx_whoosh_transition on ordinary cuts",
+    "overlays, part labels, badges (§5 FLOP pattern)"
+   ],
+   "premise_note": "Top story premises are first-person rules that touch the viewer's own life, with the twist on the narrator ('… except me', 'everyone laughed… until'); bottom ones are generic or strange outside things (§6, §8; from titles, untested)."
+  },
+  "devlog_promo": {
+   "presets": [
+    "PROMO"
+   ],
+   "emphasis": "Visible progress and escalating results. Cut to proof of whatever is named.",
+   "observed": {
+    "picture_changes_per_min": {
+     "top": 26.4,
+     "bottom": 26.6,
+     "confidence": "high",
+     "source": "§6"
+    },
+    "proof_gameplay_per_min": {
+     "top": 9.1,
+     "bottom": 9.4,
+     "confidence": "high",
+     "source": "§6"
+    },
+    "meme_pictures_per_video": {
+     "value": 2.8,
+     "confidence": "high",
+     "source": "§6: 85 in 30 Shorts"
+    },
+    "sfx_per_min": {
+     "top": 8.1,
+     "bottom": 10.8,
+     "confidence": "low",
+     "source": "§6"
+    },
+    "words_per_second": {
+     "value": 4.5,
+     "confidence": "high",
+     "source": "§1: phinnyblx, measured"
+    }
+   },
+   "picture_tools": [
+    "proof_cutaway",
+    "ui_cutaway",
+    "meme_reaction",
+    "punch_in",
+    "hold_payoff",
+    "hero_shot",
+    "blur_tease"
+   ],
+   "sound_tools": [
+    "sfx_impact",
+    "sfx_reward",
+    "sfx_ui_click",
+    "sfx_pop_text",
+    "sfx_whoosh_transition",
+    "sfx_meme_joke",
+    "hero_impact_sound"
+   ],
+   "avoid": [
+    "long call to action (zippythedev's 12 s Discord plug, §2)",
+    "slow logo intro (§3)"
+   ]
+  },
+  "prank_event": {
+   "presets": [
+    "SKIT",
+    "PVP"
+   ],
+   "emphasis": "A real event and the reaction to it. Long holds on the moment; silence for reactions.",
+   "observed": {
+    "picture_changes_per_min": {
+     "top": 13.3,
+     "bottom": 16.8,
+     "confidence": "high",
+     "source": "§6"
+    },
+    "sfx_per_min": {
+     "top": 5.6,
+     "bottom": 7.9,
+     "confidence": "low",
+     "source": "§6"
+    },
+    "first_picture_change_s": {
+     "top": 8.7,
+     "bottom": 4.5,
+     "confidence": "medium",
+     "source": "§6: 4 of 5 channels later in the top"
+    }
+   },
+   "picture_tools": [
+    "proof_cutaway",
+    "ui_cutaway",
+    "reaction_cutaway",
+    "hold_payoff",
+    "section_burst",
+    "punch_in",
+    "hero_shot"
+   ],
+   "sound_tools": [
+    "beat_under_voice",
+    "music_stop",
+    "sfx_impact",
+    "sfx_meme_joke",
+    "silence_before_punchline",
+    "hero_impact_sound"
+   ],
+   "avoid": [
+    "Nordic Arc's loudness (-9.8 LUFS, clipping, static near -4 dB)"
+   ]
+  },
+  "skit": {
+   "presets": [
+    "SKIT"
+   ],
+   "emphasis": "Timing and performance. Fast angles and reaction close-ups; a meme sound or silence on the joke.",
+   "observed": {
+    "picture_changes_per_min": {
+     "top": 31.5,
+     "bottom": 37.6,
+     "confidence": "high",
+     "source": "§6"
+    },
+    "new_angles_per_min": {
+     "top": 16.3,
+     "bottom": 21.8,
+     "confidence": "high",
+     "source": "§6"
+    },
+    "character_closeups_per_min": {
+     "top": 10.2,
+     "bottom": 7.5,
+     "confidence": "high",
+     "source": "§6: 4 of 5 channels more in the top"
+    },
+    "sfx_per_min": {
+     "top": 12.3,
+     "bottom": 9.4,
+     "confidence": "low",
+     "source": "§6"
+    }
+   },
+   "picture_tools": [
+    "story_new_angle",
+    "character_closeup",
+    "detail_closeup",
+    "reaction_cutaway",
+    "punch_in",
+    "hero_shot"
+   ],
+   "sound_tools": [
+    "sfx_story_foley",
+    "sfx_impact",
+    "sfx_meme_joke",
+    "silence_before_punchline",
+    "music_stop",
+    "hero_impact_sound"
+   ],
+   "avoid": [
+    "explaining the joke after it lands"
+   ]
+  }
+ },
+ "sound_counts": "Gemini's sound-effect counts vary about 20-50% between runs (edit-study §7). Every sfx_per_min and first_sfx_s figure here is confidence low: a direction at most, never a target. The kinds of sounds and what they mark (each tool's evidence) are pooled over many videos and stand. Picture figures are confidence high (calibrated and repeatable).",
+ "tools": [
+  {
+   "id": "stakes_hook",
+   "layer": "structure",
+   "phases": [
+    "hook"
+   ],
+   "what": "The first line states a claim or the stakes, and the first picture shows them.",
+   "ask": "Can a muted viewer tell within 2 s what is at stake?",
+   "avoid_when": "Never skip it; an intro, logo or 'hey guys' before the hook loses the viewer.",
+   "how": "First scene = the most legible picture of the stakes; the first caption page carries the claim; 'hook' text in the edit.",
+   "evidence": [
+    {
+     "strength": "A",
+     "note": "TikTok creative guidance (skill rule 1)"
+    },
+    {
+     "strength": "C",
+     "confidence": "medium",
+     "note": "§6: top hooks use stakes 14 vs 9, mystery 4 vs 7"
+    }
+   ]
+  },
+  {
+   "id": "personal_rule_premise",
+   "layer": "structure",
+   "phases": [
+    "hook",
+    "setup"
+   ],
+   "formats": [
+    "story_time"
+   ],
+   "what": "The world's rule touches the viewer's own life or relationships, told in the first person with the twist on the narrator ('… except me', 'everyone laughed at me… until'), not a strange outside thing.",
+   "ask": "Would a viewer imagine the rule applying to them or their mum, friend or teacher?",
+   "avoid_when": "The script is a devlog or a real event.",
+   "how": "Script stage (slugshot-script-writing): write the rule as 'In my world, if you X, Y happens to you'.",
+   "evidence": [
+    {
+     "strength": "D",
+     "confidence": "low",
+     "note": "§6: reading of 30 story titles (top: moms only say yes, hug swaps ages; bottom: sock monster, ticklish floor); untested"
+    },
+    {
+     "strength": "C",
+     "confidence": "medium",
+     "note": "§8: fast-growers' top videos (neyroblox23 14.7M 'every kid looks like their dad… except me'; goopie.yt 14.8M 'everyone laughed at my weak arms… until'); their bottom videos have no 'me'"
+    }
+   ]
+  },
+  {
+   "id": "real_event_premise",
+   "layer": "structure",
+   "phases": [
+    "hook",
+    "setup"
+   ],
+   "formats": [
+    "prank_event",
+    "devlog_promo"
+   ],
+   "what": "Something real happened (a player, a release, a ban) and the video follows it to a punchline.",
+   "ask": "Is there a real event with a result we can show?",
+   "avoid_when": "The event is invented; label fiction (truth gate).",
+   "how": "Capture the real moment; build the edit backwards from its result.",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "medium",
+     "note": "§2: Nordic Arc, 34k plays from 802 followers (42x)"
+    }
+   ]
+  },
+  {
+   "id": "escalation_ladder",
+   "layer": "structure",
+   "phases": [
+    "escalation"
+   ],
+   "what": "Each beat bigger, worse or stranger than the last; a result shown straight after each line.",
+   "ask": "Is this beat bigger than the one before? If not, cut or reorder it.",
+   "avoid_when": "Two beats do the same job back to back.",
+   "how": "Beat table job column (script-to-edit.md); reorder scenes.",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "medium",
+     "note": "§2-3: zippythedev pet to four-material hybrid; Genlua brick to horror game"
+    },
+    {
+     "strength": "B",
+     "note": "research PDF story ladder"
+    }
+   ]
+  },
+  {
+   "id": "loop_ending",
+   "layer": "structure",
+   "phases": [
+    "ending"
+   ],
+   "what": "The last line or frame runs straight into the first, so the video loops.",
+   "ask": "Can the last line lead into the opening line without a seam?",
+   "avoid_when": "It forces an unnatural last line; a clean punchline is better than a forced loop.",
+   "how": "Write the last line to match the first; no end card when looping (\"end_card\": false).",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "high",
+     "note": "§1: phinnyblx last line = first line (measured); Guestique's North Korea Short loops (§3)"
+    }
+   ]
+  },
+  {
+   "id": "short_cta",
+   "layer": "structure",
+   "phases": [
+    "ending"
+   ],
+   "what": "Any call to action is tiny (3 s at most) and comes after the payoff.",
+   "ask": "Does anything after the payoff last longer than 3 s?",
+   "avoid_when": "There is no payoff yet; never interrupt the story to sell.",
+   "how": "One short card or line; end_card per preset.",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "medium",
+     "note": "§2-3: 12-14 s plugs and end screens were the most common weak point (zippythedev, Eternity, LSPLASH)"
+    },
+    {
+     "strength": "A",
+     "note": "skill rule 10"
+    }
+   ]
+  },
+  {
+   "id": "no_dead_air",
+   "layer": "pacing",
+   "phases": [
+    "hook",
+    "ending"
+   ],
+   "what": "No logo intro, black screen or abrupt cut-off.",
+   "ask": "Is there any second with nothing new to see or hear?",
+   "avoid_when": "Never needed.",
+   "how": "Trim the scene; end within about a second of the payoff.",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "medium",
+     "note": "§3: 7 s logo intro, black screens and abrupt endings flagged across groups"
+    }
+   ]
+  },
+  {
+   "id": "calm_over_busy",
+   "layer": "pacing",
+   "phases": [
+    "throughout"
+   ],
+   "what": "Calm frames: steady shots, no overlays, badges or decoration; a picture change or sound only when it serves the line. Calm is not slow: fast-growers cut on nearly every phrase with calm frames.",
+   "ask": "Does this change or sound add information, emotion or clarity? If it only adds motion, drop it.",
+   "avoid_when": "A deliberate section burst (see section_burst).",
+   "how": "Fewer scenes, steadier cameras (directing guide), no overlays.",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "high",
+     "note": "§5: In My World TOP calmer than FLOP, p = 0.035 (measured)"
+    },
+    {
+     "strength": "C",
+     "confidence": "low",
+     "note": "§6: hits lean to fewer picture changes, sounds, whooshes and overlays (not significant)"
+    },
+    {
+     "strength": "C",
+     "confidence": "medium",
+     "note": "§8: fast-growing story accounts cut at 49.6 a minute with 97% plain cuts and no memes or cards"
+    }
+   ]
+  },
+  {
+   "id": "story_new_angle",
+   "layer": "picture",
+   "phases": [
+    "setup",
+    "escalation",
+    "turn"
+   ],
+   "formats": [
+    "story_time",
+    "skit"
+   ],
+   "what": "A new angle inside the story world for a new narrated beat.",
+   "ask": "Does the line move the story to a new action, place or person?",
+   "avoid_when": "The line continues the same action; hold the shot instead.",
+   "how": "New scene or camera in the Roblox scene spec (directing guide); one scene per script block.",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "high",
+     "note": "§6: about 17 a minute in story time, mostly to illustrate the line or continue the story"
+    }
+   ]
+  },
+  {
+   "id": "character_closeup",
+   "layer": "picture",
+   "phases": [
+    "turn",
+    "payoff",
+    "punchline"
+   ],
+   "formats": [
+    "story_time",
+    "skit"
+   ],
+   "what": "A close-up on a character's face for a reaction or an emotion.",
+   "ask": "Is someone feeling something the viewer should feel too?",
+   "avoid_when": "Nothing emotional happens; close-ups are for reactions and tension (marked tight with a reason).",
+   "how": "'tight' camera with a reason in the scene spec; punch_at on video scenes.",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "high",
+     "note": "§6: 5-7 a minute in story time; skit hits use more (10.2 vs 7.5, 4 of 5 channels)"
+    },
+    {
+     "strength": "C",
+     "confidence": "medium",
+     "note": "§8: fast-growers 29% of shots vs 19-22%; custom facial expressions carry the jokes"
+    }
+   ]
+  },
+  {
+   "id": "detail_closeup",
+   "layer": "picture",
+   "phases": [
+    "setup",
+    "turn"
+   ],
+   "what": "A close-up of the object or detail the line names.",
+   "ask": "Does the line name a thing the viewer must notice?",
+   "avoid_when": "The detail is already readable in the wider shot.",
+   "how": "Insert shot or zoom on an image scene.",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "high",
+     "note": "§6: used in every format to illustrate the line"
+    }
+   ]
+  },
+  {
+   "id": "proof_cutaway",
+   "layer": "picture",
+   "phases": [
+    "setup",
+    "escalation",
+    "payoff"
+   ],
+   "formats": [
+    "devlog_promo",
+    "prank_event"
+   ],
+   "what": "Real gameplay that proves the claim just made.",
+   "ask": "Does the line claim something happens in the game?",
+   "avoid_when": "The footage isn't real gameplay (truth gate) or the format is story time.",
+   "how": "Video scene from a verified build; ss candidates to find moments.",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "high",
+     "note": "§6: devlog's main picture type (proof_gameplay to prove_claim 78)"
+    },
+    {
+     "strength": "A",
+     "note": "truth gate"
+    }
+   ]
+  },
+  {
+   "id": "ui_cutaway",
+   "layer": "picture",
+   "phases": [
+    "setup",
+    "punchline"
+   ],
+   "formats": [
+    "devlog_promo",
+    "prank_event"
+   ],
+   "what": "A screenshot or UI (game page, admin panel, stats, a comment) for what the line names, or as the joke itself.",
+   "ask": "Does the line name a page, number or menu, or is the joke in a UI?",
+   "avoid_when": "It shows an unpublished game name while the reveal lock is on.",
+   "how": "Image scene with a slow push (zoom 1.08-1.15) or a punch-in on the key element.",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "high",
+     "note": "§2: Nordic Arc admin panel; §6: ui_or_screenshot to land_joke 13 in pranks"
+    }
+   ]
+  },
+  {
+   "id": "meme_reaction",
+   "layer": "picture",
+   "phases": [
+    "turn",
+    "punchline"
+   ],
+   "formats": [
+    "devlog_promo"
+   ],
+   "what": "A reaction face for a beat of emotion or a joke (shocked, smug, crying, thinking).",
+   "ask": "Is there a beat where the narrator's feeling is the joke?",
+   "avoid_when": "Story time (4 meme pictures in 30 top and bottom story Shorts); third-party meme images on a branded post.",
+   "how": "Use our own cast's reaction poses or cut-outs, not third-party memes (original-IP rule).",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "high",
+     "note": "§6: devlogs used 85 meme pictures in 30 Shorts, mostly to illustrate a line or heighten an emotion"
+    }
+   ]
+  },
+  {
+   "id": "reaction_cutaway",
+   "layer": "picture",
+   "phases": [
+    "turn",
+    "punchline"
+   ],
+   "formats": [
+    "prank_event",
+    "skit"
+   ],
+   "what": "Cut to someone reacting to the event.",
+   "ask": "Is the reaction funnier or bigger than the event?",
+   "avoid_when": "The reaction isn't ours to use; no third-party streamer or meme clips.",
+   "how": "A cast member's reaction shot from the Roblox scene.",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "medium",
+     "note": "§2: Nordic Arc's reaction cut-outs; §6: prank reaction cams"
+    }
+   ]
+  },
+  {
+   "id": "punch_in",
+   "layer": "picture",
+   "phases": [
+    "payoff",
+    "punchline"
+   ],
+   "what": "One fast zoom on the decisive moment.",
+   "ask": "Is this the one moment the video is about?",
+   "avoid_when": "Used more than once or twice; it stops meaning anything.",
+   "how": "punch_at on the video scene.",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "medium",
+     "note": "§3: InquisitorMaster's spider landing; PvP playbook"
+    }
+   ]
+  },
+  {
+   "id": "hold_payoff",
+   "layer": "picture",
+   "phases": [
+    "payoff"
+   ],
+   "what": "Hold the spectacle for several seconds with no new captions or voice.",
+   "ask": "Is the payoff a spectacle the viewer wants to watch, not hear about?",
+   "avoid_when": "Nothing changes on screen during the hold.",
+   "how": "Long scene; no lines during it; music or booms carry it.",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "high",
+     "note": "§2: Nordic Arc holds the Kraken 8.7 s (measured)"
+    }
+   ]
+  },
+  {
+   "id": "hero_shot",
+   "layer": "picture",
+   "phases": [
+    "payoff"
+   ],
+   "what": "Slugshot's slug-shot grammar: aim, flight, slow-down into the transformation and impact, then knockback at full speed.",
+   "ask": "Does a slug get shot in this beat?",
+   "avoid_when": "Never skip it for a slug shot.",
+   "how": "hero beats in the scene spec (roblox-native/tools/hero.py; directing.md section 9).",
+   "evidence": [
+    {
+     "strength": "O",
+     "note": "owner, 2026-11-30: slug shots must be consistently great"
+    }
+   ]
+  },
+  {
+   "id": "section_burst",
+   "layer": "pacing",
+   "phases": [
+    "turn"
+   ],
+   "formats": [
+    "prank_event"
+   ],
+   "what": "A quick burst of 4-6 picture changes to mark a new section, then calm again.",
+   "ask": "Does the story move to a new section here?",
+   "avoid_when": "Story time; or as a constant rhythm.",
+   "how": "Several short scenes (0.1-0.2 s) at the section boundary.",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "low",
+     "note": "§2: Nordic Arc only (single example)"
+    }
+   ]
+  },
+  {
+   "id": "blur_tease",
+   "layer": "picture",
+   "phases": [
+    "setup"
+   ],
+   "formats": [
+    "devlog_promo"
+   ],
+   "what": "A blurred inset teasing something before it is shown.",
+   "ask": "Is there a reveal coming that is worth waiting for?",
+   "avoid_when": "Usually; hits used fewer teases (2 of 20 channels more in the top).",
+   "how": "Image scene with blur.",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "low",
+     "note": "§1 phinnyblx; §6 teases lean to the bottom"
+    }
+   ]
+  },
+  {
+   "id": "text_card",
+   "layer": "picture",
+   "phases": [
+    "hook",
+    "setup",
+    "ending"
+   ],
+   "what": "A card only for a world rule, a time jump or a final question.",
+   "ask": "Is this a rule, a time jump or the closing question?",
+   "avoid_when": "Anything else; cards stop the story.",
+   "how": "card scene; it must carry the whole spoken line (captions hide on cards).",
+   "evidence": [
+    {
+     "strength": "D",
+     "note": "script-to-edit.md"
+    }
+   ]
+  },
+  {
+   "id": "sfx_impact",
+   "layer": "sound",
+   "phases": [
+    "payoff",
+    "turn",
+    "punchline"
+   ],
+   "what": "An impact (boom, punch, cinematic hit) on a hit, a result or a big reveal.",
+   "ask": "Does something land, hit or appear that the game audio doesn't sell?",
+   "avoid_when": "Rhythm filler; stacked on a spoken word.",
+   "how": "sfx entry anchored to the line, e.g. {\"src\": \"assets/sfx/hits/hit_punch.wav\", \"at\": \"L6.end+0.1\", \"db\": -4}.",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "medium",
+     "note": "§3, §6: the most common job in every format (impact to impact 46 in story time, 24 in devlogs)"
+    }
+   ]
+  },
+  {
+   "id": "hero_impact_sound",
+   "layer": "sound",
+   "phases": [
+    "payoff"
+   ],
+   "what": "The slug-hit sound at contact: Floppy's cartoon splat, the normal hard punch, the big hit picked per character.",
+   "ask": "Does a slug hit someone?",
+   "avoid_when": "Never skip it on a slug hit.",
+   "how": "hero.py hit_sfx (scene.py sfx ID) puts it on the exact contact frame.",
+   "evidence": [
+    {
+     "strength": "O",
+     "note": "owner picks, 2026-11-30: floppy_splat, hit_punch, hit_big (big hit chosen per character)"
+    }
+   ]
+  },
+  {
+   "id": "sfx_story_foley",
+   "layer": "sound",
+   "phases": [
+    "setup",
+    "escalation",
+    "turn"
+   ],
+   "formats": [
+    "story_time",
+    "skit"
+   ],
+   "what": "A story sound on a story event: gasp, thud, glass break, metal pipe, boing.",
+   "ask": "Is this a story event the viewer would miss without its sound?",
+   "avoid_when": "Background actions (running, footsteps, handling); the world track covers those.",
+   "how": "sfx entry anchored to the line; the world track (soundscape.py) covers ambience and crowd.",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "medium",
+     "note": "§6: story time's main sound type (foley to tension, reveal, impact)"
+    },
+    {
+     "strength": "O",
+     "note": "owner: sounds only where viewers would miss them"
+    }
+   ]
+  },
+  {
+   "id": "sfx_reward",
+   "layer": "sound",
+   "phases": [
+    "payoff",
+    "escalation"
+   ],
+   "formats": [
+    "devlog_promo"
+   ],
+   "what": "A chime, ding or cash register on a reward, a number or an unlock.",
+   "ask": "Does the viewer get something (an item, a number, an unlock)?",
+   "avoid_when": "Story time.",
+   "how": "sfx entry on the frame the reward appears.",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "medium",
+     "note": "§3: 13 of 21 chimes on reveals and rewards; §6 reward to reward 20 in devlogs"
+    }
+   ]
+  },
+  {
+   "id": "sfx_ui_click",
+   "layer": "sound",
+   "phases": [
+    "setup",
+    "escalation"
+   ],
+   "formats": [
+    "devlog_promo"
+   ],
+   "what": "A click on a UI press or a key caption landing.",
+   "ask": "Is a button pressed or a menu used on screen?",
+   "avoid_when": "Every caption; it becomes noise.",
+   "how": "sfx entry on the press.",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "medium",
+     "note": "§3: 16 of 35 clicks on a word or UI press; §6 ui_text to ui_action 17 in devlogs"
+    }
+   ]
+  },
+  {
+   "id": "sfx_pop_text",
+   "layer": "sound",
+   "phases": [
+    "setup"
+   ],
+   "formats": [
+    "devlog_promo"
+   ],
+   "what": "A pop when text or an overlay appears.",
+   "ask": "Does an overlay or text pop in?",
+   "avoid_when": "Captions (they are not overlays).",
+   "how": "sfx entry on the overlay's first frame.",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "medium",
+     "note": "§3, §6"
+    }
+   ]
+  },
+  {
+   "id": "sfx_whoosh_transition",
+   "layer": "sound",
+   "phases": [
+    "turn"
+   ],
+   "formats": [
+    "devlog_promo"
+   ],
+   "what": "A whoosh into a new section or a change of reality (a dream, a flashback).",
+   "ask": "Is this cut a change of section or reality, not an ordinary cut?",
+   "avoid_when": "Ordinary cuts; story time (0 of 5 story channels used more in their hits).",
+   "how": "sfx entry just before the cut.",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "medium",
+     "note": "§3: 19 of 33 whooshes on transitions"
+    },
+    {
+     "strength": "C",
+     "confidence": "low",
+     "note": "§6: hits use fewer (0.35 vs 0.92 a minute, 3 of 20 channels more)"
+    }
+   ]
+  },
+  {
+   "id": "sfx_meme_joke",
+   "layer": "sound",
+   "phases": [
+    "punchline"
+   ],
+   "formats": [
+    "skit",
+    "prank_event",
+    "devlog_promo"
+   ],
+   "what": "A meme sound (vine boom, 'huh', bruh, laugh track) on a punchline.",
+   "ask": "Is the joke already funny without it? Then it may sharpen it.",
+   "avoid_when": "Story time; making a weak joke 'work'; any sound the owner hasn't chosen.",
+   "how": "Soundboard bank (TikTok entertainment posts only, never with the game named) or the owner's picks.",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "medium",
+     "note": "§6: meme to joke 17 in skits; story time used 4 named meme sounds in 30 Shorts"
+    },
+    {
+     "strength": "O",
+     "note": "owner chooses the sound language (audio-design.md)"
+    }
+   ]
+  },
+  {
+   "id": "silence_before_punchline",
+   "layer": "sound",
+   "phases": [
+    "punchline",
+    "payoff"
+   ],
+   "what": "0.3-0.8 s of silence before the reveal or punchline.",
+   "ask": "Would the viewer enjoy predicting what comes next?",
+   "avoid_when": "Fast action where a pause reads as a mistake.",
+   "how": "[beat 0.4] in the dialogue script; no sound across the gap.",
+   "evidence": [
+    {
+     "strength": "D",
+     "note": "comedy craft (audio-design.md)"
+    }
+   ]
+  },
+  {
+   "id": "music_stop",
+   "layer": "music",
+   "phases": [
+    "punchline",
+    "payoff"
+   ],
+   "what": "Cut the music dead for a reaction or punchline; silence becomes the effect.",
+   "ask": "Is this the moment the joke or reaction lands?",
+   "avoid_when": "More than once or twice per video.",
+   "how": "Split the bed with scripts/music_beds.py; bring it back after.",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "high",
+     "note": "§2: Nordic Arc stops the beat at 4 reaction points (measured)"
+    }
+   ]
+  },
+  {
+   "id": "beat_under_voice",
+   "layer": "music",
+   "phases": [
+    "throughout"
+   ],
+   "formats": [
+    "prank_event"
+   ],
+   "what": "A beat runs under the voice lines and drops out for reactions.",
+   "ask": "Is the video a sequence of voice lines and reactions?",
+   "avoid_when": "Story time (the house bed carries mood instead).",
+   "how": "Bed plan in music_beds.py.",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "high",
+     "note": "§2: Nordic Arc (measured)"
+    }
+   ]
+  },
+  {
+   "id": "music_bed",
+   "layer": "music",
+   "phases": [
+    "throughout"
+   ],
+   "what": "Music from the first second, under the voice (about 7-10 dB under during speech).",
+   "ask": "Can every word be understood at low phone volume?",
+   "avoid_when": "Never absent; the owner hears a video without a bed as flat.",
+   "how": "music and music_db in the edit; house bed and scene beds (audio-design.md).",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "high",
+     "note": "§1: phinnyblx voice -17.4 LUFS, music about 17 dB under (measured); §3 all groups"
+    },
+    {
+     "strength": "S",
+     "note": "audio-design.md levels"
+    }
+   ]
+  },
+  {
+   "id": "music_turn_change",
+   "layer": "music",
+   "phases": [
+    "turn"
+   ],
+   "what": "Change the music once, at the turn: switch or swell into the payoff.",
+   "ask": "Is this the turn the whole video builds to?",
+   "avoid_when": "More than one or two changes; falling energy switches gradually.",
+   "how": "Scene beds in music_beds.py (rising switches sharply, falling sinks over about 3 s).",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "medium",
+     "note": "§3, §6: about one music change per video, at the turn"
+    },
+    {
+     "strength": "O",
+     "note": "owner, 2026-11-27: bed changes follow the energy"
+    }
+   ]
+  },
+  {
+   "id": "captions_synced",
+   "layer": "caption",
+   "phases": [
+    "throughout"
+   ],
+   "what": "Captions synced to the voice, 1-2 words at a time (story Shorts too), bold white with a black outline, one key word in colour.",
+   "ask": "Does each caption page carry at most one or two emphasised words?",
+   "avoid_when": "During a held spectacle payoff (no new captions).",
+   "how": "captions auto; emphasis list in the edit; WORLD preset captionWords 1 (one word as spoken; edit key caption_words overrides).",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "high",
+     "note": "§1-3: every strong reference"
+    },
+    {
+     "strength": "C",
+     "confidence": "medium",
+     "note": "§9: story Shorts median 2 words per caption, fast-growers 1; contradicts phrase captions for WORLD (test it)"
+    },
+    {
+     "strength": "O",
+     "note": "owner, 2026-11-30: follow the data; WORLD captions one word at a time"
+    }
+   ]
+  },
+  {
+   "id": "clean_frame",
+   "layer": "caption",
+   "phases": [
+    "throughout",
+    "hook"
+   ],
+   "what": "Nothing on screen but the picture and captions: no part labels, badges, logos or extra titles.",
+   "ask": "Is any text on screen that isn't a caption or a required label?",
+   "avoid_when": "Required labels (Fictional story, AI-generated) stay.",
+   "how": "No overlays; keep the label minimal.",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "high",
+     "note": "§5: the same canyon video was TOP clean and FLOP with overlays"
+    }
+   ]
+  },
+  {
+   "id": "phrase_cut",
+   "layer": "pacing",
+   "phases": [
+    "setup",
+    "escalation",
+    "turn"
+   ],
+   "formats": [
+    "story_time",
+    "skit"
+   ],
+   "what": "Cut to a new angle or face on nearly every narrated phrase, keeping each frame steady and clean.",
+   "ask": "Does each phrase bring something new to show (an action, a face, a detail)?",
+   "avoid_when": "The shots would repeat each other; the payoff (hold it instead).",
+   "how": "Auto-director requirement (owner, 2026-11-30): a camera setup per narrated phrase from the dialogue line timings; until then, more cameras per scene in the Roblox spec.",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "medium",
+     "note": "§8: fast-growers 49.6 picture changes a minute vs 26.5 for established hits"
+    },
+    {
+     "strength": "C",
+     "confidence": "low",
+     "note": "§6: within a channel, hits are not busier; this is a cross-creator style difference, test it"
+    },
+    {
+     "strength": "O",
+     "note": "owner, 2026-11-30: follow the data; build cut-per-phrase into the auto-director"
+    }
+   ]
+  },
+  {
+   "id": "trend_ride",
+   "layer": "structure",
+   "phases": [
+    "hook",
+    "setup"
+   ],
+   "what": "Build the premise on something hot right now: a meme (e.g. Huss) or a popular Roblox game's mechanic.",
+   "ask": "Is there a current meme or game the audience already knows that fits our world honestly?",
+   "avoid_when": "It is saturated, unrelated to Slugshot, or would need third-party footage or music in the master.",
+   "how": "Check trend state first (ss observe, Creative Center); put the trend in the rule, not as an overlay.",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "medium",
+     "note": "§8: neyroblox23's Huss premises 14.7M and 11.8M; goopie.yt's game-mechanic premises 14.8M and 4.3M"
+    },
+    {
+     "strength": "D",
+     "note": "trend state rules in format-playbooks.md"
+    }
+   ]
+  },
+  {
+   "id": "character_voices",
+   "layer": "sound",
+   "phases": [
+    "throughout"
+   ],
+   "formats": [
+    "story_time",
+    "skit"
+   ],
+   "what": "Characters speak their own lines (dialogue) rather than one narrator reading everything.",
+   "ask": "Would this line land better in the character's own voice?",
+   "avoid_when": "A narrator line that sets the rule; it stays with the narrator.",
+   "how": "ss dialogue with the cast voices (config/cast.json).",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "low",
+     "note": "§8: 4 of 8 fast-grower videos use character voices vs 2 of 15 established hits"
+    }
+   ]
+  },
+  {
+   "id": "post_often",
+   "layer": "structure",
+   "phases": [
+    "throughout"
+   ],
+   "what": "A steady run of episodes in one recognisable series (fast-growers post 5-14 a week).",
+   "ask": "Can this video be one of a series with the same format and title pattern?",
+   "avoid_when": "Quality would drop below the bar; the hero shot comes first.",
+   "how": "Series title pattern ('In my world, …'); the 30-minute pipeline.",
+   "evidence": [
+    {
+     "strength": "C",
+     "confidence": "medium",
+     "note": "§8: posting rates of the fastest-growing accounts (Apify history)"
+    }
+   ]
+  }
+ ]
+}

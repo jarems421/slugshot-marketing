@@ -78,14 +78,35 @@ export const Media: React.FC<{
 	);
 };
 
+/** Split one spoken line into pages of at most `max` words; a tiny word ("a", "I", "in") rides with the next word,
+ * and a page always ends at punctuation. */
+const shortPages = <T extends {text: string; fromMs: number}>(line: T[], max: number) => {
+	const out: {startMs: number; tokens: T[]}[] = [];
+	let cur: T[] = [];
+	line.forEach((t, i) => {
+		cur.push(t);
+		const word = t.text.trim();
+		const punct = /[.,!?;:…]$/.test(word);
+		const tiny = word.replace(/[^\p{L}\p{N}']/gu, '').length <= 2 && !punct;
+		const full = cur.filter((c) => c.text.trim().replace(/[^\p{L}\p{N}']/gu, '').length > 2).length >= max;
+		if (i === line.length - 1 || punct || (!tiny && full)) {
+			out.push({startMs: cur[0].fromMs, tokens: cur});
+			cur = [];
+		}
+	});
+	return out;
+};
+
 /** Captions from a hand-checked .srt (phrases) or .words.json (word-by-word highlight).
- * Words listed in `emphasis` always show in the accent colour, a little larger. */
-export const Captions: React.FC<{file: string; accent: string; top: number; emphasis?: string[]; hide?: [number, number][]}> = ({
+ * Words listed in `emphasis` always show in the accent colour, a little larger. `maxWords` > 0 shows short pages of
+ * that many words (tiny words ride along) as they are spoken; edit-study §9: story Shorts use 1-2 words. */
+export const Captions: React.FC<{file: string; accent: string; top: number; emphasis?: string[]; hide?: [number, number][]; maxWords?: number}> = ({
 	file,
 	accent,
 	top,
 	emphasis = [],
 	hide = [],
+	maxWords = 0,
 }) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
@@ -121,6 +142,7 @@ export const Captions: React.FC<{file: string; accent: string; top: number; emph
 				speaker = c.speaker;
 				lines[lines.length - 1].push({text: c.text, fromMs: c.startMs, toMs: c.endMs, color: c.color});
 			}
+			if (maxWords > 0) return lines.flatMap((line) => shortPages(line, maxWords));
 			for (const line of lines) {
 				const pagesNeeded = line.length <= 6 ? 1 : Math.ceil(line.length / 5);
 				const size = Math.ceil(line.length / pagesNeeded);
@@ -138,13 +160,15 @@ export const Captions: React.FC<{file: string; accent: string; top: number; emph
 			}
 			return out;
 		}
+		if (wordLevel && maxWords > 0)
+			return shortPages(captions.map((c) => ({text: c.text, fromMs: c.startMs, toMs: c.endMs})), maxWords);
 		if (wordLevel) return createTikTokStyleCaptions({captions, combineTokensWithinMilliseconds: 900}).pages;
 		// Phrase captions: split into words so emphasis still works.
 		return captions.map((c) => ({
 			startMs: c.startMs,
 			tokens: c.text.split(/(?=\s)/).map((w) => ({text: w, fromMs: c.startMs, toMs: c.endMs})),
 		}));
-	}, [captions, wordLevel, dialogue]);
+	}, [captions, wordLevel, dialogue, maxWords]);
 	const strong = useMemo(() => new Set(emphasis.map(norm)), [emphasis]);
 
 	const ms = (frame / fps) * 1000;

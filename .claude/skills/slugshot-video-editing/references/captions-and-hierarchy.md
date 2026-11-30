@@ -4,8 +4,8 @@
 
 - Captions exist so the video works muted. Every spoken line gets one. **(A: TikTok recommends captions; research PDF clarity gate)**
 - Spelling of game names is non-negotiable: the glossary fixes most, and the low-confidence list from `ss caption` shows what to check by hand. **(research PDF: "wrong game names")**
-- **Phrase vs word-by-word.** Word highlight (PVP, PROMO, CHOICE presets) suits fast, energetic narration. Phrase captions (WORLD, SKIT, AISCENE) suit story narration where reading whole thoughts matters. **(D)**
-- One to three words per caption page for fast lines; up to about six for slow story lines. Break at natural phrase boundaries, never between a name and its verb. **(D)**
+- **Phrase vs word-by-word.** Word highlight (PVP, PROMO, CHOICE presets) suits fast, energetic narration. Phrase captions (SKIT, AISCENE) suit story narration where reading whole thoughts matters. **(D)** **WORLD now shows one word at a time as it is spoken, a tiny word ("a", "I", "in") riding with the next, a page always ending at punctuation, speaker colours kept (`"captionWords": 1` in `config/formats.json`; override per edit with `"caption_words"`).** **(O: owner, 2026-11-30, "do what the data suggests"; C: edit-study §9, story Shorts median 2 words, fast-growing story accounts 1)**
+- Elsewhere: one to three words per caption page for fast lines. Break at natural phrase boundaries, never between a name and its verb. **(D)**
 - Captions disappear on text cards (automatic) and anywhere the screen already shows the same words. Never show the same words twice. **(D)**
 - But a card must then show **the whole spoken line**. A card reading "In my world..." over the spoken line "In my world, everyone gets one slug" leaves a muted viewer without the rule. Either put the full line on the card, or set `"captions": true` on that scene and keep the card text short and different. *(Found in the first toolkit review, 2026-11-24.)* **(D)**
 

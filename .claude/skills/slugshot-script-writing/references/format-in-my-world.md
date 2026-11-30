@@ -36,3 +36,15 @@ Rule line · "you see" explanation · townsfolk examples (often three) · narrat
 - A plain hidden-power save leans slightly towards flops; prefer a reframing payoff.
 - Gemini's six formula routes (formulas.md) are templates to try.
 - Breaking out in the under-5-day posts on 26 Nov: fourth-wall / platform-as-physics premises and language-rule comedies. One snapshot only.
+
+## Fast-growing accounts and hit-vs-miss pairs (30 Nov 2026; `docs/creative/edit-study.md` §6 and §8, ledger `EDIT-STUDY-202611`)
+
+The fastest-growing Roblox TikTok accounts in November 2026 were new In This Town story accounts (neyroblox23, 70.7k followers in 8 days; goopie.yt, 142k in 18; elii.rbl, 109k in 24), with hit after hit. Within established YouTube story channels, editing did not separate hits from misses; the premise did. All of this is title-level reading and small samples (C/D): write variants and test.
+
+- **Personal stakes.** Hits put the rule on the narrator's own life and relationships: family, school, their name, their body ("every kid looks exactly like their dad… except me", "everyone laughed at my weak arms… until", "moms only say yes"). Misses of the same accounts and channels are strange outside things with no "me" in them (a sock monster, a ticklish floor, "everything has a health bar"). "Except me" itself is a convention in every tier (above), so the edge is the stakes, not the phrase: vary the wording.
+- **Stakes in the hook.** Hits lean on stakes over mystery (14 vs 9 stakes hooks, 4 vs 7 mystery, §6).
+- **Ride what's hot, inside the rule.** Fast-growers' biggest hits built the rule on a current meme (the Huss meme: 14.7M and 11.8M plays) or a popular Roblox game's mechanic (throwing food to animals, stealing eggs from monsters: 14.8M and 4.3M). Check the trend's state first (emerging or active, not saturated), keep it truthful to Slugshot's canon, and never put third-party audio in a master.
+- **Characters speak.** Half the fast-grower videos give characters their own voices instead of narrating every line (4 of 8 vs 2 of 15 established hits). Write lines a character can say, in `ss dialogue` format.
+- **A series of standalone stories in one world**, posted often (fast-growers post 5–14 a week). This agrees with the sequel caution above: recurring world and characters, not "Part 3".
+- **Payoff:** "weakness becomes the answer" (weak arms, human hands among cows) is common in fast-grower hits. The plain hidden-power save still leans towards flops (above), so make the weakness reframe the situation rather than unlock a power.
+- **Production side** (the edit, not the script): one-word captions and a new shot per phrase (`captionWords`, auto-director). Write lines that each give the camera something to show.

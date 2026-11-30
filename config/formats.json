@@ -17,7 +17,7 @@
   },
   "WORLD": {
     "description": "In My World / In This Town story. Fiction: the label stays on screen.",
-    "fit": "blur", "captions": "phrases", "accent": "#9ad0ff", "captionTop": 0.7, "clipVolume": 0.15,
+    "fit": "blur", "captions": "phrases", "captionWords": 1, "accent": "#9ad0ff", "captionTop": 0.7, "clipVolume": 0.15,
     "label": "Fictional story", "endCard": true, "endCardTitle": "SLUGSHOT", "endCardSubtitle": "A Roblox creature-combat game"
   },
   "SKIT": {

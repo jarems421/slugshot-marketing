@@ -23,16 +23,16 @@ Don't cut:
 
 ## Zooms and punch-ins (`"punch_at"`, `"zoom"` in edit files)
 
-- **Punch-in** (a quick snap closer, 3 frames, then hold): on the moment of consequence: the hit, the transformation, the miss, the face. One or two per video; more and they stop meaning anything. **(D)**
-- **Slow push** (`zoom` 1.05-1.15 over the scene): stills, tension before a reveal, an emotional line. Not on fast gameplay, where it fights the action. **(D)**
+- **Punch-in** (a quick snap closer, 3 frames, then hold): on the moment of consequence: the hit, the transformation, the miss, the face. One or two per video; more and they stop meaning anything. **(C: 120 Shorts, median 0 per video, at most 2 in story; edit-study §9)**
+- **Slow push** (`zoom` 1.05-1.15 over the scene): stills, tension before a reveal, an emotional line. Not on fast gameplay, where it fights the action. **(D; no support in edit-study §9: about 0% slow zooms in every format, because those creators animate scenes instead of using stills. Use it only for stills we must use.)**
 - Never zoom so far that the slug, projectile or HUD element the beat is about leaves the frame. Check on a frame sheet. **(research PDF: keep critical action in the vertical crop)**
 - In crop mode, the frame is already about 3x tighter than the 16:9 source. Decide crop vs blur per clip: crop when the action is central and the HUD isn't needed; blur when the whole arena or UI matters. **(D)**
 
 ## Transitions
 
-- The default is a hard cut. **(D)**
+- The default is a hard cut. **(C: 94-97% of picture changes in story and skit Shorts are plain cuts; edit-study §9)**
 - `"transition": "fade"` (fade from black) only for a change of time, place or reality (into a dream, an AI scene, "the next day"). It tells the viewer "something different now". **(D)**
-- No spinning, glitch or swipe transitions as decoration; they read as template content and cost clarity. **(D)**
+- No spinning, glitch or swipe transitions as decoration; they read as template content and cost clarity. **(C: transition effects are 0-1% of changes in every format; edit-study §9)**
 
 ## Gameplay visibility on phones
 
