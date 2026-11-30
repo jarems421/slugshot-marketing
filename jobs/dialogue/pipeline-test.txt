@@ -1,0 +1,19 @@
+# Pipeline test for ss make (2026-11-30): not a video idea. Exercises narration, a character line, a gesture,
+# a Floppy hero shot in a scripted pause, a crowd reaction and a ring of watchers on the plaza.
+# Game truth: Floppy deals 7 damage, never transforms (he tumbles), no knockback. Fiction: label on screen.
+#@ location: plaza
+#@ me: kai
+#@ cast: raf
+#@ with: floppy=kai
+#@ crowd: ring
+#@ format: WORLD
+NARRATOR (hooking the viewer in, playful): In my world, if you laugh at someone's slug, you have to take one hit from it.
+NARRATOR (amused): Raf laughed at my Floppy.
+#> raf laughs
+RAF (mocking, delighted): Seven damage? That's adorable.
+NARRATOR (dry, building): So Floppy got his one hit.
+[beat 1.6]
+#> @L4.end+0.15 kai shoots Floppy at raf nervous
+#> crowd gasps
+RAF (stunned, quiet): ...Ow.
+NARRATOR (deadpan button): Seven damage. Nobody laughs at Floppy anymore.

@@ -14,6 +14,8 @@ Slugshot marketing commands. Run from this folder as `.\ss <command> ...` (ss.cm
   render <job> <clip> [--format PVP] ...     Remotion template -> exports\<job>.mp4, then QC (scripts\render.py -h)
   batch <jobs\file.json>                     several variants from one set of assets (scripts\batch.py -h)
   assemble <jobs\edit.json>                  multi-scene video: clips, stills, cards, script/VO, music, SFX
+  edit <tools|plan|check|review> ...         edit toolkit: tools per phase, beat plan, advisory checks (scripts\edit_toolkit.py -h)
+  make <jobs\dialogue\x.txt> [--finish]      one-command video: voices, auto-director, film steps; --finish edits (scripts\make_video.py -h)
   candidates <video> <gemini.csv>            cut Gemini's timestamped moments (+/- 5 s) for human review
   qc <file.mp4> ...                          technical checks: size, codec, loudness, black/frozen/silent parts
   sheet <file.mp4> [--every 1]               frame sheet for creative review (<file>.sheet.jpg)
@@ -92,6 +94,8 @@ switch ($cmd) {
     'render' { & $Py scripts\render.py @rest }
     'batch' { & $Py scripts\batch.py @rest }
     'assemble' { & $Py scripts\assemble.py @rest }
+    'edit' { & $Py scripts\edit_toolkit.py @rest }
+    'make' { & $Py scripts\make_video.py @rest }
     'candidates' { & $Py scripts\candidates.py @rest }
     'sheet' { & $Py scripts\sheet.py @rest }
     'roblox' {

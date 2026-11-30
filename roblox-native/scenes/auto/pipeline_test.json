@@ -1,0 +1,242 @@
+{
+ "id": "pipeline_test",
+ "note": "auto-directed from jobs/dialogue/pipeline-test.txt (tools/director.py)",
+ "format": "vertical",
+ "truth": {
+  "mode": "staged_fiction",
+  "source": "staged_runtime",
+  "gameplay_mechanics": "fictional",
+  "match_outcome": "n/a",
+  "label": "Fictional story"
+ },
+ "dialogue": "out/dialogue/pipeline-test/dialogue.json",
+ "set": {
+  "kind": "place",
+  "origin": [
+   19,
+   0,
+   20
+  ],
+  "yaw": 0
+ },
+ "capture": {
+  "ui": "hidden",
+  "sample": 0.5
+ },
+ "marks": {
+  "kai_m": [
+   0.0,
+   0,
+   -4.5,
+   0.0
+  ],
+  "raf_m": [
+   0.0,
+   0,
+   -19.0,
+   180.0
+  ],
+  "raf_chest": [
+   0.0,
+   2.6,
+   -19.0,
+   0
+  ],
+  "raf_kb": [
+   0.0,
+   0,
+   -25.0,
+   180.0
+  ],
+  "centre": [
+   0.0,
+   0,
+   -10.0,
+   0
+  ]
+ },
+ "actors": {
+  "kai": {
+   "kind": "human",
+   "human": "kai",
+   "mark": "kai_m",
+   "face": "raf",
+   "blaster": true,
+   "loaded": "Floppy"
+  },
+  "raf": {
+   "kind": "human",
+   "human": "raf",
+   "mark": "raf_m",
+   "face": "kai",
+   "blaster": false
+  }
+ },
+ "shots": [
+  {
+   "preset": "wide",
+   "target": "kai",
+   "size": 4.5,
+   "side": 15,
+   "fov": 46,
+   "duration": 1.1,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "kai",
+   "size": 2.4,
+   "side": -20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.7,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "raf",
+   "size": 1.6,
+   "side": 25,
+   "fov": 36,
+   "tight": "reaction after a pause",
+   "duration": 1.688,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "raf",
+   "size": 2.4,
+   "side": -20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.02,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "kai",
+   "size": 2.4,
+   "side": 20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 0.895,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "raf",
+   "size": 1.6,
+   "side": -25,
+   "fov": 36,
+   "tight": "reaction after a pause",
+   "duration": 2.22,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "kai",
+   "size": 1.6,
+   "side": 25,
+   "fov": 36,
+   "tight": "reaction after a pause",
+   "duration": 1.651,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "kai",
+   "size": 2.0,
+   "side": 25,
+   "fov": 36,
+   "tight": "reaction after a pause",
+   "duration": 1.08,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "raf",
+   "size": 2.4,
+   "side": 20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 2.632,
+   "solid_extras": true
+  },
+  {
+   "preset": "wide",
+   "target": "raf",
+   "size": 4.5,
+   "side": -15,
+   "fov": 46,
+   "duration": 0.679,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "kai",
+   "size": 2.4,
+   "side": 25,
+   "fov": 36,
+   "duration": 1.64,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "kai",
+   "size": 2.4,
+   "side": -25,
+   "fov": 36,
+   "duration": 2.945,
+   "solid_extras": true
+  }
+ ],
+ "timeline": [
+  {
+   "time": 6.483,
+   "actor": "raf",
+   "action": "gesture",
+   "move": "laugh",
+   "duration": 1.6
+  },
+  {
+   "time": 12.616,
+   "actor": "kai",
+   "action": "shoot",
+   "slug": "Floppy",
+   "target": "raf_chest",
+   "victim": "raf",
+   "mood": "nervous"
+  }
+ ],
+ "ambient": {
+  "seed": 7,
+  "clear": [
+   "kai_m",
+   "raf_m"
+  ],
+  "clear_radius": 3,
+  "groups": [
+   {
+    "activities": [
+     "ring"
+    ],
+    "focus": "centre",
+    "people": 10,
+    "slugs": 3,
+    "radius": 13,
+    "open": [
+     150,
+     210
+    ]
+   }
+  ],
+  "reactions": [
+   {
+    "at": 14.066,
+    "kind": "gasp",
+    "focus": "raf",
+    "hold": 1.6
+   }
+  ]
+ }
+}

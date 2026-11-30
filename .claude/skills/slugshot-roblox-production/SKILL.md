@@ -9,6 +9,17 @@ Follow the [production quality bar](../../../docs/production-quality.md) and [St
 
 Set a truth class on each scene and take. Use staged_gameplay, staged_fiction or hybrid_bridge, with the required label on fiction and bridges. Use authentic_gameplay only for a captured match. Check the [game facts](../../../docs/game-truth.md) before staging any mechanic. Record original or licensed material in the scene library or asset licence register.
 
+## Fast route: `ss make` (the 30-minute pipeline, 2026-11-30)
+
+For a story, skit or promo told by lines and simple stage directions, the auto-director (`roblox-native/tools/director.py`) writes the whole spec, so no beat is hand-written:
+
+1. The script is the `ss dialogue` file plus `#@` settings (location, me, cast, with, crowd, format) and `#>` stage directions ("kai shoots Floppy at raf", "crowd gasps", "raf walks to kai", "kai smiles", "wide", "hold 3"); `python roblox-native/tools/director.py -h` lists them. A slug shot needs a `[beat 1.2]` where it lands.
+2. `.\ss make jobs\dialogue\<id>.txt`: script check, voices, auto-direction (`scenes/auto/<id>.json`: staging off cracks, a steady shot per phrase about every 1.2 s, close-ups for reactions, wides for the crowd, hero shots, crowd and acting passes), validation, the edit plan, and `out/make/<id>/film.luau` + `film-steps.txt`.
+3. Studio steps from `film-steps.txt` (on `SlugshotMarketing.rbxlx` only; `ss roblox switch` only when the owner asks): the scene is hot-loaded through `_G.SlugshotSceneSpecs`, so there's no rebuild. Keep Studio visible (filming runs about 3x faster).
+4. `.\ss make jobs\dialogue\<id>.txt --finish --take <take> --film-seconds N`: decode (up to 3 soft frames are kept with a note; missing frames stop it), slow-motion re-timing, world sound, hit sounds, the edit with one-word captions and the house bed, QC, `ss edit check`, and a timing log against 30 minutes.
+
+First run (pipeline-test, 22 s, 2026-11-30): 14.2 min end to end with Studio rendering at 14.6 fps (not in front). The hand route below stays for scenes that need custom staging, props or hand-tuned cameras.
+
 ## Workflow
 
 1. **Script first.** `jobs/dialogue/<id>.txt` (cast script) → `.\ss dialogue <file>`.
@@ -57,6 +68,7 @@ Set a truth class on each scene and take. Use staged_gameplay, staged_fiction or
 - **Sets**: the hub plaza, Slug Grove and training arena, plus temporary locations (`bedroom`, `classroom`, `wild_cavern`, `market`) via `"set": {"kind": "location", "location": "<name>"}`, which bring their own named marks. Spots, origins and how to add a location: [references/sets.md](references/sets.md).
 - **Background life**: an `ambient` block adds dressed extras and slugs (a busy hangout for talking scenes; nobody, a ring of watchers or a scatter for duels), the grove's recreated residents, and crowd `reactions` anchored to script lines. Format: [references/scene-specs.md](references/scene-specs.md).
 - **Floors**: saved floor maps keep extras off cracks; the runtime grounds every actor on solid floor. `ss roblox validate` warns about hero marks on a crack.
+- **Slug shots** (2026-11-30): every `shoot` beat becomes a hero shot (aim, ride, impact, speed ramp, wisps); write `victim`, `knockback`, `mood` or `ability` on the beat and leave a pause in the narration. [references/directing.md](references/directing.md) §9.
 - **Framing**: wider by default (`wide`, `medium`, close-ups only for reactions and tension, marked `tight`). Fix every validator framing warning before filming: [references/directing.md](references/directing.md).
 
 ## Bilingual reuse
