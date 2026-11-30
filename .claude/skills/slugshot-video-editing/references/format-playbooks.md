@@ -21,7 +21,8 @@ The research PDF's starting mix for six daily edits is a hypothesis, not an opti
 
 - Rule -> violation -> consequence -> twist. State the rule in the first line. **(research PDF; C: reference clips)**
 - Six to ten visual beats at most; stills with slow push are fine. **(research PDF)**
-- The "Fictional story" label stays on; canon stays canon (Floppy never transforms, even in a dream, unless clearly a fantasy and labelled). **(A/research PDF)**
+- No on-screen "Fictional story" label: an In My World story is obviously fiction; say "story" in the caption or hashtags. Add a label only where staged footage could pass for real gameplay. **(O: owner, 2026-11-28 and 2026-11-30)** Canon stays canon (Floppy never transforms, even in a dream, unless clearly a fantasy). **(A/research PDF)**
+- Sound: no constant crowd murmur under the story (owner 2026-11-30: the background "is just kind of shit"); the world track keeps the place's ambience and the crowd's reactions on key beats. Pick the bed by the story's mood (`#@ mood:` in `ss make`): top story Shorts match music to mood. **(O; C: edit-study §6)**
 - Settle the story with real gameplay where possible ("settle it with a duel"), clearly marked as the real part. **(D)**
 
 ## Character, dance and skit (preset SKIT): "build slug recognition"

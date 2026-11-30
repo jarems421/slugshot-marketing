@@ -1,12 +1,13 @@
 # Pipeline test for ss make (2026-11-30): not a video idea. Exercises narration, a character line, a gesture,
 # a Floppy hero shot in a scripted pause, a crowd reaction and a ring of watchers on the plaza.
-# Game truth: Floppy deals 7 damage, never transforms (he tumbles), no knockback. Fiction: label on screen.
+# Game truth: Floppy deals 7 damage, never transforms (he tumbles), no knockback. An obvious story: no on-screen label.
 #@ location: plaza
 #@ me: kai
 #@ cast: raf
 #@ with: floppy=kai
 #@ crowd: ring
 #@ format: WORLD
+#@ mood: comedy
 NARRATOR (hooking the viewer in, playful): In my world, if you laugh at someone's slug, you have to take one hit from it.
 NARRATOR (amused): Raf laughed at my Floppy.
 #> raf laughs

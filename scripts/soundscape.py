@@ -1,6 +1,6 @@
 r"""The world's sound for a filmed scene (owner, 2026-11-27: "spatial ambience, crowd audio and environmental sounds").
 
-  python scripts/soundscape.py <scene_id> <take_manifest.json> <out.wav>
+  python scripts/soundscape.py <scene_id> <take_manifest.json> <out.wav> [--no-murmur]
 
 Reads the scene spec (expanded the way the runtime films it: crowds, reactions, acting) and the take manifest's
 camera samples, and writes one stereo track to mix under dialogue and music (`"ambience"` in an ss assemble edit):
@@ -143,7 +143,7 @@ def seen(cam, p):
     return w, max(-1, min(1, pan))
 
 
-def build(scene_id, manifest_path, out):
+def build(scene_id, manifest_path, out, murmur=True):
     spec = load_spec(scene_id)
     manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
     seconds = float(manifest.get("duration_out") or manifest["frames"] / 30)
@@ -153,8 +153,9 @@ def build(scene_id, manifest_path, out):
     cams = Camera(manifest.get("camera", []))
     people = [n for n in spec["actors"] if n.startswith("amb_p")]
     n = len(world)
-    # crowd murmur that follows the picture
-    if people and cams.s:
+    # crowd murmur that follows the picture (--no-murmur for ss make videos: owner 2026-11-30, the background "is just
+    # kind of shit"; Gemini heard a muddy chatter loop cluttering the low-mids under the whole video)
+    if murmur and people and cams.s:
         bed = crowd_audio.murmur(seconds, density=min(9, max(2, len(people) // 2)), seed=7, distance=0.4)[:n]
         steps = np.arange(0, seconds, 0.25)
         gain, pan = [], []
@@ -214,7 +215,8 @@ def build(scene_id, manifest_path, out):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 4:
+    args = [x for x in sys.argv[1:] if x != "--no-murmur"]
+    if len(args) != 3:
         print(__doc__)
     else:
-        print(build(sys.argv[1], sys.argv[2], sys.argv[3]))
+        print(build(*args, murmur="--no-murmur" not in sys.argv))

@@ -16,9 +16,9 @@
     "label": "", "endCard": true, "endCardTitle": "WHICH SLUG?", "endCardSubtitle": "Tell us in the comments"
   },
   "WORLD": {
-    "description": "In My World / In This Town story. Fiction: the label stays on screen.",
+    "description": "In My World / In This Town story. Obviously fiction, so no on-screen label (owner, 2026-11-28 and 2026-11-30); say story in the caption or hashtags, and set an edit's label where staged footage could pass for real gameplay.",
     "fit": "blur", "captions": "phrases", "captionWords": 1, "accent": "#9ad0ff", "captionTop": 0.7, "clipVolume": 0.15,
-    "label": "Fictional story", "endCard": true, "endCardTitle": "SLUGSHOT", "endCardSubtitle": "A Roblox creature-combat game"
+    "label": "", "endCard": true, "endCardTitle": "SLUGSHOT", "endCardSubtitle": "A Roblox creature-combat game"
   },
   "SKIT": {
     "description": "Character comedy, dance or meme format.",

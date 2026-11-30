@@ -11,6 +11,10 @@ The script is the ordinary `ss dialogue` file. Two kinds of comment lines (which
   #@ with: floppy=kai           a slug that stays beside its owner
   #@ crowd: hangout             hangout (people around, default on the plaza and grove) | ring | none
   #@ format: WORLD              the edit preset
+  #@ mood: comedy               ss make's music bed: comedy, silly, mystery, sad, wholesome, tense, horror, showdown,
+                                awkward, chase, victory (default the house bed); or #@ music: <licensed file>
+  #@ murmur: on                 ss make: keep the constant crowd murmur (off by default; reactions always stay)
+  #@ label: Fictional story     ss make: an on-screen label (none by default for an obvious story)
 
   #> kai shoots Floppy at raf                     a hero slug shot (any species; "with shove punch", "nervous")
   #> raf walks to kai | raf runs to kai           move next to someone

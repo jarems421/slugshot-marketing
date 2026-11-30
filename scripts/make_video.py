@@ -20,6 +20,12 @@ ROOT = Path(__file__).resolve().parent.parent
 PY = sys.executable
 TOOLS = ROOT / "roblox-native" / "tools"
 HOUSE_BED = "assets/music/M2a-cavern-sneak-chill-nature-subtle.wav"
+# Top story Shorts use a bed that matches the story's mood (edit-study §6 music descriptions); `#@ mood:` picks one of the
+# owner-approved scene beds (audio-design.md), `#@ music:` names any licensed file instead.
+MOOD_BEDS = {"comedy": "S01-upbeat-fun.mp3", "silly": "S08-silly.mp3", "mystery": "S03-mystery-nature-subtle.wav",
+             "sad": "S04-sad-nature-subtle.wav", "wholesome": "S05-wholesome-nature-subtle.wav", "tense": "S02-tense.mp3",
+             "horror": "S09-dread.mp3", "showdown": "S06-showdown.mp3", "awkward": "S10-awkward-nature-subtle.wav",
+             "chase": "S11-chase.mp3", "victory": "S07-victory.mp3"}
 EDIT_FORMAT = {"WORLD": "story_time", "PROMO": "devlog_promo", "SKIT": "skit", "PVP": "prank_event"}
 TARGET_MIN = 30
 
@@ -159,7 +165,8 @@ def finish(script, a):
         clock.stage("slowmo", lambda: run([PY, TOOLS / "take.py", "warp", take_json, manifest]))
         dialogue = manifest.parent / "warped" / take / "dialogue.json"
     world = ROOT / "out" / "takes" / f"{take}_world.wav"
-    clock.stage("world", lambda: run([PY, ROOT / "scripts" / "soundscape.py", scene_id, take_json, world]))
+    murmur = [] if st.get("murmur", "off").lower() in ("on", "yes", "true") else ["--no-murmur"]
+    clock.stage("world", lambda: run([PY, ROOT / "scripts" / "soundscape.py", scene_id, take_json, world, *murmur]))
     hits = json.loads(subprocess.run([PY, TOOLS / "scene.py", "sfx", scene_id], cwd=ROOT, capture_output=True,
                                      text=True, encoding="utf-8", check=True).stdout or "[]")
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video],
@@ -169,9 +176,12 @@ def finish(script, a):
     edit = {
         "_about": f"made by ss make from {Path(script).as_posix()} (auto-directed take {take})",
         "concept": "".join(w.title() for w in scene_id.split("_")), "hook_id": "Auto", "format": info["preset"],
-        "label": "Fictional story", "language": "en",
+        # no on-screen label by default: an In My World story is obviously fiction (owner, 2026-11-28 and 2026-11-30);
+        # `#@ label: Fictional story` puts one back where staged footage could pass for real gameplay
+        "label": st.get("label", ""), "language": "en",
         "dialogue": dialogue.relative_to(ROOT).as_posix(),
-        "music": st.get("music", HOUSE_BED), "music_db": -6,
+        "music": st.get("music") or f"assets/music/{MOOD_BEDS.get(st.get('mood', '').lower(), Path(HOUSE_BED).name)}",
+        "music_db": -6,
         "ambience": world.relative_to(ROOT).as_posix(),
         "sfx": [{"src": h["src"], "at": h["at"], "db": h.get("db", -4)} for h in hits],
         "emphasis": names, "hook": "", "end_card": False,
