@@ -184,8 +184,14 @@ def finish(script, a):
     run([PY, ROOT / "scripts" / "edit_toolkit.py", "check", job, "--format", info["format"]])
     clock.stage("edit", lambda: run([PY, ROOT / "scripts" / "assemble.py", job]))
     clock.report()
-    print(f"Edit file: {job.relative_to(ROOT)}. Next: watch it; `ss edit review <master> --format {info['format']}` for a"
-          " Gemini first-viewer pass (about $0.05).")
+    master = sorted((ROOT / "exports").glob(f"SS_*_{info['preset']}_{edit['concept']}_{edit['hook_id']}_V*_MASTER.mp4"))[-1]
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import assemble
+    minutes = round(sum(clock.data["stages"].values()) / 60, 1)
+    print(assemble.dashboard_register(edit, master, info["preset"], minutes=minutes,
+                                      notes=f"{edit['_about']}; {minutes} min from script to master (ss make)"))
+    print(f"Watch it: http://127.0.0.1:47615/#/content   ({master.relative_to(ROOT)}; edit file {job.relative_to(ROOT)})."
+          f" `ss edit review` gives a Gemini first-viewer pass (about $0.05).")
 
 
 def main():

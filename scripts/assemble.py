@@ -276,7 +276,31 @@ def main():
                     "clip": f"{len(scenes)} scenes ({a.edit_file})", "narration": str(voice or ""),
                     "captions": captions or "", "duration_s": round(dur, 1), "qc": overall, "qc_issues": issues,
                     "experiment_id": ""})
+    if fmt != "TEST" and overall != "FAIL":
+        try:
+            print(dashboard_register(edit, Path(out), fmt))
+        except Exception as e:  # the master exists either way; say why the dashboard didn't get it
+            print(f"dashboard: not registered ({type(e).__name__}: {e})")
     sys.exit(2 if overall == "FAIL" else 0)
+
+
+def dashboard_register(edit, out, fmt, minutes=None, notes=None):
+    """Every finished master goes into the dashboard as a concept and a versioned asset (owner, 2026-11-30: "put
+    everything you do in the dashboard"). A concept the owner already has keeps its title and notes."""
+    sys.path.insert(0, str(ROOT))
+    from dashboard.store import Store
+    s = Store()
+    concept = edit["concept"]
+    cid = "CON-" + re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "-", concept).upper()[:56]
+    if not s.q("SELECT 1 FROM concepts WHERE concept_id=?", (cid,)):
+        s.save_concept({"concept_id": cid, "title": edit.get("title") or re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", concept),
+                        "format": fmt, "hook_text": edit.get("hook", ""), "notes": edit.get("_about", "")})
+    version = re.search(r"_(V\d+)_MASTER", out.name).group(1)
+    rel = out.resolve().relative_to(ROOT).as_posix()
+    aid = s.save_asset({"concept_id": cid, "language": edit.get("language", "en"), "version": version, "edit_file": rel,
+                        "fiction_label": edit.get("label", ""), "production_minutes": minutes,
+                        "notes": notes or edit.get("_about", "")})
+    return f"dashboard: {aid} ({rel}) on the Content page"
 
 
 if __name__ == "__main__":
