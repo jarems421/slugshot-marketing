@@ -51,11 +51,18 @@ HUB_CLOCK = [
 # glow fade) run on os.clock, Debris and TweenService. Takes are frame-stepped and slowed, so in the marketing copy they
 # take their clock, lifetimes, tweens and randomness from SlugshotMarketing.FilmTime, which passes straight through to
 # the real services outside a take (owner, 2026-11-26: reuse the game's impact and burrow in staged shots).
-FILM_TIME_MODULES = ["ImpactFx", "FloppyRecovery", "SlugTransformation"]
+# RammstonePunchFx (2026-11-30): Shove Punch's meteor fist and clap in hero shots, slowed with the take.
+FILM_TIME_MODULES = ["ImpactFx", "FloppyRecovery", "SlugTransformation", "RammstonePunchFx"]
 FILM_TIME_HEADER = ('local FilmTime = (require :: any)(game:GetService("ReplicatedStorage"):WaitForChild("SlugshotMarketing")'
                     ':WaitForChild("FilmTime")) -- slugshot-marketing: takes run these effects on scene time\n')
 FILM_TIME_EDITS = [("os.clock()", "FilmTime.now()"), ("Debris:AddItem(", "FilmTime.addItem("),
                    ("TweenService:Create(", "FilmTime.create("), ("Random.new()", "FilmTime.random")]
+# Module-specific edits, each matched exactly once: the punch's clap ages by frame time (dt), which a frame-stepped,
+# slowed take would race through; it ages by FilmTime.now() instead (os.clock outside a take, so the same in play).
+FILM_TIME_EXTRA = {"RammstonePunchFx": [(
+    "\tframe = RunService.RenderStepped:Connect(function(dt)\n\t\tage += dt\n",
+    "\tlocal bornAt = FilmTime.now() - age\n\tframe = RunService.RenderStepped:Connect(function()\n"
+    "\t\tage = FilmTime.now() - bornAt\n")]}
 
 
 def film_time(text):
@@ -69,6 +76,11 @@ def film_time(text):
         first = src.index("\n") + 1  # after --!strict
         body = src[first:]
         for old, new in FILM_TIME_EDITS:
+            body = body.replace(old, new)
+        for old, new in FILM_TIME_EXTRA.get(name, []):
+            if body.count(old) != 1:
+                raise SystemExit(f"{name}: expected one match for a film-time edit, found {body.count(old)}; review the "
+                                 "game's new version before patching")
             body = body.replace(old, new)
         text = text[:start] + src[:first] + FILM_TIME_HEADER + body + text[end:]
     return text

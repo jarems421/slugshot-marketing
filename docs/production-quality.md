@@ -5,6 +5,7 @@ Infrastructure is frozen. Prioritise reusable Roblox takes and finished English 
 ## Master checklist
 
 - Deliver 1080×1920 from native pixels. Film staged Roblox footage in film mode at 30 fps and decode with `ss roblox film`. Patch missing ranges until the decoder reports zero repeated frames. Inspect actual decoded frames.
+- Slug shots are hero shots (owner, 2026-11-30: they must be "consistently good"): every `shoot` beat becomes the standard aim, ride and impact sequence with a speed ramp, wind wisps and a flash on contact, and the blaster is drawn only for the shot (`roblox-native/tools/hero.py`; directing guide §9). Leave a pause in the narration for each one. Moods (Floppy only) and Shove Punch are beat options. Test scene: `scenes/hero/hero_test.json`.
 - Give every shot, acting beat, camera move and sound a job in the script. Anchor changes to the dialogue, such as a Floppy push-in that lands on his name. Check mouth timing, reaction, eyeline and the held beat before a cut.
 - Use inked characters, glowing caverns, restrained effects and legible Kalam captions. Test on a phone with sound off, then listen for intelligibility, pacing and mix.
 - Keep visuals language-neutral where possible. Record, time and caption the English and Spanish reads independently.

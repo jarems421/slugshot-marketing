@@ -436,6 +436,331 @@
     ],
     "after_rate": 0.4
    }
+  },
+  "potential_man": {
+   "note": "Potential Man: Megumi-style lookalike: navy high-collar uniform, spiky black hair",
+   "skin": [
+    241,
+    200,
+    165
+   ],
+   "shirt_template": 7536256574,
+   "pants_template": 7536257466,
+   "face_style": "boy",
+   "meshes": [
+    {
+     "name": "hair",
+     "mesh": 16732609281,
+     "texture": 16732615558,
+     "offset": [
+      0.043,
+      0.499,
+      0.048
+     ]
+    },
+    {
+     "name": "collar",
+     "mesh": 15547760507,
+     "texture": 15547856752,
+     "part": "Torso",
+     "offset": [
+      0,
+      1.032,
+      0.017
+     ]
+    }
+   ],
+   "source": "Parody lookalike (owner exception 2026-11-28, risk accepted): clothing templates and meshes from free public Creator Store models, applied by ID at play time (runtime/CastServer); nothing bought or uploaded. Store models: 8011239500 (uniform), 17831033440 (hair, collar)",
+   "mannerisms": {
+    "note": "calm, smug, edgy: still, arms folded, eyes half shut, looks away; barely moves",
+    "base": {
+     "smirk": 0.6,
+     "squint": 0.45
+    },
+    "sway": 0.03,
+    "rest": "arms_crossed",
+    "idle": [
+     [
+      "tilt",
+      1
+     ]
+    ],
+    "gap": [
+     6.0,
+     10.0
+    ],
+    "talk": [
+     [
+      "tilt",
+      1
+     ]
+    ],
+    "talk_rate": 0.2,
+    "listen": [
+     [
+      "nod",
+      1
+     ]
+    ],
+    "listen_rate": 0.1,
+    "after": [
+     [
+      "tilt",
+      1
+     ]
+    ],
+    "after_rate": 0.25,
+    "after_face": {
+     "smirk": 0.8
+    }
+   }
+  },
+  "goat_ku": {
+   "note": "Goat Ku: Super Saiyan Goku-style lookalike: orange-and-blue gi, gold spiky hair",
+   "skin": [
+    255,
+    214,
+    170
+   ],
+   "shirt_template": 4342231565,
+   "pants_template": 4342232906,
+   "face_style": "boy",
+   "meshes": [
+    {
+     "name": "hair",
+     "mesh": 3985379758,
+     "size": [
+      2.8,
+      3,
+      3
+     ],
+     "offset": [
+      -0.025,
+      1.1,
+      0.5
+     ],
+     "rot": [
+      0,
+      180,
+      0
+     ],
+     "color": [
+      255,
+      222,
+      96
+     ]
+    }
+   ],
+   "source": "Parody lookalike (owner exception 2026-11-28, risk accepted): clothing templates and meshes from free public Creator Store models, applied by ID at play time (runtime/CastServer); nothing bought or uploaded. Store models: 4697703603 (gi, hair)",
+   "mannerisms": {
+    "note": "cheerful, naive, bouncy: big smile, friendly waves, never takes it seriously",
+    "base": {
+     "smile": 0.7
+    },
+    "sway": 0.1,
+    "idle": [
+     [
+      "happy",
+      1
+     ],
+     [
+      "nod",
+      1
+     ]
+    ],
+    "gap": [
+     3.5,
+     6.0
+    ],
+    "talk": [
+     [
+      "explain",
+      2
+     ],
+     [
+      "wave",
+      1
+     ]
+    ],
+    "talk_rate": 0.6,
+    "listen": [
+     [
+      "nod",
+      2
+     ],
+     [
+      "tilt",
+      1
+     ]
+    ],
+    "listen_rate": 0.4,
+    "after": [
+     [
+      "happy",
+      1
+     ],
+     [
+      "nod",
+      1
+     ]
+    ],
+    "after_rate": 0.4,
+    "after_face": {
+     "smile": 0.9
+    }
+   }
+  },
+  "egg_sukuna": {
+   "note": "background easter egg: Sukuna-style (pink undercut, face markings, white kimono top)",
+   "skin": [
+    241,
+    200,
+    165
+   ],
+   "shirt_template": 14946512447,
+   "pants_template": 15440080312,
+   "face_style": "boy",
+   "meshes": [
+    {
+     "name": "markings",
+     "mesh": 14977249825,
+     "texture": 14977252183
+    },
+    {
+     "name": "hair",
+     "mesh": 15368696681,
+     "texture": 15368622628,
+     "offset": [
+      0,
+      0.394,
+      0.085
+     ]
+    }
+   ],
+   "source": "Parody lookalike (owner exception 2026-11-28, risk accepted): clothing templates and meshes from free public Creator Store models, applied by ID at play time (runtime/CastServer); nothing bought or uploaded. Store models: 17831028706"
+  },
+  "egg_gojo": {
+   "note": "background easter egg: Gojo-style (white spiky hair, black blindfold, navy high-collar uniform)",
+   "skin": [
+    245,
+    215,
+    190
+   ],
+   "shirt_template": 7536256574,
+   "pants_template": 7536257466,
+   "face_style": "boy",
+   "meshes": [
+    {
+     "name": "hair",
+     "mesh": 16732609281,
+     "offset": [
+      0.043,
+      0.52,
+      0.048
+     ],
+     "color": [
+      242,
+      244,
+      250
+     ]
+    },
+    {
+     "name": "blindfold",
+     "box": [
+      2.08,
+      0.32,
+      1.08
+     ],
+     "offset": [
+      0,
+      0.08,
+      0
+     ],
+     "color": [
+      18,
+      18,
+      22
+     ]
+    }
+   ],
+   "source": "Parody lookalike (owner exception 2026-11-28, risk accepted): clothing templates and meshes from free public Creator Store models, applied by ID at play time (runtime/CastServer); nothing bought or uploaded. Store models: 8011239500 (uniform), 17831033440 (hair, tinted white); blindfold is ours"
+  },
+  "egg_vegeta": {
+   "note": "background easter egg: Vegeta-style (black upright flame hair, blue suit, white chest armour)",
+   "skin": [
+    241,
+    196,
+    150
+   ],
+   "colors": {
+    "Torso": [
+     40,
+     62,
+     160
+    ],
+    "LeftArm": [
+     40,
+     62,
+     160
+    ],
+    "RightArm": [
+     40,
+     62,
+     160
+    ],
+    "LeftLeg": [
+     40,
+     62,
+     160
+    ],
+    "RightLeg": [
+     40,
+     62,
+     160
+    ]
+   },
+   "face_style": "boy",
+   "meshes": [
+    {
+     "name": "hair",
+     "mesh": 12182774573,
+     "size": [
+      2.55,
+      3.084,
+      2.953
+     ],
+     "offset": [
+      0,
+      0.875,
+      0.51
+     ],
+     "color": [
+      22,
+      22,
+      26
+     ]
+    },
+    {
+     "name": "armour",
+     "box": [
+      2.08,
+      1.1,
+      1.12
+     ],
+     "part": "Torso",
+     "offset": [
+      0,
+      0.42,
+      0
+     ],
+     "color": [
+      240,
+      240,
+      236
+     ]
+    }
+   ],
+   "source": "Parody lookalike (owner exception 2026-11-28, risk accepted): clothing templates and meshes from free public Creator Store models, applied by ID at play time (runtime/CastServer); nothing bought or uploaded. Store models: 12322488367 (hair, tinted black); suit colours and armour are ours"
   }
  },
  "human_moves": {
@@ -1229,6 +1554,166 @@
     }
    ],
    "source": "authored: R6 seated (2026-11-27): both legs forward at the hips, body lowered half a stud; holds while its duration lasts, upper body free for other gestures; put the mark on the seat's front edge"
+  },
+  "pushup": {
+   "keys": [
+    {
+     "t": 0,
+     "joints": {
+      "Root": [
+       -84,
+       0,
+       0,
+       0,
+       -1.9,
+       0
+      ],
+      "RightShoulder": [
+       88,
+       0,
+       10
+      ],
+      "LeftShoulder": [
+       88,
+       0,
+       -10
+      ],
+      "Neck": [
+       30,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 0.4,
+     "joints": {
+      "Root": [
+       -80,
+       0,
+       0,
+       0,
+       -2.35,
+       0
+      ],
+      "RightShoulder": [
+       100,
+       0,
+       22
+      ],
+      "LeftShoulder": [
+       100,
+       0,
+       -22
+      ],
+      "Neck": [
+       34,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 0.8,
+     "joints": {
+      "Root": [
+       -84,
+       0,
+       0,
+       0,
+       -1.9,
+       0
+      ],
+      "RightShoulder": [
+       88,
+       0,
+       10
+      ],
+      "LeftShoulder": [
+       88,
+       0,
+       -10
+      ],
+      "Neck": [
+       30,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "loop": true,
+   "source": "authored (2026-11-28, Goat Ku's training): the body pitched flat from the root and lowered, arms down to the floor, dipping on a 0.8 s loop; check in a still"
+  },
+  "hand_sign": {
+   "keys": [
+    {
+     "t": 0,
+     "joints": {}
+    },
+    {
+     "t": 0.3,
+     "joints": {
+      "RightShoulder": [
+       78,
+       0,
+       -38
+      ],
+      "LeftShoulder": [
+       78,
+       0,
+       38
+      ],
+      "Neck": [
+       -6,
+       0,
+       0
+      ],
+      "Waist": [
+       -4,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "mask": "upper",
+   "source": "authored (2026-11-28, Potential Man's summoning sign): both hands brought together in front of the chest, head down a touch; R6 has no fingers, the pose reads as the sign"
+  },
+  "hands_pockets": {
+   "keys": [
+    {
+     "t": 0,
+     "joints": {}
+    },
+    {
+     "t": 0.35,
+     "joints": {
+      "RightShoulder": [
+       -8,
+       0,
+       6
+      ],
+      "LeftShoulder": [
+       -8,
+       0,
+       -6
+      ],
+      "Waist": [
+       0,
+       8,
+       0
+      ],
+      "Neck": [
+       0,
+       22,
+       0
+      ]
+     }
+    }
+   ],
+   "mask": "upper",
+   "source": "authored (2026-11-28): arms hanging straight and slightly back (hands in pockets on a blocky rig), body and head turned away"
   }
  },
  "extras_wardrobe": {

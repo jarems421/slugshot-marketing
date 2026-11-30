@@ -149,6 +149,30 @@ def calibrate(video):
     return x0, y0, (x1 - x0) // 2 * 2, (y1 - y0) // 2 * 2
 
 
+def lighting_plan(best, alt, reach=20, k=4):
+    """Each frame filled from a later recording -> (that recording, up to k nearby indices both recordings hold, with
+    the first recording's copy chosen), the indices its lighting is matched over."""
+    plan = {}
+    for i, (_, vi, _) in sorted(best.items()):
+        if vi == 0:
+            continue
+        near = sorted((j for j in alt.get(vi, {}) if best.get(j, (0, 0))[1] == 0 and abs(j - i) <= reach),
+                      key=lambda j: abs(j - i))[:k]
+        if near:
+            plan[i] = (vi, tuple(near))
+    return plan
+
+
+def lighting_frames(plan, best, alt):
+    """Recording -> the frame numbers a lighting plan reads, so each recording is walked once (seeking to every frame
+    from the start took hours on a long take with hundreds of patched frames)."""
+    want = {}
+    for vi, near in plan.values():
+        want.setdefault(0, set()).update(best[j][2] for j in near)
+        want.setdefault(vi, set()).update(alt[vi][j] for j in near)
+    return want
+
+
 def film(take_path, videos, out, crf):
     """Film-mode recordings (Scene.film) -> exact 30 fps, upright 1080x1920 footage from native pixels.
 
@@ -292,36 +316,46 @@ def film(take_path, videos, out, crf):
 
     # Passes of one take can be lit a little differently (owner, 2026-11-26: patched frames flashed lighter in the
     # cavern's upper half). Each frame filled from a later recording is matched to the first recording with a smooth
-    # per-pixel gain, learnt from up to four nearby indices both recordings hold.
-    def frame_at(vi, fn):
-        g = geoms[vi]
-        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(videos[vi]), "-fps_mode", "passthrough",
-                              "-vf", f"select=eq(n\\,{fn}),crop={w}:{h}:{g[0]}:{g[1]}", "-frames:v", "1",
-                              "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
-        return np.frombuffer(raw, np.uint8).reshape(h, w, 3).astype(np.float32)
+    # per-pixel gain, learnt from up to four nearby indices both recordings hold. Gains are kept at 1/48 size (they are
+    # smooth) and scaled up as each frame is written.
+    from PIL import Image
+    sw, sh = max(w // 48, 2), max(h // 48, 2)
 
-    def blur(img):
-        from PIL import Image
-        small = [np.asarray(Image.fromarray(img[..., c]).resize((max(w // 48, 2), max(h // 48, 2)), Image.BOX))
-                 for c in range(3)]
-        return np.stack([np.asarray(Image.fromarray(s).resize((w, h), Image.BICUBIC)) for s in small], -1)
+    def small(buf):
+        img = np.frombuffer(buf, np.uint8).reshape(h, w, 3).astype(np.float32)
+        return np.stack([np.asarray(Image.fromarray(img[..., c]).resize((sw, sh), Image.BOX)) for c in range(3)], -1)
 
+    def read_small(vi, fns):
+        g, got, last_fn = geoms[vi], {}, max(fns)
+        proc = subprocess.Popen(["ffmpeg", "-v", "error", "-i", str(videos[vi]), "-fps_mode", "passthrough",
+                                 "-vf", f"crop={w}:{h}:{g[0]}:{g[1]}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                                stdout=subprocess.PIPE)
+        for n in range(last_fn + 1):
+            buf = proc.stdout.read(w * h * 3)
+            if len(buf) < w * h * 3:
+                break
+            if n in fns:
+                got[n] = small(buf)
+        proc.kill()
+        proc.stdout.close()
+        proc.wait()
+        return got
+
+    plan = lighting_plan(best, alt)
+    seen = {vi: read_small(vi, fns) for vi, fns in lighting_frames(plan, best, alt).items()}
     gains, cache = {}, {}
-    for i, (_, vi, _) in sorted(best.items()):
-        if vi == 0:
-            continue
-        near = sorted((j for j in alt.get(vi, {}) if best.get(j, (0, 0))[1] == 0 and abs(j - i) <= 20),
-                      key=lambda j: abs(j - i))[:4]
-        if not near:
-            continue
-        key = (vi, tuple(near))
+    for i, key in plan.items():
+        vi, near = key
         if key not in cache:
-            ref = sum(blur(frame_at(0, best[j][2])) for j in near)
-            got = sum(blur(frame_at(vi, alt[vi][j])) for j in near)
-            cache[key] = np.clip((ref + 4) / (got + 4), 0.6, 1.6)
+            ref = sum(seen[0][best[j][2]] for j in near)
+            got = sum(seen[vi][alt[vi][j]] for j in near)
+            cache[key] = np.clip((ref + 4) / (got + 4), 0.6, 1.6).astype(np.float32)
         gains[i] = cache[key]
     if gains:
         print(f"  matched {len(gains)} patched frame(s) to the first recording's lighting")
+
+    def full_gain(g):
+        return np.stack([np.asarray(Image.fromarray(g[..., c]).resize((w, h), Image.BICUBIC)) for c in range(3)], -1)
 
     # Pass 2: walk every recording forward once, writing the chosen frame for each index in order.
     portrait = take.get("portrait", True)
@@ -347,7 +381,7 @@ def film(take_path, videos, out, crf):
                 rd["at"] += 1
             last = rd["buf"]
             if i in gains:
-                img = np.frombuffer(last, np.uint8).reshape(h, w, 3).astype(np.float32) * gains[i]
+                img = np.frombuffer(last, np.uint8).reshape(h, w, 3).astype(np.float32) * full_gain(gains[i])
                 last = np.clip(img, 0, 255).astype(np.uint8).tobytes()
         if last is None:  # leading frames missing: use the first chosen frame
             _, vi, fn = best[min(best)]

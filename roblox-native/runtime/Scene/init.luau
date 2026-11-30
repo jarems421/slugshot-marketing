@@ -24,6 +24,7 @@ local Actors = require(script.Actors)
 local Cameras = require(script.Cameras)
 local Canon = require(script.Canon)
 local Humans = require(script.Humans)
+local Shots = require(script.Shots)
 local Locations = require(script.Locations)
 local FilmTime = require(Root:WaitForChild("FilmTime"))
 
@@ -40,9 +41,20 @@ local function buildWarp(segments: { any }?, duration: number): any
 	for _, s in segments or {} do
 		local a, b, rate = s.from, s["until"], s.rate
 		local ramp = math.min(s.ramp or 0.08, (b - a) / 2)
+		local curve = s.curve -- hero shots: { {t, rate}, ... } in scene seconds, eased between points (tools/hero.py)
 		local function rateAt(t: number): number
 			if t <= a or t >= b then
 				return 1
+			end
+			if curve then
+				for i = 2, #curve do
+					local p, q = curve[i - 1], curve[i]
+					if t <= q[1] then
+						local u = math.clamp((t - p[1]) / math.max(q[1] - p[1], 1e-6), 0, 1)
+						return p[2] + (q[2] - p[2]) * Actors.smooth(u)
+					end
+				end
+				return curve[#curve][2]
 			end
 			local e = if t < a + ramp then Actors.smooth((t - a) / ramp)
 				elseif t > b - ramp then Actors.smooth((b - t) / ramp)
@@ -531,6 +543,38 @@ function Scene.prepare(id: string, options: any?): any
 		local keep = math.max(0.5, best * len - 0.6)
 		return CFrame.new(aim + seg.Unit * keep) * cf.Rotation
 	end
+	-- Background extras in front of a hero camera (owner, 2026-11-30: Potential Man's Rammstone hit was filmed from inside
+	-- the crowd). The crowd is cheated for the shot, as a film crew would: an extra standing at the lens, or between the
+	-- lens and the subject, steps out of that shot (parked under the world for the frame; the next frame poses them
+	-- again), so the camera keeps its framing and nobody blocks the hit. Pulling the camera in front of them instead
+	-- landed it among the ring of watchers (hero_test v03). Actors don't take raycasts (CanQuery off), so each extra is
+	-- an upright body. Only for shots that ask (`solid_extras`, the hero shots).
+	local PARKED = CFrame.new(0, -4000, 0)
+	local function clearExtras(cf: CFrame, aim: Vector3, t: number)
+		local lens = cf.Position
+		local seg = aim - lens
+		local flat = Vector3.new(seg.X, 0, seg.Z)
+		local flen = flat.Magnitude
+		for name, a in actors do
+			if string.sub(name, 1, 4) ~= "amb_" or not a.model.Parent then
+				continue
+			end
+			local feet = frameAt(name, t).Position
+			local top = feet.Y + (a.height or 5) + 0.4
+			local near = Vector3.new(feet.X - lens.X, 0, feet.Z - lens.Z).Magnitude < 4.5
+				and lens.Y > feet.Y - 1 and lens.Y < top + 2
+			local blocking = false
+			if flen > 1e-3 then
+				local u = Vector3.new(feet.X - lens.X, 0, feet.Z - lens.Z):Dot(flat) / (flen * flen)
+				local q = lens + seg * math.clamp(u, 0, 1)
+				blocking = u > 0 and u < 0.97 and Vector3.new(q.X - feet.X, 0, q.Z - feet.Z).Magnitude < 1.6
+					and q.Y > feet.Y - 0.5 and q.Y < top
+			end
+			if near or blocking then
+				a.model:PivotTo(PARKED)
+			end
+		end
+	end
 	local lastT = -math.huge
 	local function frame(t: number): (CFrame, number, number)
 		workspace:SetAttribute("FilmClock", worldClock + t)
@@ -560,6 +604,11 @@ function Scene.prepare(id: string, options: any?): any
 		local cf, fov = shot.pose(lt)
 		if shot.subject and not opts.no_unblock then
 			cf = clearDecor(unblock(cf, where(shot.subject, t)), where(shot.subject, t))
+		end
+		if shot.extras then
+			-- a moving hero camera has no fixed subject: what it looks at, 18 studs out, so nobody stands between it and
+			-- a victim thrown back (hero_test v08: 8 studs left a watcher in front of the knockback)
+			clearExtras(cf, if shot.subject then where(shot.subject, t) else cf.Position + cf.LookVector * 18, t)
 		end
 		cf = accents(t, cf)
 		workspace:SetAttribute("FilmNow", t)
@@ -661,6 +710,7 @@ function Scene.prepare(id: string, options: any?): any
 		RunService:UnbindFromRenderStep("SlugshotSceneCamera")
 		workspace:SetAttribute("FilmClock", nil)
 		workspace:SetAttribute("FilmTimeScale", nil)
+		Shots.setPace(1)
 		workspace:SetAttribute("FilmNow", nil)
 		FilmTime.clear()
 		if grove and groveParent and grove.Parent == nil then
@@ -913,15 +963,20 @@ function Scene.film(id: string, options: any?): any
 				e.TimeScale = e.TimeScale * scale
 			end
 		end
-		-- In slow motion the world's real-time motion slows by the same rate.
-		local rate = 1
-		local function slowTo(r: number)
-			if r ~= rate then
-				rate = r
-				workspace:SetAttribute("FilmTimeScale", scale * r)
+		-- Real-time motion (the game's form motion scripts, particles) advances one frame's worth of scene time on the
+		-- first render of each held frame and is frozen for the rest of the hold, which are the only renders stamped:
+		-- every copy the decoder can pick shows the same moment. Running through the whole hold, the sharpest copy it
+		-- kept could be anywhere within a frame's motion, a visible stutter, worst in slow motion (owner, 2026-11-30:
+		-- the slowdown "feels choppy ... you can see the frames"). In slow motion the advance shrinks by the rate.
+		local pace = -1
+		local function paceTo(k: number)
+			if k ~= pace then
+				pace = k
+				workspace:SetAttribute("FilmTimeScale", k)
+				Shots.setPace(k)
 				for _, s in slowed do
 					if s[1].Parent then
-						s[1].TimeScale = s[2] * scale * r
+						s[1].TimeScale = s[2] * k
 					end
 				end
 			end
@@ -930,7 +985,6 @@ function Scene.film(id: string, options: any?): any
 		local lastShot = 1
 		for i = first, last do
 			local t = warp.sceneAt(i / Scene.FPS)
-			slowTo(warp.rateAt(t))
 			local cf, _, shot = st.frame(t)
 			st.cues(t, manifest)
 			stamp(squares, i)
@@ -949,7 +1003,13 @@ function Scene.film(id: string, options: any?): any
 			if i % 15 == 0 then
 				sample(manifest, t, cf)
 			end
-			for _ = 1, hold do
+			squares[1].BackgroundColor3 = Color3.new(0, 0, 0) -- unstamped while the motion advances
+			paceTo(scale * hold * warp.rateAt(t)) -- one frame of scene time over one render
+			RunService.RenderStepped:Wait()
+			paceTo(0)
+			RunService.RenderStepped:Wait()
+			squares[1].BackgroundColor3 = Color3.new(1, 1, 1)
+			for _ = 3, math.max(hold, 3) do
 				RunService.RenderStepped:Wait()
 			end
 		end

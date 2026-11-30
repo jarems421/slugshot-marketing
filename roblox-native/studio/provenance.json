@@ -1,13 +1,13 @@
 {
- "built_utc": "2026-11-27T22:05:02+00:00",
+ "built_utc": "2026-11-30T10:50:52+00:00",
  "source": "roblox-native/studio/SlugshotMarketing.source.rbxlx",
  "source_sha256": "dd6f7f50f30e794157fa2972c1e3a581afc1401d4918f71d17af7e3874db6b5b",
  "game_commit": "08fee46d4ee318c875d3c089115e8ee41c3ad993",
- "output_sha256": "4a43b2972c9f5789f5d369eb9938a11d52cba1a0b8d7c53d19358924ff15f682",
+ "output_sha256": "40efbe3fcd170b1ae15ec8f276b6bf7d51e9e7af3839b2b497bd5a2144a6a3d5",
  "patches": [
   "SettingsStore.connect -> MarketingIsolated (x2)",
   "HubMotion follows workspace.FilmClock during takes",
-  "film time (SlugshotMarketing.FilmTime) in ImpactFx, FloppyRecovery, SlugTransformation",
+  "film time (SlugshotMarketing.FilmTime) in ImpactFx, FloppyRecovery, SlugTransformation, RammstonePunchFx",
   "repaired slug textures: 29 reference(s) swapped (studio/asset-overrides.json)",
   "ServerStorage marker + provenance",
   "ReplicatedStorage.SlugshotMarketing runtime (Reel 4b810e9, Scene, Library, Scenes, Cast)",
@@ -25,12 +25,14 @@
   "loc_classroom_demo",
   "loc_market_demo",
   "loc_wild_demo",
+  "hero_test",
   "humans_demo",
   "humans_test",
   "shot_test",
   "imw_pick",
   "most_feared_slug",
   "most_feared_slug_v02",
+  "potential_man",
   "smoke_floppy_standin"
  ]
 }

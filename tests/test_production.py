@@ -210,6 +210,20 @@ class Decoder(unittest.TestCase):
         self.assertEqual(take.ranges([1, 2, 3, 7, 9, 10]), "1-3, 7, 9-10")
         self.assertEqual(take.ranges([]), "")
 
+    def test_lighting_match_reads_each_recording_once(self):
+        # indices 0-9 from recording 0, 4 and 5 patched from recording 1 (frame numbers there are 100 + index)
+        best = {i: (1, 0, i) for i in range(10)}
+        best[4], best[5] = (1, 1, 104), (1, 1, 105)
+        alt = {1: {i: 100 + i for i in range(10) if i not in (4, 5)}}
+        plan = take.lighting_plan(best, alt)
+        self.assertEqual(set(plan), {4, 5})
+        self.assertEqual(plan[4], (1, (3, 2, 6, 1)))  # nearest first, ties in index order
+        self.assertEqual(plan[5], (1, (6, 3, 7, 2)))
+        want = take.lighting_frames(plan, best, alt)
+        self.assertEqual(want[0], {1, 2, 3, 6, 7})
+        self.assertEqual(want[1], {101, 102, 103, 106, 107})
+        self.assertEqual(take.lighting_plan({0: (1, 0, 0)}, {}), {})
+
 
 if __name__ == "__main__":
     unittest.main()
@@ -517,6 +531,32 @@ class Locations(unittest.TestCase):
                 self.assertEqual(sum(k in piece for k in ("box", "mesh", "kit", "light", "clone")), 1, piece)
 
 
+class ParodyAndThrows(unittest.TestCase):
+    """Potential Man (2026-11-28): parody looks, thrown-through-the-air moves, summoned shadows."""
+
+    def spec(self, beat, actor=None):
+        return {"id": "fly_t", "truth": {"mode": "staged_fiction", "gameplay_mechanics": "none", "match_outcome": "n/a",
+                                          "label": "Fictional story"},
+                "set": {"kind": "cyc"}, "marks": {"a": [0, 0, 0], "b": [-20, -10, 0]},
+                "actors": {"pm": actor or {"kind": "human", "human": "potential_man", "mark": "a"}},
+                "shots": [{"preset": "medium", "duration": 3, "target": "pm"}], "timeline": [beat]}
+
+    def test_humans_can_be_thrown_but_slugs_cannot(self):
+        fly = {"time": 0.5, "actor": "pm", "action": "move_to", "mark": "b", "gait": "fly", "duration": 1.2, "arc": 5,
+               "tumble": -360}
+        self.assertEqual(scene.validate(self.spec(fly)), [])
+        slug = {"kind": "slug", "species": "Rammstone", "mark": "a"}
+        self.assertTrue(any("gait" in e for e in scene.validate(self.spec(dict(fly), slug))))
+
+    def test_parody_looks_name_their_source_and_carry_only_ids(self):
+        humans = json.loads((ROOT / "roblox-native/library/library.json").read_text(encoding="utf-8"))["humans"]
+        for name in ("potential_man", "goat_ku", "egg_gojo", "egg_sukuna", "egg_vegeta"):
+            look = humans[name]
+            self.assertIn("Parody lookalike", look["source"])
+            for m in look.get("meshes", []):
+                self.assertTrue("box" in m or isinstance(m.get("mesh"), int), m)
+
+
 class ActingAndStories(unittest.TestCase):
     """Owner critiques (2026-11-27): mannerisms, listening, interruptions, background vignettes, interactions, sound."""
 
@@ -644,3 +684,111 @@ class ExportsKeepLatest(unittest.TestCase):
         self.assertEqual(self.batch.archive_older(self.ex / "SS_20261127_WORLD_Pilot_Ep1_V02_MASTER.mp4", "en"), [])
         self.assertEqual(self.batch.archive_older(Path(self.tmp.name) / "SS_20261127_WORLD_Pilot_Ep1_V03_MASTER.mp4", "es"), [])
         self.assertEqual(len(list(self.ex.glob("*.mp4"))), 2)
+
+
+class HeroShots(unittest.TestCase):
+    """Every slug shot is a hero shot (owner, 2026-11-30): aim, ride, impact, slow motion and fx built around it."""
+
+    def spec(self, **beat):
+        shoot = dict({"time": 3.0, "actor": "kai", "action": "shoot", "slug": "Rammstone", "target": "hit"}, **beat)
+        return {"id": "hero_t", "truth": {"mode": "staged_fiction", "gameplay_mechanics": "none", "match_outcome": "n/a",
+                                          "label": "Fictional story"},
+                "set": {"kind": "cyc"}, "acting": False,
+                "marks": {"k": [0, 0, 0, 180], "r": [0, 0, -18, 0], "hit": [0, 2.6, -18, 0], "kb": [0, 0, -24, 0]},
+                "actors": {"kai": {"kind": "human", "human": "kai", "mark": "k", "blaster": True},
+                           "raf": {"kind": "human", "human": "raf", "mark": "r", "blaster": False}},
+                "shots": [{"preset": "wide", "duration": 4, "target": "kai"}, {"preset": "medium", "duration": 4, "target": "raf"}],
+                "timeline": [shoot]}
+
+    def test_sequence_replaces_the_scripts_shots_round_the_shot(self):
+        s = self.spec(victim="raf", knockback="kb")
+        self.assertEqual(scene.validate(s), [])
+        presets = [x["preset"] for x in s["shots"]]
+        self.assertEqual(presets, ["wide", "hero_aim", "hero_follow", "medium"])
+        follow = s["shots"][2]
+        for key in ("far", "near", "after", "lead", "duration"):  # numbers the camera divides by (v11 got a list)
+            self.assertIsInstance(follow[key], (int, float), key)
+        self.assertAlmostEqual(sum(x["duration"] for x in s["shots"]), 8.0, places=3)
+        flight = s["timeline"][0]["flight"]
+        self.assertTrue(0.55 <= flight <= 0.85)
+        self.assertEqual([round(f["at"], 3) for f in s["fx"]], [round(3.0 + flight, 3)] * 2)
+        # one speed curve: slow from the launch, slowest at contact, full speed again just after it
+        (slow,) = s["slowmo"]
+        hit = 3.0 + flight
+        slowest = min(slow["curve"], key=lambda c: c[1])
+        self.assertLess(abs(slowest[0] - hit), 0.05)
+        self.assertEqual(slow["curve"][-1][1], 1.0)
+        self.assertLess(slow["curve"][-1][0], hit + 0.2)
+        self.assertEqual(s["timeline"][0]["stop"], 0.6)  # lands on the body, not inside it
+        thrown = [b for b in s["timeline"] if b.get("actor") == "raf" and b.get("action") == "move_to"]
+        self.assertEqual(thrown[0]["mark"], "kb")
+        self.assertTrue(any(b.get("action") == "aim" and b["actor"] == "kai" for b in s["timeline"]))
+        # holstered until the shot, drawn for it, holstered after (no blaster in an idle hand)
+        self.assertIs(s["actors"]["kai"]["blaster"], False)
+        gear = sorted((b["time"], b["action"]) for b in s["timeline"] if b["actor"] == "kai" and b["action"] in ("equip", "holster"))
+        self.assertEqual([g[1] for g in gear], ["equip", "holster"])
+        self.assertLess(gear[0][0], 3.0 - 0.85)
+
+    def test_floppy_never_knocks_back_and_moods_need_a_face(self):
+        self.assertTrue(any("knockback" in e for e in scene.validate(self.spec(slug="Floppy", victim="raf", knockback="kb"))))
+        self.assertEqual(scene.validate(self.spec(slug="Floppy", victim="raf", mood="nervous")), [])
+        self.assertTrue(any("face rig" in e for e in scene.validate(self.spec(mood="nervous"))))
+
+    def test_words_over_the_slow_motion_and_unexplained_opt_outs_are_refused(self):
+        s = self.spec()
+        s["shots"] = [{"preset": "wide", "duration": 8, "target": "kai"}]
+        import hero
+        errs = hero.expand(json.loads(json.dumps(s)) | {"timeline": [dict(s["timeline"][0])]},
+                           [{"text": " boom", "startMs": 3100, "endMs": 3400}])
+        self.assertTrue(any("needs silence" in e for e in errs))
+        self.assertTrue(any("why" in e for e in scene.validate(self.spec(hero=False))))
+        self.assertEqual(scene.validate(self.spec(hero=False, why="montage")), [])
+
+    def test_shove_punch_slows_the_whole_hook_and_is_rammstones_only(self):
+        s = self.spec(victim="raf", knockback="kb", ability="shove_punch")
+        self.assertEqual(scene.validate(s), [])
+        hit = 3.0 + s["timeline"][0]["flight"]
+        self.assertGreaterEqual(s["timeline"][0]["flight"], 0.95)
+        (slow,) = s["slowmo"]
+        windup = [r for t, r in slow["curve"] if hit - 0.375 <= t < hit]
+        self.assertTrue(windup and max(windup) <= 0.2)  # the wind-up and the hook are slowed further
+        self.assertTrue(any("isn't" in e for e in scene.validate(self.spec(slug="Inferno", ability="shove_punch"))))
+
+    def test_speed_modes_and_floppy_lands_on_the_surface(self):
+        s = self.spec(slug="Floppy", victim="raf", slowmo="none")
+        self.assertEqual(scene.validate(s), [])
+        self.assertEqual(s.get("slowmo", []), [])
+        self.assertGreater(s["timeline"][0]["stop"], 1.0)  # Floppy flies as himself: his own size short of the chest
+        full = self.spec(slowmo="full")
+        scene.validate(full)
+        (slow,) = full["slowmo"]
+        self.assertGreater(slow["until"], 3.0 + full["timeline"][0]["flight"] + 0.8)  # slow through the knockback
+        self.assertTrue(any("slowmo is one of" in e for e in scene.validate(self.spec(slowmo="fast"))))
+
+    def test_cameras_take_the_side_no_one_else_stands_on(self):
+        s = self.spec(victim="raf")
+        s["marks"]["j"] = [6, 0, -6, 0]  # a second shooter on the slug's right, beside the follow camera's path
+        s["actors"]["juno"] = {"kind": "human", "human": "juno", "mark": "j", "blaster": False}
+        self.assertEqual(scene.validate(s), [])
+        self.assertEqual({x.get("side") for x in s["shots"] if x.get("_hero")}, {-1})
+        clear = self.spec(victim="raf")
+        scene.validate(clear)
+        self.assertEqual({x.get("side") for x in clear["shots"] if x.get("_hero")}, {"auto"})  # scenery decides
+
+    def test_each_hit_gets_one_sound_at_its_video_time(self):
+        import hero
+        floppy = self.spec(slug="Floppy", victim="raf")
+        scene.validate(floppy)
+        (cue,) = hero.hit_sfx(floppy)
+        self.assertTrue(cue["src"].endswith("floppy_splat.wav"))
+        hit = 3.0 + floppy["timeline"][0]["flight"]
+        self.assertGreater(cue["at"], hit + 1.0)  # slow motion before the contact pushes it later in the video
+        punch = self.spec(victim="raf", knockback="kb", ability="shove_punch")
+        scene.validate(punch)
+        self.assertTrue(hero.hit_sfx(punch)[0]["src"].endswith("hit_big.wav"))
+        quiet = self.spec(victim="raf", impact_sound="none")
+        scene.validate(quiet)
+        self.assertEqual(hero.hit_sfx(quiet), [])
+        fast = self.spec(victim="raf", slowmo="none")
+        scene.validate(fast)
+        self.assertAlmostEqual(hero.hit_sfx(fast)[0]["at"], 3.0 + fast["timeline"][0]["flight"], places=3)

@@ -15,6 +15,49 @@ local function behind(pos: Vector3, facing: Vector3, distance: number, height: n
 	return pos + flat * distance + Vector3.new(0, height, 0)
 end
 
+-- Solid world geometry only (actors don't take raycasts).
+local solid = RaycastParams.new()
+solid.RespectCanCollide = true
+
+-- How far a camera can stand from `from` along `dir` (unit) before solid geometry, up to `want` studs, keeping 1 stud
+-- clear. Static world, so every pass of a take agrees.
+local function room(from: Vector3, dir: Vector3, want: number): number
+	local hit = workspace:Raycast(from, dir * want, solid)
+	return if hit then math.max(hit.Distance - 1, 2) else want
+end
+
+-- A hero camera that wants to stand `dist` studs out along `dir` to frame `fov`: when scenery is in the way it moves in
+-- and widens the lens to keep the same framing (hero_test v03: pulled in by collision instead, it landed among the
+-- ring of watchers), up to 75 degrees.
+local function heroLens(from: Vector3, dir: Vector3, dist: number, fov: number): (Vector3, number)
+	local d = room(from, dir, dist)
+	if d >= dist then
+		return from + dir * dist, fov
+	end
+	local wide = 2 * math.deg(math.atan(math.tan(math.rad(fov) / 2) * dist / d))
+	return from + dir * d, math.min(wide, 75)
+end
+
+-- Which side of a slug shot's lane the hero cameras stand on: `want` 1 (the slug's right) or -1 forces it; otherwise
+-- the side with more room along the impact camera's own line (and beside the hit), ties keeping the right. Static
+-- world, so every shot of the sequence and every pass of a take agree.
+function Cameras.heroSide(_ctx: any, plan: any, want: any): number
+	if want == 1 or want == -1 then
+		return want
+	end
+	if not plan then
+		return 1
+	end
+	local way = Vector3.new(plan.way.X, 0, plan.way.Z).Unit
+	local right = way:Cross(Vector3.yAxis)
+	local function space(k: number): number
+		local from = plan.to + Vector3.new(0, 1, 0)
+		local swing = math.rad(22)
+		return room(from, right * k * math.cos(swing) - way * math.sin(swing), 26) + 0.5 * room(from, right * k, 14)
+	end
+	return if space(-1) > space(1) + 0.5 then -1 else 1
+end
+
 -- ctx: { Shot, Curve, target(name) -> () -> CFrame?, frame(name) -> CFrame, center(names) -> Vector3 }
 Cameras.presets = {
 	-- Wide, fixed: the whole set or both actors.
@@ -116,6 +159,111 @@ Cameras.presets = {
 		return ctx.Shot.still({ at = CFrame.lookAt(at, b - Vector3.new(0, 0.1 * ctx.height(s.target), 0)),
 			duration = s.duration, fov = s.fov or 34 })
 	end,
+	-- Hero shot, part 1 (owner, 2026-11-30: "any scene involving shooting a slug ... should be the star"): in front of the
+	-- shooter, a third of the way round toward the lane's open side (`side` auto, or 1 / -1), their face and the
+	-- blaster aimed just past the lens; the slug launches toward the camera before the ride picks it up. Filmed from
+	-- behind (v02-v05), the narrow 9:16 frame was filled by the shooter's back or arm, or the camera was crowded by
+	-- whatever stood behind them; in front is the firing lane, which is always clear.
+	-- `target` = the shooter, `shot` = which of their slug shots. Built by tools/hero.py; usable on its own.
+	hero_aim = function(s, ctx)
+		local plan = ctx.shotPlan(s.target, s.shot or 1)
+		local a = ctx.frame(s.target).Position
+		local to = if plan then plan.to else a + ctx.frame(s.target).LookVector * 20
+		local flat = Vector3.new(to.X - a.X, 0, to.Z - a.Z).Unit
+		local right = flat:Cross(Vector3.yAxis)
+		local side = Cameras.heroSide(ctx, plan, s.side)
+		local look = a + flat * (s.ahead or 1) + Vector3.new(0, s.aim or 2.6, 0)
+		local turn = math.rad(s.angle or 33) -- off the lane, toward the open side
+		local dir = (flat * math.cos(turn) + right * side * math.sin(turn) + Vector3.new(0, s.rise or 0.08, 0)).Unit
+		local at, fov = heroLens(look, dir, s.distance or 8.5, s.fov or 50)
+		return ctx.Shot.still({ at = CFrame.lookAt(at, look), duration = s.duration, fov = fov })
+	end,
+	-- Hero shot, part 2 (owner, 2026-11-30: "your camera zooms in as everything's slowing down, so that you can see the
+	-- transformation ... closer and closer ... Then it slows down fully for the first moment of the punch / impact, and
+	-- then it zooms out ... right after the impact"). One unbroken camera from just after launch to the end:
+	--   flight: beside the slug on the lane's open side, swinging from ahead of it (its face, the twirl, the
+	--           transformation) to just behind side-on, closing in while the lens narrows: the frame's height goes from
+	--           `far` studs to `near` and the field of view from `fov` to `fov_near`;
+	--   hit:    holds the contact for `hold` seconds after it (the take is near frozen there);
+	--   after:  pulls back over `out` seconds to the knockback framing (`after` studs tall, from the impact's side and a
+	--           little back toward the shooter, moved in and widened if scenery is in the way) and turns to the victim.
+	-- Scene time drives it, so it slows and freezes with the take. `target` = the shooter, `shot` = which slug shot.
+	hero_follow = function(s, ctx)
+		local plan = ctx.shotPlan(s.target, s.shot or 1)
+		if not plan then
+			return Cameras.presets.wide({ target = s.target, duration = s.duration }, ctx)
+		end
+		local way = Vector3.new(plan.way.X, 0, plan.way.Z).Unit
+		local right = way:Cross(Vector3.yAxis) * Cameras.heroSide(ctx, plan, s.side)
+		local victim = if s.victim then ctx.target(s.victim) else nil
+		local fov0, fov1, fov2 = s.fov or 50, s.fov_near or 40, s.fov_after or 46
+		local hitP = plan.hitAt or plan.to -- the contact, on the body's surface
+		-- how far a form's nose is ahead of its middle: the look moves from the middle to the nose as the camera closes in,
+		-- landing on the contact (owner, 2026-11-30: on Burpy the zoom went in "behind him rather than on him")
+		local nose = (hitP - plan.to).Magnitude
+		local function along(u: number, z: number): (Vector3, Vector3, number)
+			-- the flight's framing at progress u (0 launch .. 1 contact) and zoom z: the camera's offset from the slug,
+			-- the look's lead ahead of it, and the field of view
+			-- ending a little behind the slug (`angle_end`, default -15): level with or past it, the victim's body hid
+			-- the hit (hero_test v07); a long form without the punch ends square-on so its head shows (v11, Burpy)
+			local angle = math.rad(45 + ((s.angle_end or -15) - 45) * u)
+			local dir = right * math.cos(angle) + way * math.sin(angle)
+			local fov = fov0 + (fov1 - fov0) * z
+			local height = (s.far or 10) + ((s.near or 6) - (s.far or 10)) * z
+			return dir * (height / (2 * math.tan(math.rad(fov) / 2))) + Vector3.new(0, 1.2 - 0.7 * u, 0),
+				way * (1.5 + (nose - 1.5) * u), fov
+		end
+		local afterAt, afterFov = nil, fov2
+		return {
+			duration = s.duration,
+			pose = function(lt)
+				local tau = ctx.start + lt - plan.t
+				if tau <= plan.flight then
+					-- wide while the slug leaves the muzzle and transforms (owner, 2026-11-30: zoomed in from the start,
+					-- "you never even see the initial slug that's shot"), then zooming in to the contact
+					local u = ease(tau / math.max(plan.flight, 1e-3))
+					local wide = math.min(s.wide_for or 0.25, plan.flight * 0.5)
+					local z = ease((tau - wide) / math.max(plan.flight - wide, 1e-3))
+					local p = (ctx.slug(s.target, s.shot or 1, ctx.start + lt) or CFrame.new(plan.to)).Position
+					local off, lead, fov = along(u, z)
+					return CFrame.lookAt(p + off, p + lead), fov, nil
+				end
+				-- the flight ends with the slug's middle at plan.to (a form's nose on the surface), framed as at u = 1
+				local off, _, fov = along(1, 1)
+				local at1, look1 = plan.to + off, hitP
+				if not afterAt then
+					local swing = math.rad(22)
+					local dir = right * math.cos(swing) - way * math.sin(swing)
+					afterAt, afterFov = heroLens(hitP + Vector3.new(0, 1.2, 0), dir,
+						(s.after or 16) / (2 * math.tan(math.rad(fov2) / 2)), fov2)
+				end
+				local z = ease((tau - plan.flight - (s.hold or 0.03)) / (s.out or 0.45))
+				local v = if victim then victim() else nil
+				local look2 = (if v then v.Position - Vector3.new(0, 0.6, 0) else hitP) + way * (s.lead or 1)
+				return CFrame.lookAt(at1:Lerp(afterAt, z), look1:Lerp(look2, z)), fov + (afterFov - fov) * z, nil
+			end,
+		}
+	end,
+	-- Hero shot, part 3: the hit, side-on at the impact point from the same side as the ride (the slug keeps crossing
+	-- the screen the same way), a little back toward the shooter so the slug's arrival reads, aimed `lead` studs past
+	-- the target so the knockback has room. `size` is the 9:16 frame's height in studs (16 = a person's whole fall).
+	hero_impact = function(s, ctx)
+		local plan = ctx.shotPlan(s.target, s.shot or 1)
+		if not plan then
+			return Cameras.presets.wide({ target = s.target, duration = s.duration }, ctx)
+		end
+		local p = plan.to
+		local way = Vector3.new(plan.way.X, 0, plan.way.Z).Unit
+		local right = way:Cross(Vector3.yAxis)
+		local side = Cameras.heroSide(ctx, plan, s.side)
+		local fov = s.fov or 46
+		local dist = (s.size or 16) / (2 * math.tan(math.rad(fov) / 2))
+		local swing = math.rad(s.swing or 22) -- degrees back from square-on, toward the shooter
+		local dir = right * side * math.cos(swing) - way * math.sin(swing)
+		local at, lens = heroLens(p + Vector3.new(0, s.height or 1.2, 0), dir, dist, fov)
+		local look = p + way * (s.lead or 2.5) - Vector3.new(0, s.drop or 1.2, 0)
+		return ctx.Shot.still({ at = CFrame.lookAt(at, look), duration = s.duration, fov = lens })
+	end,
 	-- A slug shot as its own moment (owner, 2026-11-26): from beside the shooter's muzzle, the camera rides along with
 	-- the flying slug (`target` = the shooter, `shot` = which of their slug shots), a little behind and to one side,
 	-- looking ahead of it, so its twirl, glow and transformation fill the frame.
@@ -196,7 +344,17 @@ Cameras.presets = {
 						local k = ease((tau - plan.flight - 0.4) / 0.6)
 						d += ((s.land or 4) - d) * k
 					end
-					local angle = math.rad(s.angle or 35)
+					-- `side` (hero shots): the lane's open side, mirrored; without it the ride keeps the slug's right
+					-- `angle_end` swings the camera round during the flight (hero shots: from ahead of the slug, where its
+					-- face and transformation read, to behind it, where the target comes up; owner, 2026-11-30)
+					local deg = s.angle or 35
+					if s.angle_end and plan then
+						deg += (s.angle_end - deg) * ease(tau / math.max(plan.flight, 1e-3))
+					end
+					if s.side ~= nil and Cameras.heroSide(ctx, plan, s.side) < 0 then
+						deg = 180 - deg
+					end
+					local angle = math.rad(deg)
 					local dir = right * math.cos(angle) + way * math.sin(angle)
 					local at = p + dir * d + Vector3.new(0, up * (0.35 + 0.65 * u), 0)
 					return CFrame.lookAt(at, p + way * lead), fov, nil
@@ -238,8 +396,14 @@ function Cameras.build(shotSpec: any, ctx: any, start: number)
 		start = start,
 		clock = shotSpec.clock, -- "output": moves at the video's pace through slow motion
 		-- what the shot looks at: the camera keeps a clear line to it (init.luau `unblock`); rides and splits have none
-		subject = if shotSpec.preset == "slug_cam" or shotSpec.preset == "slug_shot" then nil
-			else shotSpec.target or (shotSpec.targets and shotSpec.targets[1]),
+		-- (a moving shot camera frames itself: given the shooter as a subject, the follow camera was slid toward them
+		-- with its aim kept, and looked off past the hit; hero_test v12)
+		subject = shotSpec.subject or (if shotSpec.preset == "slug_cam" or shotSpec.preset == "slug_shot"
+				or shotSpec.preset == "hero_follow"
+			then nil
+			else shotSpec.target or (shotSpec.targets and shotSpec.targets[1])),
+		-- background extras at the lens or in the way step out of this shot (hero shots: never film from inside the crowd)
+		extras = shotSpec.solid_extras == true,
 		pose = function(t: number)
 			if not inner then
 				inner = preset(shotSpec, ctx.at(start))

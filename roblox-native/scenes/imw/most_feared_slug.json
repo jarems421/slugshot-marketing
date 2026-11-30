@@ -1,6 +1,8 @@
 {
  "id": "most_feared_slug",
  "note": "pilot 01 'The most feared slug': narrator-led In My World; Kai is always handed Floppy, learns him, then gets handed the dragon",
+ "hero_shots": false,
+ "hero_shots_why": "filmed before hero shots (2026-11-30); set true to re-film its shots as hero shots",
  "format": "vertical",
  "truth": {
   "mode": "staged_fiction",

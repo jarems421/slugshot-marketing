@@ -100,6 +100,59 @@ local function slugIdle()
 end
 
 -- Spawns the model only; where it stands and what it does come from its tracks (Actors.compile).
+-- An eight-spoked golden wheel lying flat over a summoned shadow's head (def.wheel), built from parts so it needs no
+-- asset; def.wheel.turns = { time, ... } turns it one spoke (45 degrees) at each time, with a clunk-and-settle.
+function Actors.makeWheel(radius: number, parent: Instance): Model
+	local m = Instance.new("Model")
+	m.Name = "SS_wheel"
+	local gold, knob = Color3.fromRGB(214, 172, 62), Color3.fromRGB(255, 236, 190)
+	local function piece(size: Vector3, cf: CFrame, color: Color3, shape: Enum.PartType?, neon: boolean?)
+		local p = Instance.new("Part")
+		p.Anchored, p.CanCollide, p.CanTouch, p.CanQuery, p.CastShadow = true, false, false, false, false
+		p.Size, p.CFrame, p.Color = size, cf, color
+		p.Material = if neon then Enum.Material.Neon else Enum.Material.Metal
+		if shape then
+			p.Shape = shape
+		end
+		p.Parent = m
+		return p
+	end
+	local thick = radius * 0.07
+	local hub = piece(Vector3.new(thick * 2, radius * 0.3, radius * 0.3), CFrame.Angles(0, 0, math.pi / 2), gold, Enum.PartType.Cylinder)
+	m.PrimaryPart = hub
+	local segs = 24
+	local chord = 2 * radius * math.sin(math.pi / segs) * 1.08
+	for i = 0, segs - 1 do
+		local a = i / segs * 2 * math.pi
+		piece(Vector3.new(chord, thick, thick), CFrame.Angles(0, a, 0) * CFrame.new(0, 0, -radius), gold)
+	end
+	for i = 0, 7 do
+		local a = i / 8 * 2 * math.pi
+		piece(Vector3.new(thick * 0.8, thick * 0.8, radius), CFrame.Angles(0, a, 0) * CFrame.new(0, 0, -radius / 2), gold)
+		local s = radius * 0.2
+		piece(Vector3.new(s, s, s), CFrame.Angles(0, a, 0) * CFrame.new(0, 0, -radius - s * 0.3), knob, Enum.PartType.Ball, true)
+	end
+	local h = Instance.new("Highlight")
+	h.FillTransparency, h.OutlineColor, h.DepthMode = 1, Color3.fromRGB(24, 22, 28), Enum.HighlightDepthMode.Occluded
+	h.Parent = m
+	m.Parent = parent
+	return m
+end
+
+local function wheelAngle(turns: { number }?, t: number): number
+	local a = 0
+	for _, at in turns or {} do
+		local u = (t - at) / 0.45
+		if u >= 1 then
+			a += math.pi / 4
+		elseif u > 0 then
+			-- a heavy clunk: snaps most of the way, overshoots a little and settles
+			a += math.pi / 4 * (1 - math.exp(-6 * u) * math.cos(9 * u))
+		end
+	end
+	return a
+end
+
 function Actors.spawn(name: string, def: any, parent: Instance): any
 	local model: Model
 	local kind = def.kind
@@ -240,6 +293,23 @@ function Actors.spawn(name: string, def: any, parent: Instance): any
 			fill.Parent = at
 		end
 	end
+	if def.silhouette then
+		-- A summoned shadow (owner, 2026-11-28: the "Mahoraga-style" slug): flat near-black with a faint rim glow.
+		for _, d in model:GetDescendants() do
+			if d:IsA("Decal") or d:IsA("Texture") or d:IsA("SurfaceAppearance") or d:IsA("Light") then
+				d:Destroy()
+			elseif d:IsA("BasePart") then
+				d.Color, d.Material = Color3.fromRGB(14, 10, 22), Enum.Material.SmoothPlastic
+				if d:IsA("MeshPart") then
+					d.TextureID = ""
+				end
+			end
+		end
+	end
+	if def.wheel then
+		actor.wheel = Actors.makeWheel(def.wheel.radius or size.Y * 0.35, parent)
+		actor.wheelY = size.Y + (def.wheel.above or 0.15) * size.Y
+	end
 	if def.outline ~= false and kind ~= "standin_humanoid" and kind ~= "standin_slug" then
 		-- Characters are always inked (Living Comic-Book Fantasy, "Inked Cavern"): charcoal, not pure black.
 		local h = Instance.new("Highlight")
@@ -247,6 +317,10 @@ function Actors.spawn(name: string, def: any, parent: Instance): any
 		h.OutlineColor = Color3.fromRGB(24, 22, 28)
 		h.OutlineTransparency = 0
 		h.DepthMode = Enum.HighlightDepthMode.Occluded
+		if def.silhouette then
+			h.FillColor, h.FillTransparency = Color3.fromRGB(10, 6, 18), 0.05
+			h.OutlineColor = Color3.fromRGB(150, 90, 230)
+		end
 		h.Parent = model
 	end
 	return actor
@@ -750,6 +824,42 @@ local function floppyFace(face: any, t: number, smile: number, squint: number, b
 	end
 end
 
+-- A flying slug's face (owner, 2026-11-30: "if Floppy's feeling nervous, Floppy looks nervous when you're zoomed in on
+-- him during the shot"). A shoot beat's `mood` poses the face of the slug in flight with the same rig and maths as a
+-- staged Floppy. Only FloppyFlight carries the whole face (gaze, lids, mouth); the transformed forms have no face
+-- bones except Inferno's lids and mouth, which the game's own motion drives.
+-- Each mood: smile (-1 sleepy grin .. 1 lazy smile), squint (-1 eyes wide .. 1 heavy lids), talk (mouth open), and
+-- gaze: dart (side to side, per second), side and up (held).
+Actors.MOODS = {
+	nervous = { smile = 0, squint = -0.9, talk = 0.35, dart = 7, side = 0, up = 0.3 },
+	scared = { smile = 0, squint = -1, talk = 0.9, dart = 11, side = 0, up = 0.5 },
+	determined = { smile = 0.35, squint = 0.55, talk = 0, dart = 0, side = 0, up = 0 },
+	smug = { smile = 1, squint = 0.45, talk = 0, dart = 0, side = 0.4, up = 0 },
+	sleepy = { smile = -0.4, squint = 0.85, talk = 0.1, dart = 0, side = 0, up = -0.3 },
+	happy = { smile = 1, squint = -0.2, talk = 0.5, dart = 0, side = 0, up = 0.2 },
+}
+
+function Actors.flightFace(model: Model): any?
+	local pivot = model:GetPivot()
+	local bones = {}
+	for _, b in model:GetDescendants() do
+		if b:IsA("Bone") then
+			bones[b.Name] = bones[b.Name] or {}
+			table.insert(bones[b.Name], { bone = b, rest = pivot:ToObjectSpace(b.WorldCFrame) })
+		end
+	end
+	return Actors.floppyFaceSetup({ bones = bones })
+end
+
+function Actors.flightMood(face: any, tau: number, mood: string)
+	local m = Actors.MOODS[mood]
+	if not (face and m) then
+		return
+	end
+	local look = m.side + (if m.dart > 0 then 0.8 * math.sin(tau * m.dart) * math.abs(math.sin(tau * m.dart * 0.37)) else 0)
+	floppyFace(face, tau, m.smile, m.squint, 0, look, m.up, m.talk)
+end
+
 -- Pose the actor at t. `where(name, t)` resolves look targets.
 function Actors.pose(actor: any, t: number, where: (string, number) -> Vector3, _speaker: string?)
 	if actor.human then
@@ -767,6 +877,10 @@ function Actors.pose(actor: any, t: number, where: (string, number) -> Vector3, 
 	local yaw, pitch = lookAt(actor, frame, t, where)
 	local base = frame * CFrame.Angles(0, yaw * 0.75, 0) * CFrame.new(0, actor.lift, 0)
 	actor.model:PivotTo(base)
+	if actor.wheel then
+		actor.wheel:PivotTo(base * CFrame.new(0, actor.wheelY - actor.lift, 0)
+			* CFrame.Angles(0, wheelAngle(actor.def.wheel.turns, t), 0) * CFrame.Angles(0, 0, math.pi / 2))
+	end
 	-- Start every frame from the rest pose, so no overlay can build up from one frame to the next.
 	for _, b in actor.all do
 		b.Transform = CFrame.identity

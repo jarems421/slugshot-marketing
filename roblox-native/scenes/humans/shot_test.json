@@ -1,6 +1,8 @@
 {
  "id": "shot_test",
  "note": "engine test: one continuous ride camera on a slug shot (zoom out as it transforms), the game's own impact and burrow, Floppy's tumble shot, and a push-in that used to blur",
+ "hero_shots": false,
+ "hero_shots_why": "filmed before hero shots (2026-11-30); set true to re-film its shots as hero shots",
  "truth": {
   "mode": "staged_fiction",
   "gameplay_mechanics": "fictional",

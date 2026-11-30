@@ -1,0 +1,217 @@
+{
+ "id": "hero_test",
+ "note": "engine test for hero shots (owner, 2026-11-30): nervous Floppy (flinch only), Rammstone's Shove Punch (knockback) and Inferno from a second shooter, in the plaza with a ring of watchers",
+ "format": "vertical",
+ "acting": false,
+ "truth": {
+  "mode": "staged_fiction",
+  "source": "staged_runtime",
+  "gameplay_mechanics": "fictional",
+  "match_outcome": "n/a",
+  "label": "Fictional story"
+ },
+ "set": {
+  "kind": "place",
+  "origin": [
+   19,
+   0,
+   20
+  ],
+  "yaw": 0
+ },
+ "capture": {
+  "ui": "hidden",
+  "sample": 0.5
+ },
+ "marks": {
+  "kai_d": [
+   0,
+   0,
+   -4,
+   180
+  ],
+  "juno_d": [
+   7,
+   0,
+   -10,
+   210
+  ],
+  "raf_d": [
+   0,
+   0,
+   -20,
+   0
+  ],
+  "raf_chest": [
+   0,
+   2.6,
+   -20,
+   0
+  ],
+  "raf_kb": [
+   0,
+   0,
+   -26,
+   0
+  ],
+  "duel_c": [
+   0,
+   0,
+   -12,
+   0
+  ]
+ },
+ "actors": {
+  "kai": {
+   "kind": "human",
+   "human": "kai",
+   "mark": "kai_d",
+   "blaster": true,
+   "loaded": "Floppy",
+   "face": "raf_d",
+   "auto_look": false
+  },
+  "juno": {
+   "kind": "human",
+   "human": "juno",
+   "mark": "juno_d",
+   "blaster": true,
+   "loaded": "Inferno",
+   "face": "raf_d",
+   "auto_look": false
+  },
+  "raf": {
+   "kind": "human",
+   "human": "raf",
+   "mark": "raf_d",
+   "blaster": false,
+   "face": "kai_d",
+   "auto_look": false
+  }
+ },
+ "ambient": {
+  "seed": 8,
+  "clear": [
+   "kai_d",
+   "juno_d",
+   "raf_d"
+  ],
+  "clear_radius": 3,
+  "groups": [
+   {
+    "activities": [
+     "ring"
+    ],
+    "focus": "duel_c",
+    "people": 12,
+    "slugs": 3,
+    "radius": 13,
+    "open": [
+     150,
+     210
+    ]
+   }
+  ],
+  "reactions": [
+   {
+    "at": 3.3,
+    "kind": "laugh",
+    "focus": "raf",
+    "hold": 1.5
+   },
+   {
+    "at": 6.7,
+    "kind": "gasp",
+    "focus": "raf",
+    "hold": 1.5
+   },
+   {
+    "at": 11.2,
+    "kind": "cheer",
+    "focus": "juno",
+    "hold": 2.0
+   }
+  ]
+ },
+ "shots": [
+  {
+   "preset": "orbit_reveal",
+   "duration": 1.1,
+   "target": "duel_c",
+   "radius": 20,
+   "height": 8,
+   "from": -10,
+   "to": 0,
+   "fov": 50
+  },
+  {
+   "preset": "medium",
+   "duration": 3.9,
+   "target": "raf",
+   "size": 2.6,
+   "side": 20,
+   "fov": 44
+  },
+  {
+   "preset": "medium",
+   "duration": 4.4,
+   "target": "kai",
+   "size": 1.6,
+   "side": 30,
+   "fov": 40,
+   "tight": "reaction between shots"
+  },
+  {
+   "preset": "wide",
+   "duration": 4.0,
+   "target": "juno",
+   "size": 4,
+   "side": 20,
+   "fov": 44
+  }
+ ],
+ "timeline": [
+  {
+   "time": 2.0,
+   "actor": "kai",
+   "action": "shoot",
+   "slug": "Floppy",
+   "target": "raf_chest",
+   "victim": "raf",
+   "mood": "nervous"
+  },
+  {
+   "time": 6.0,
+   "actor": "kai",
+   "action": "shoot",
+   "slug": "Rammstone",
+   "target": "raf_chest",
+   "victim": "raf",
+   "knockback": "raf_kb",
+   "ability": "shove_punch"
+  },
+  {
+   "time": 9.3,
+   "actor": "raf",
+   "action": "move_to",
+   "mark": "raf_d",
+   "duration": 0.02
+  },
+  {
+   "time": 9.33,
+   "actor": "raf",
+   "action": "face",
+   "target": "juno_d",
+   "duration": 0.02
+  },
+  {
+   "time": 10.5,
+   "actor": "juno",
+   "action": "shoot",
+   "slug": "Inferno",
+   "target": "raf_chest",
+   "victim": "raf",
+   "knockback": "raf_kb"
+  }
+ ]
+}

@@ -3,6 +3,7 @@
   python roblox-native/tools/scene.py validate [scene.json ...]   (default: every roblox-native/scenes/**/*.json)
   python roblox-native/tools/scene.py list
   python roblox-native/tools/scene.py json ID                    one validated spec as the runtime reads it (rehearsals)
+  python roblox-native/tools/scene.py sfx ID                     its hero shots' impact sounds at video times (edit "sfx")
 
 Checks structure, references (marks, actors, presets, actions, library entries), timing, and the
 same canon rules as runtime/Scene/Canon.luau. make_marketing_place.py refuses to build invalid specs.
@@ -24,7 +25,8 @@ MECHANICS = {"real", "none", "fictional"}
 OUTCOMES = {"organic", "scripted", "n/a"}
 PRESETS = {"static_wide", "two_shot", "orbit_reveal", "dolly_in", "slug_low_angle", "reaction_closeup",
            "follow", "snap_zoom", "whip_pan", "close_up", "push_in", "over_shoulder", "slug_shot", "slug_cam", "split",
-           "medium", "wide"}
+           "medium", "wide", "hero_aim", "hero_follow", "hero_impact"}
+SHOT_CAMERAS = {"slug_cam", "slug_shot", "hero_aim", "hero_follow", "hero_impact"}  # `target` is the shooter
 FX = {"flash", "shake"}
 CLOCKS = {"scene", "output"}
 ACTIONS = {"move_to", "face", "hop", "animate", "express", "look", "blink",
@@ -32,7 +34,7 @@ ACTIONS = {"move_to", "face", "hop", "animate", "express", "look", "blink",
 ACTOR_KINDS = {"standin_humanoid", "standin_slug", "clone", "slug", "human"}
 # Human actors (runtime/Scene/Humans.luau): what only they do, how they travel, and how they hold a slug.
 HUMAN_ACTIONS = {"gesture", "aim", "point", "shoot", "hold", "equip", "holster"}
-GAITS = {"walk", "run", "sprint", "back"}
+GAITS = {"walk", "run", "sprint", "back", "fly"}  # fly: thrown through the air (arc, tumble), humans only
 HANDS = {"right", "left", "shoulder", "shoulder_left"}  # one hand or a shoulder (owner, 2026-11-26)
 SPECIES = {"Floppy", "Inferno", "Aquabeek", "Rammstone", "Tormato", "BoonDoc", "Phosphoro"}
 CHANNELS = {"smile", "angry", "react", "look_up", "squint", "open", "lean", "smirk"}  # smirk: humans' painted faces
@@ -136,10 +138,20 @@ def attach_location(spec):
     return []
 
 
+def clear_hero_lanes(spec):
+    """Hero shots (tools/hero.py) keep the ambient crowd off their lanes; positions need the beats' resolved times."""
+    import hero
+    dialogue = None
+    if spec.get("dialogue") and (REPO / spec["dialogue"]).exists():
+        dialogue = json.loads((REPO / spec["dialogue"]).read_text(encoding="utf-8"))
+    hero.clear_lanes(spec, lambda probe: resolve_anchors(probe, dialogue))
+
+
 def validate(spec):
     e = attach_location(spec)
     if e:
         return e
+    clear_hero_lanes(spec)
     e = expand_ambient(spec)
     for key in ("id", "truth", "set", "marks", "shots"):
         if key not in spec:
@@ -190,13 +202,17 @@ def validate(spec):
             for ln in dialogue["lines"]:
                 if ln.get("actor") and ln["actor"] not in actors:
                     e.append(f"dialogue line {ln['n']}: speaker's actor '{ln['actor']}' is not in this scene")
+    # every slug shot becomes a hero shot (tools/hero.py) before acting, which then fills the gaps around its beats
+    words = []
+    if dialogue:
+        wp = (REPO / spec["dialogue"]).with_name("dialogue.words.json")
+        words = json.loads(wp.read_text(encoding="utf-8")) if wp.exists() else []
+    if not e:
+        import hero
+        e += hero.expand(spec, words)
     # the acting pass (tools/acting.py) sees every authored beat at its resolved time and only fills the gaps
     if not e:
         import acting
-        words = []
-        if dialogue:
-            wp = (REPO / spec["dialogue"]).with_name("dialogue.words.json")
-            words = json.loads(wp.read_text(encoding="utf-8")) if wp.exists() else []
         length = dialogue["duration"] if dialogue else sum(float(s.get("duration") or 0) for s in spec["shots"])
         acting.expand(spec, length, dialogue, words)
     total = 0.0
@@ -228,7 +244,7 @@ def validate(spec):
                 for key in ("target", "from", "to"):
                     if key in v and isinstance(v[key], str) and v[key] not in named:
                         e.append(f"shot {i} view {k}: {key} {v[key]} is not an actor or mark")
-        if s.get("preset") in ("slug_cam", "slug_shot") and s.get("target") not in actors:
+        if s.get("preset") in SHOT_CAMERAS and s.get("target") not in actors:
             e.append(f"shot {i}: {s.get('preset')} target is the shooter (a human actor)")
     words = []
     if spec.get("dialogue"):
@@ -242,7 +258,7 @@ def validate(spec):
             continue
         # The edit lengthens the video by inserting silence; a spoken word inside the segment would be cut.
         spoken = [x["text"].strip() for x in words if x["startMs"] / 1000 < b and x["endMs"] / 1000 > a]
-        if spoken:
+        if spoken and not w.get("hero"):  # hero shots explain their own (tools/hero.py)
             e.append(f"slowmo {i}: {a}-{b}s overlaps spoken words {spoken}; slow motion goes in a dialogue gap")
     for f in spec.get("fx", []):
         if f.get("type") not in FX or not isinstance(f.get("at"), (int, float)):
@@ -492,6 +508,14 @@ def main():
         if not spec:
             raise SystemExit(f"no valid scene {sys.argv[2]}")
         print(json.dumps(spec))
+        return
+    if cmd == "sfx":
+        # the hero shots' impact sounds at their video times, for the edit's "sfx" list (tools/hero.py hit_sfx)
+        import hero
+        spec = next((s for s in load_valid() if s["id"] == sys.argv[2]), None)
+        if not spec:
+            raise SystemExit(f"no valid scene {sys.argv[2]}")
+        print(json.dumps(hero.hit_sfx(spec), indent=1))
         return
     if cmd == "list":
         for p in all_specs():

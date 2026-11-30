@@ -111,3 +111,10 @@ One JSON file per scene: `roblox-native/scenes/<group>/<id>.json`, where `id` eq
 - **New action:** add it to `runtime/Scene/Actors.luau` and `ACTIONS` in `scene.py`.
 - **New animation or sound:** add a `library.json` entry with id, rig, source, licence and `approved`. Don't add Floppy transform or ability animations.
 - Keep everything data-driven; a scene should never need its own Luau.
+- **Summoned shadows (2026-11-28):** a slug actor with `"silhouette": true` renders flat near-black with a purple rim;
+  `"wheel": {"turns": [t, ...], "above": 0.08, "radius": r}` floats an eight-spoked golden wheel (built from parts) over
+  it, turning one spoke with a clunk at each time. Pair with `ground: false` and `move_to` between a mark below the floor
+  and one at it to make it rise.
+- **Set pieces as clones:** `{"kind": "clone", "asset": "Workspace.HubArt.hub-rock", "scale": 0.3, "ground": false}`
+  copies any model in the place (here a floating rock in the grove pond). Actors standing on it need `ground: false` and
+  the exact height (raycasts skip actors).

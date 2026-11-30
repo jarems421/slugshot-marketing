@@ -38,6 +38,57 @@ local function rig(key: string, look: any): string
 		end
 	end
 	local model = Players:CreateHumanoidModelFromDescription(d, Enum.HumanoidRigType.R6)
+	-- Parody looks (owner, 2026-11-28): clothing by template image ID and meshes worn as accessories, taken from
+	-- public Creator Store models (library.json humans.<id>.source says which).
+	for field, class in { shirt_template = "Shirt", pants_template = "Pants" } do
+		if look[field] then
+			local c = model:FindFirstChildOfClass(class) or Instance.new(class)
+			if class == "Shirt" then
+				(c :: Shirt).ShirtTemplate = `rbxassetid://{look[field]}`
+			else
+				(c :: Pants).PantsTemplate = `rbxassetid://{look[field]}`
+			end
+			c.Parent = model
+		end
+	end
+	for i, m in look.meshes or {} do
+		local attach = model:FindFirstChild(m.part or "Head") :: BasePart
+		local handle: BasePart
+		if m.box then -- a plain block (a blindfold, a chest plate)
+			handle = Instance.new("Part")
+			handle.Size = Vector3.new(m.box[1], m.box[2], m.box[3])
+			handle.Material = Enum.Material.SmoothPlastic
+		elseif m.size then -- a MeshPart mesh, sized in studs
+			handle = game:GetService("AssetService"):CreateMeshPartAsync(`rbxassetid://{m.mesh}`)
+			handle.Size = Vector3.new(m.size[1], m.size[2], m.size[3])
+			if m.texture then
+				(handle :: MeshPart).TextureID = `rbxassetid://{m.texture}`
+			end
+		else -- a SpecialMesh at its own size times scale
+			handle = Instance.new("Part")
+			handle.Size = Vector3.one
+			local sm = Instance.new("SpecialMesh")
+			sm.MeshType = Enum.MeshType.FileMesh
+			sm.MeshId = `rbxassetid://{m.mesh}`
+			sm.TextureId = if m.texture then `rbxassetid://{m.texture}` else ""
+			local s = m.scale or { 1, 1, 1 }
+			sm.Scale = Vector3.new(s[1], s[2], s[3])
+			sm.Parent = handle
+		end
+		handle.Name = "Handle"
+		handle.Color = color(m.color, Color3.new(1, 1, 1))
+		handle.CanCollide, handle.Massless = false, true
+		local off, rot = m.offset or { 0, 0, 0 }, m.rot or { 0, 0, 0 }
+		local cf = CFrame.new(off[1], off[2], off[3]) * CFrame.Angles(math.rad(rot[1]), math.rad(rot[2]), math.rad(rot[3]))
+		handle.CFrame = attach.CFrame * cf
+		local weld = Instance.new("Weld")
+		weld.Part0, weld.Part1, weld.C0 = attach, handle, cf
+		weld.Parent = handle
+		local acc = Instance.new("Accessory")
+		acc.Name = m.name or `SS_mesh_{i}`
+		handle.Parent = acc
+		acc.Parent = model
+	end
 	local old = store:FindFirstChild(key)
 	if old then
 		old:Destroy()

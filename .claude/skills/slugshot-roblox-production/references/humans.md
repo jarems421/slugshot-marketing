@@ -120,3 +120,19 @@ built into the marketing place only). Demo: `roblox-native/scenes/humans/humans_
 - Matching stills to shots by counting held frames fails when a shot is black. Record checks with `ss roblox rec`, or check fewer shots per run in a known order.
 - **Smooth rides on transformed slugs** (owner: V01/V02 transformed shots "very choppy ... glitchy"): fast forms with a close camera swing a big angle every frame. Ride transformed forms with `near` 5 and a fixed `distance` 7-9; slow the twirl with `slowmo`. Never ride one slug on the side another projectile crosses: Rammstone flying past the Floppy camera filled the frame with red rock.
 - **Changing location: no jump cuts.** Split the edit into scenes at each set change with `"transition": "fade"` (a dip through black), or show the characters leaving or travelling before the cut (owner, 2026-11-26).
+
+## Added for "Potential Man" (2026-11-28)
+- **Parody looks** (owner exception, risk accepted): `humans.<id>` may carry `shirt_template` / `pants_template` (classic
+  clothing *image* IDs, as found in a Creator Store model's Shirt/Pants) and `meshes`: `[{name, mesh, texture?, part
+  (default Head), offset, rot, color, scale}]` (a SpecialMesh) or `{..., size: [x, y, z]}` (a MeshPart, built with
+  AssetService) or `{box: [x, y, z], color}` (a plain block: a blindfold, a chest plate). CastServer welds each to its
+  part. Take offsets from the source model: `head.CFrame:ToObjectSpace(handle.CFrame)`. Inserted store models are
+  inspected in `ServerStorage.SS_Quarantine` with every script removed, then deleted; only IDs go in library.json.
+  Entries: `potential_man`, `goat_ku`, `egg_gojo`, `egg_sukuna`, `egg_vegeta`.
+- **`gait: "fly"`**: thrown through the air from where they are to the mark in `duration`, `arc` studs above the
+  straight line at the middle, tumbling `tumble` degrees (positive backwards). No floor-snapping while airborne; a
+  later ordinary move puts them back on their feet. Used for knock-offs, falls to the floor and drops from the sky.
+- New authored moves: `pushup` (body pitched flat from the root, loops), `hand_sign`, `hands_pockets`.
+- **Two-shots in 9:16:** a side-on `two_shot` of people more than ~6 studs apart loses both off the frame edges
+  (portrait is ~27 degrees wide). Frame distance along the line instead: `over_shoulder` or a `wide` from behind one
+  of them (`side: 180`).

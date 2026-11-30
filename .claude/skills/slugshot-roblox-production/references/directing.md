@@ -114,3 +114,15 @@ Slugs have no arms, so acting lives in head, body, eyes and timing:
 
    Fix it, then re-check. Don't film until every shot passes.
 11. **Living, not posed (2026-11-27).** The acting pass gives every named human idle life, listening and reactions; author the story beats yourself and let it fill the rest. Pick background vignettes that fit the story (a hangout has show-offs and a runaway; a duel has a ring that watches). Characters touch the world: they sit on seats, pick up and hand over slugs, and look at `look_*` props. In the still review also check for an assembled look: identical props side by side, perfect grids, bare walls, flat light.
+
+## 9. Slug shots are hero shots (owner, 2026-11-30): MUST
+
+"Any scene involving shooting a slug ... should be the star of the scene"; it "needs to be consistently good". Every `shoot` beat with a `slug` is expanded by `tools/hero.py` into one proven sequence. Don't hand-build shot cameras.
+
+- **The sequence:** an aim shot in front of the shooter, a third of the way toward the lane's open side (their face, the blaster aimed just past the lens, the slug launching), then one unbroken camera to the end: beside the slug, swinging from ahead of it (its face, the twirl, the transformation) to just behind side-on while closing in and zooming, tight on the contact with the slug between the camera and the victim, then pulling back to frame the knockback. Every shooter holsters the blaster when not shooting (no blaster in an idle hand).
+- **Speed (owner, 2026-11-30):** the take slows as the slug leaves the muzzle, slower still into the contact, all but stops for its first moment, then snaps back to full speed for the knockback. `"slowmo": "full"` stays slow through the knockback; `"none"` keeps real speed when slowing isn't worth it. A flash and a shake mark the contact (lighter for Floppy's 7 damage), and wind wisps peel back off every flying slug.
+- **Hits land on the body, never in it:** a shot with a `victim` stops at the body's surface (`stop`), as the game's own hit does.
+- **Leave a pause in the narration** from launch to just after the hit (a `[beat]` in the script). The validator names the words in the way.
+- **Write what happens, not the camera:** `victim` (flinch on contact), `knockback` (a mark; never for Floppy), `mood` (Floppy's face in flight: nervous, scared, determined, smug, sleepy, happy), `ability: "shove_punch"` (Rammstone's own act, the whole hook in slow motion).
+- **Opting out** needs `"hero": false` with a `"why"` (a fast montage of misses). Finished scenes filmed before this carry `"hero_shots": false`.
+- **Limits:** only Floppy's flying model has a face rig for moods; the transformed forms have none (Inferno's lids and mouth are driven by the game). Extras are kept off the lane and the camera lines automatically, and hero cameras never film from inside one. Test scene: `scenes/hero/hero_test.json`.

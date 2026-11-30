@@ -374,6 +374,15 @@ local function makeBlaster(model: Model, loaded: string?): any?
 			end
 		end
 	end
+	-- The canister's light rings and rails are Beams, not parts: a holstered blaster turns them off too (owner,
+	-- 2026-11-30: an outline of the canister stayed in empty hands)
+	local glows = {}
+	for _, d in copy:GetDescendants() do
+		if d:IsA("Beam") or d:IsA("ParticleEmitter") or d:IsA("Trail") or d:IsA("Light") or d:IsA("SurfaceGui")
+			or d:IsA("BillboardGui") then
+			table.insert(glows, { item = d, enabled = d.Enabled })
+		end
+	end
 	for _, c in copy:GetChildren() do
 		c.Parent = gun
 	end
@@ -397,7 +406,8 @@ local function makeBlaster(model: Model, loaded: string?): any?
 	local light = Instance.new("PointLight")
 	light.Color, light.Range, light.Brightness, light.Shadows, light.Enabled = flash.Color, 10, 3, false, false
 	light.Parent = flash
-	return { model = gun, parts = parts, grip = tool.Grip, muzzle = muzzle, flash = flash, light = light, shown = nil }
+	return { model = gun, parts = parts, glows = glows, grip = tool.Grip, muzzle = muzzle, flash = flash, light = light,
+		shown = nil }
 end
 
 function Humans.spawn(name: string, def: any, parent: Instance): any
@@ -546,6 +556,11 @@ local function positionAt(moves: { any }, home: Vector3, t: number): Vector3
 		if t < m.t then
 			break
 		end
+		if m.air then
+			local u = math.clamp((t - m.t) / m.d, 0, 1)
+			pos = m.from:Lerp(m.to, u) + Vector3.new(0, m.arc * 4 * u * (1 - u), 0)
+			continue
+		end
 		local s = profile(m, t - m.t)
 		pos = if m.len > 1e-3 then m.from:Lerp(m.to, s / m.len) else m.to
 	end
@@ -567,6 +582,17 @@ function Humans.compile(actor: any, beats: { any }, place: (string, any) -> CFra
 	tr.moves = {}
 	local travelled = 0
 	for _, b in list do
+		if b.gait == "fly" then
+			-- Thrown through the air (owner, 2026-11-28: knocked off the island): a ballistic arc from where they are
+			-- to the mark, `arc` studs above the straight line at the middle, tumbling `tumble` degrees backwards.
+			local from = positionAt(tr.moves, tr.home.Position, b.time)
+			local to = place(b.mark, actor).Position
+			table.insert(tr.moves, {
+				t = b.time, d = b.duration or 1, r = 0, v = 0, len = (to - from).Magnitude, from = from, to = to,
+				s0 = travelled, gait = "fly", turn = false, air = true, arc = b.arc or 4, tumble = math.rad(b.tumble or 0),
+			})
+			continue
+		end
 		local gait = GAITS[b.gait or "walk"]
 		assert(gait, `{actor.name}: unknown gait {b.gait}`)
 		local from = positionAt(tr.moves, tr.home.Position, b.time)
@@ -615,6 +641,10 @@ function Humans.compile(actor: any, beats: { any }, place: (string, any) -> CFra
 		end)
 	end
 	table.sort(tr.shots)
+	-- a camera's `shot: N` counts the shooter's slug shots in time order (tools/hero.py numbers them the same way)
+	table.sort(tr.slugShots, function(x, y)
+		return x.time < y.time
+	end)
 	tr.blinkTimes = blinkSchedule(actor)
 	-- load every move now, not mid-take
 	Humans.move("stand")
@@ -629,10 +659,18 @@ local function stateAt(actor: any, t: number, where: any): (CFrame, number, numb
 	local pos = tr.home.Position
 	local yaw = select(2, tr.home:ToEulerAnglesYXZ())
 	local s, v, gait, vmax = 0, 0, "walk", 0
+	local air, tumble = false, 0
 	for _, m in tr.moves do
 		if t < m.t then
 			break
 		end
+		if m.air then
+			local u = math.clamp((t - m.t) / m.d, 0, 1)
+			pos = m.from:Lerp(m.to, u) + Vector3.new(0, m.arc * 4 * u * (1 - u), 0)
+			air, tumble, gait, v = true, tumble + m.tumble * u, "walk", 0
+			continue
+		end
+		air, tumble = false, 0 -- back on their feet
 		local sm, vm = profile(m, t - m.t)
 		if m.turn and m.len > 0.2 then
 			yaw += A.shortest(yaw, A.yawTo(m.from, m.to)) * A.smooth((t - m.t) / math.min(0.35, m.d))
@@ -643,7 +681,7 @@ local function stateAt(actor: any, t: number, where: any): (CFrame, number, numb
 			v, vmax = vm, m.v
 		end
 	end
-	local floor = actor.groundAt and actor.groundAt(pos.X, pos.Z, pos.Y)
+	local floor = not air and actor.groundAt and actor.groundAt(pos.X, pos.Z, pos.Y)
 	if floor then
 		pos = Vector3.new(pos.X, floor, pos.Z)
 	end
@@ -653,7 +691,9 @@ local function stateAt(actor: any, t: number, where: any): (CFrame, number, numb
 		end
 		yaw += A.shortest(yaw, A.yawTo(pos, where(f.target, f.t))) * A.smooth((t - f.t) / f.d)
 	end
-	return CFrame.new(pos) * CFrame.Angles(0, yaw, 0), yaw, s, v, gait, vmax
+	-- a thrown body tumbles backwards about its hips (one stud up)
+	local tilt = if tumble ~= 0 then CFrame.new(0, 1, 0) * CFrame.Angles(tumble, 0, 0) * CFrame.new(0, -1, 0) else CFrame.identity
+	return CFrame.new(pos) * CFrame.Angles(0, yaw, 0) * tilt, yaw, s, v, gait, vmax
 end
 
 function Humans.frameAt(actor: any, t: number, where: any): CFrame
@@ -1033,6 +1073,9 @@ function Humans.pose(actor: any, t: number, where: any)
 		if gun.shown ~= on then
 			for _, p in gun.parts do
 				p.part.Transparency = if on then p.transparency else 1
+			end
+			for _, g in gun.glows do
+				g.item.Enabled = on and g.enabled
 			end
 			gun.shown = on
 		end
