@@ -26,6 +26,9 @@ MOOD_BEDS = {"comedy": "S01-upbeat-fun.mp3", "silly": "S08-silly.mp3", "mystery"
              "sad": "S04-sad-nature-subtle.wav", "wholesome": "S05-wholesome-nature-subtle.wav", "tense": "S02-tense.mp3",
              "horror": "S09-dread.mp3", "showdown": "S06-showdown.mp3", "awkward": "S10-awkward-nature-subtle.wav",
              "chase": "S11-chase.mp3", "victory": "S07-victory.mp3"}
+# Key-moment sounds a script can place with `#> sfx <name> [dB]` (all recorded, licensed in assets/LICENSES.csv)
+SOUNDS = {"heartbeat": ("assets/sfx/tension/heartbeat.wav", -8), "splat": ("assets/sfx/hits/floppy_splat.wav", -4),
+          "hit": ("assets/sfx/hits/hit_punch.wav", -4), "big": ("assets/sfx/hits/hit_big.wav", -2)}
 EDIT_FORMAT = {"WORLD": "story_time", "PROMO": "devlog_promo", "SKIT": "skit", "PVP": "prank_event"}
 TARGET_MIN = 30
 
@@ -67,6 +70,43 @@ class Clock:
               + (" (filming time is added with --film-seconds)" if "film" not in s else ""))
 
 
+def bed_for(name):
+    name = (name or "").lower()
+    return f"assets/music/{MOOD_BEDS[name]}" if name in MOOD_BEDS else HOUSE_BED
+
+
+def sound_directions(script, dialogue, st, total, scene_id):
+    """The script's `#> music <mood>` and `#> sfx <name> [dB]` lines, placed in video time (the slow-motion dialogue
+    shifts later lines). Music changes become one bed track cut by scripts/music_beds.py (rising energy switches on
+    the beat, falling sinks away over 3 s); named sounds come from SOUNDS or are a licensed file path."""
+    sys.path.insert(0, str(TOOLS))
+    import director
+    _, directions = director.read_script(script)
+    lines = json.loads(Path(dialogue).read_text(encoding="utf-8"))["lines"]
+    first = st.get("music") or bed_for(st.get("mood"))
+    beds, sfx = [{"src": first, "at": 0}], []
+    for d in directions:
+        m = re.match(r"^(music|sfx) (\S+)(?: (-?[0-9.]+))?$", d["text"].strip().lower())
+        if not m:
+            continue
+        t = director.anchor_time(d["anchor"], lines)
+        if m.group(1) == "music":
+            beds.append({"src": bed_for(m.group(2)), "at": round(t, 3)})
+        else:
+            src, db = SOUNDS.get(m.group(2), (m.group(2), -6))
+            if not (ROOT / src).exists():
+                raise SystemExit(f"sfx {m.group(2)!r}: not a known sound ({', '.join(SOUNDS)}) or a file")
+            sfx.append({"src": src, "at": round(t, 3), "db": float(m.group(3)) if m.group(3) else db})
+    if len(beds) == 1:
+        return first, sfx
+    plan = ROOT / "out" / "make" / scene_id / "music_plan.json"
+    out = ROOT / "out" / "make" / scene_id / "music.wav"
+    plan.write_text(json.dumps({"out": out.relative_to(ROOT).as_posix(), "total": round(total, 3), "beds": beds},
+                               indent=1), encoding="utf-8")
+    run([PY, ROOT / "scripts" / "music_beds.py", plan])
+    return out.relative_to(ROOT).as_posix(), sfx
+
+
 def take_name(scene_id):
     takes = ROOT / "roblox-native" / "capture" / "takes"
     n = 1
@@ -100,6 +140,8 @@ def prep(script, a):
          "--out", work / f"{scene_id}.plan.md"])
     spec_json = subprocess.run([PY, TOOLS / "scene.py", "json", scene_id], cwd=ROOT, capture_output=True,
                                text=True, encoding="utf-8", check=True).stdout.strip()
+    # compact, with short floats: the whole spec is pasted into Studio through execute_luau
+    spec_json = json.dumps(json.loads(spec_json, parse_float=lambda x: round(float(x), 3)), separators=(",", ":"))
     take = take_name(scene_id)
     eq = "=" * 6
     luau = (f'_G.SlugshotSceneSpecs = _G.SlugshotSceneSpecs or {{}}\n'
@@ -143,7 +185,16 @@ def finish(script, a):
         raise SystemExit(f"need {take_json.relative_to(ROOT)} and media/takes/{take}_g01.mkv from the Studio steps")
     video = ROOT / "out" / "takes" / f"{take}.mp4"
 
+    def frame_count(found) -> int:
+        parts = [p.strip() for p in found.group(1).split(",") if p.strip()] if found else []
+        return sum((int(b) - int(a) + 1) if b else 1 for a, _, b in (p.partition("-") for p in parts))
+
     def decode():
+        # A decode newer than every recording and the manifest is reused: finishing again after a tolerated gap
+        # shouldn't cost another five-minute decode.
+        if video.exists() and video.stat().st_mtime > max(p.stat().st_mtime for p in [take_json, *recs]):
+            print(f"reusing {video.relative_to(ROOT)} (newer than its recordings)")
+            return
         r = subprocess.run([PY, TOOLS / "take.py", "film", take_json, *recs, "--out", video, "--crf", "12"], cwd=ROOT,
                            capture_output=True, text=True, encoding="utf-8")
         print(r.stdout + r.stderr, end="")
@@ -151,12 +202,16 @@ def finish(script, a):
             return
         refilm = re.search(r"re-film: (.+?)\s\s", r.stdout)
         soft = re.search(r"soft \(texture caught streaming\): ([\d, -]+?)\s\s", r.stdout)
-        parts = [p.strip() for p in soft.group(1).split(",") if p.strip()] if soft else []
-        n_soft = sum((int(b) - int(a) + 1) if b else 1 for a, _, b in (p.partition("-") for p in parts))
-        if refilm or n_soft > 3 or not video.exists():
+        # take.py repeats the previous frame for a missing one; a lone 1/30 s repeat is invisible (laugh_tax, 2026-11-30:
+        # a patch pass lost its last frame to the recorder stop), a run of them is a visible freeze.
+        n_missing, n_soft = frame_count(refilm), frame_count(soft)
+        if n_missing > 2 or n_soft > 3 or not video.exists():
             raise SystemExit(f"stopped: frames to re-film ({refilm.group(1) if refilm else soft.group(1)}); run another pass "
                              f"with {{first, last}} into media/takes/{take}_g02.mkv and finish again")
-        print(f"note: {n_soft} soft frame(s) ({soft.group(1)}) kept; a {{first, last}} patch can replace them later")
+        if n_missing:
+            print(f"note: {n_missing} missing frame(s) ({refilm.group(1)}) repeat their neighbour")
+        if n_soft:
+            print(f"note: {n_soft} soft frame(s) ({soft.group(1)}) kept; a {{first, last}} patch can replace them later")
 
     clock.stage("decode", decode)
     manifest = ROOT / "out" / "dialogue" / stem / "dialogue.json"
@@ -171,6 +226,7 @@ def finish(script, a):
                                      text=True, encoding="utf-8", check=True).stdout or "[]")
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video],
                                capture_output=True, text=True, check=True).stdout.strip())
+    music, script_sfx = sound_directions(script, dialogue, st, dur, scene_id)
     spec = json.loads((ROOT / "roblox-native" / "scenes" / "auto" / f"{scene_id}.json").read_text(encoding="utf-8"))
     names = [n.title() for n in spec["actors"] if not n.startswith("amb_")]
     edit = {
@@ -180,10 +236,9 @@ def finish(script, a):
         # `#@ label: Fictional story` puts one back where staged footage could pass for real gameplay
         "label": st.get("label", ""), "language": "en",
         "dialogue": dialogue.relative_to(ROOT).as_posix(),
-        "music": st.get("music") or f"assets/music/{MOOD_BEDS.get(st.get('mood', '').lower(), Path(HOUSE_BED).name)}",
-        "music_db": -6,
+        "music": music, "music_db": -6,
         "ambience": world.relative_to(ROOT).as_posix(),
-        "sfx": [{"src": h["src"], "at": h["at"], "db": h.get("db", -4)} for h in hits],
+        "sfx": [{"src": h["src"], "at": h["at"], "db": h.get("db", -4)} for h in hits] + script_sfx,
         "emphasis": names, "hook": "", "end_card": False,
         "scenes": [{"kind": "video", "src": video.relative_to(ROOT).as_posix(), "seconds": round(dur, 3),
                     "fit": "crop", "volume": 0}],

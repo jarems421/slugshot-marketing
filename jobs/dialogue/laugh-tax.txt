@@ -1,0 +1,60 @@
+# In My World story, 2026-11-30, written from the edit study and fast-grower research (docs/creative/edit-study.md §6-9):
+# a rule that touches the viewer's own life (being laughed at), first person with the stakes on the narrator, the
+# weakness reframing the situation (not a hidden power), world-building, escalation to a tense standoff, a hero-shot
+# payoff, and a last line that loops into the first. Raf laughs at everyone, so he is the one who keeps getting hit.
+# Caption: "In my world, if you laugh at someone's slug, you take one hit from it"
+# Game truth: Floppy is the weakest slug and deals 7 damage, never transforms (he tumbles), no knockback; the fire slug
+# and the rock slug's Shove Punch are real forms and moves. Only Floppy is named aloud (species names are the owner's
+# call). An obvious story: no on-screen label.
+#@ location: plaza
+#@ me: kai
+#@ cast: raf, mira, juno, dex, nova
+#@ with: floppy=kai
+#@ crowd: ring
+#@ format: WORLD
+#@ mood: comedy
+NARRATOR (hooking the viewer in, playful): In my world, if you laugh at someone's slug, you have to take one hit from it.
+[beat 0.3]
+NARRATOR (conspiratorial): So nobody laughs at the scary ones.
+#> raf laughs
+NARRATOR (amused, quick): Laugh at a fire slug, you get toasted.
+[beat 1.3]
+#> @L3.end+0.1 dex shoots Inferno at raf quick
+NARRATOR (amused, quick): Laugh at a rock slug, you get punched across the plaza.
+[beat 1.5]
+#> @L4.end+0.1 nova shoots Rammstone at raf quick with shove punch
+NARRATOR (conspiratorial, turning it on himself): Which is fine. Unless your slug is a joke.
+NARRATOR (comic reveal, a little pause before it): And mine is Floppy.
+FLOPPY (drowsy, slow, quietly proud): Mm. Hi.
+NARRATOR (playful, hitting the numbers): The weakest slug in the cavern. Seven damage a shot.
+#> raf laughs
+RAF (laughing, mocking): Seven? That's not a slug, that's a snack!
+NARRATOR (dry, matter-of-fact): Rules are rules.
+[beat 1.4]
+#> @L10.end+0.15 kai shoots Floppy at raf nervous
+#> crowd gasps
+RAF (stunned and hurt, saying the word quietly): Owww. That hurt.
+NARRATOR (amused, building): Seven damage. Every time. And here's the thing about a slug this funny.
+NARRATOR (leaning in, conspiratorial): People can't stop laughing at him.
+#> crowd laughs
+MIRA (giggling): He's so tiny!
+[beat 0.9]
+#> @L14.end+0.1 kai shoots Floppy at mira quick
+JUNO (laughing): Look at his little face!
+[beat 0.9]
+#> @L15.end+0.1 kai shoots Floppy at juno quick
+NARRATOR (fast patter, delighted): By lunch, Floppy had hit forty-three people. Seven times forty-three is three hundred and one.
+NARRATOR (comic weight on the reversal): The weakest slug in the cavern had done more damage than anyone. Including the scary ones.
+#> music tense
+NARRATOR (low, the tension building): So Raf came back. And this time, he was not going to laugh.
+#> raf is angry
+RAF (through gritted teeth, holding it in): Not. Laughing.
+#> sfx heartbeat
+FLOPPY (drowsy, sweet, oblivious): Mm. Hi.
+[beat 0.9]
+RAF (cracking, a snort escapes, then bursting out laughing): Pfft. Ha ha ha!
+[beat 1.4]
+#> @L21.end+0.15 kai shoots Floppy at raf
+#> music comedy
+#> crowd cheers
+NARRATOR (deadpan button): And that's why, in my world, nobody laughs at my slug.

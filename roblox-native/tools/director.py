@@ -16,7 +16,10 @@ The script is the ordinary `ss dialogue` file. Two kinds of comment lines (which
   #@ murmur: on                 ss make: keep the constant crowd murmur (off by default; reactions always stay)
   #@ label: Fictional story     ss make: an on-screen label (none by default for an obvious story)
 
-  #> kai shoots Floppy at raf                     a hero slug shot (any species; "with shove punch", "nervous")
+  #> kai shoots Floppy at raf                     a hero slug shot (any species; "with shove punch", "nervous";
+                                                 "quick" = real speed for a montage, no pause needed)
+  #> music tense | sfx heartbeat [-8]             the edit's sound at this point (scripts/make_video.py); the bed
+                                                 switch follows the energy rule in scripts/music_beds.py
   #> raf walks to kai | raf runs to kai           move next to someone
   #> kai looks at raf | kai faces raf
   #> kai smiles | raf is angry | mira reacts | floppy looks up | kai smirks
@@ -131,7 +134,10 @@ def parse_direction(text, names):
         extra = m.group(4)
         mood = next((x for x in ("nervous", "scared", "determined", "smug", "sleepy", "happy") if x in extra), None)
         return {"kind": "shoot", "actor": m.group(1), "slug": SPECIES.get(m.group(2)), "victim": m.group(3),
-                "ability": "shove_punch" if "shove" in extra else None, "mood": mood}
+                "ability": "shove_punch" if "shove" in extra else None, "mood": mood, "quick": "quick" in extra}
+    m = re.match(r"^(music|sfx) (\S+)(?: (-?[0-9.]+))?$", t)
+    if m:  # the edit's sound (scripts/make_video.py); nothing for the scene
+        return {"kind": m.group(1), "name": m.group(2), "db": float(m.group(3)) if m.group(3) else None}
     m = re.match(r"^(\w+) (walks|runs) to (\w+)$", t)
     if m:
         return {"kind": "walk", "actor": m.group(1), "to": m.group(3), "gait": "run" if m.group(2) == "runs" else "walk"}
@@ -198,10 +204,14 @@ def stage(names, settings, directions, kinds):
     near = 2.5 if small else 4.0
     home[lead] = [centre[0], 0.0, centre[2] + (near if not shots else 4.0)]
     others = [n for n in names if n != lead and n not in owners]
-    for i, v in enumerate(dict.fromkeys(victims)):
-        if v != lead and v in others:
-            home[v] = [centre[0] + 3.0 * i, 0.0, centre[2] - 9.0]
-            others.remove(v)
+    row = [v for v in dict.fromkeys(victims) if v != lead and v in others]
+    for i, v in enumerate(row):  # the people hit stand in a row down the lane, centred on it (hero-shot distance)
+        home[v] = [centre[0] + 3.0 * (i - (len(row) - 1) / 2), 0.0, centre[2] - 9.0]
+        others.remove(v)
+    shooters = [s for s in dict.fromkeys(d["parsed"]["actor"] for d in shots) if s != lead and s in others]
+    for i, s in enumerate(shooters):  # other shooters stand beside the lead, so every lane runs the same way
+        home[s] = [centre[0] + 3.5 * (i // 2 + 1) * (1 if i % 2 == 0 else -1), 0.0, centre[2] + 4.0]
+        others.remove(s)
     arc = [n for n in others]
     for i, n in enumerate(arc):
         if len(arc) == 1:
@@ -275,8 +285,11 @@ def subject_of(p, names, lead, last):
     return last or lead
 
 
-def plan_shots(phr, names, lead, kinds, forced, holds, crowd_times, total):
+def plan_shots(phr, names, lead, kinds, forced, holds, crowd_times, total, down=()):
     shots, last_subject, last_key, side = [], None, None, 1
+
+    def up(n, t0, t1):
+        return not any(v == n and t0 < until and t1 > since for v, since, until in down)
     tight_budget = 0.0
     hold_until = -1.0
     for i, p in enumerate(phr):
@@ -285,6 +298,8 @@ def plan_shots(phr, names, lead, kinds, forced, holds, crowd_times, total):
             shots[-1]["duration"] = round(shots[-1]["duration"] + (p["end"] - p["start"]), 3)
             continue
         subj = subject_of(p, names, lead, last_subject)
+        if not up(subj, p["start"], p["end"]):
+            subj = lead
         dur = max(0.25, p["end"] - p["start"])
         crowd = any(p["start"] <= t < p["end"] for t in crowd_times)
         pause_before = p["words"][0]["start"] - (phr[i - 1]["words"][-1]["end"] if i else 0)
@@ -292,7 +307,8 @@ def plan_shots(phr, names, lead, kinds, forced, holds, crowd_times, total):
             shot = {"preset": "wide", "target": subj, "size": 4.5, "side": 15 * side, "fov": 46}
         elif pause_before >= 0.35 and len(names) > 1 and last_subject:
             # after a held pause: the reaction, on someone other than the last speaker
-            other = next((n for n in names if n != last_subject and kinds[n]["kind"] == "human"), subj)
+            other = next((n for n in names if n != last_subject and kinds[n]["kind"] == "human"
+                          and up(n, p["start"], p["end"])), subj)
             shot = {"preset": "close_up", "target": other, "size": 1.6, "side": 25 * side, "fov": 36,
                     "tight": "reaction after a pause"}
         elif subj == CAST.get(p["line"]["speaker"], {}).get("actor") and i % 3 == 1:
@@ -339,7 +355,13 @@ def direct(script, manifest, scene_id):
     for n in names:
         # spawn facing, as the hand-directed specs set it: the lead toward the first target (or the centre of the
         # group), everyone else toward the lead
-        face = (first_victim or "centre") if n == lead else (owners.get(n) if n in owners and owners[n] != lead else lead)
+        own_target = next((d["parsed"]["victim"] for d in directions if d["parsed"]["kind"] == "shoot" and d["parsed"]["actor"] == n), None)
+        face = ((first_victim or "centre") if n == lead else own_target
+                or (owners.get(n) if n in owners and owners[n] != lead else lead))
+        if n in owners and owners[n] == lead:
+            # a companion faces where its owner does: turned to them, its close-up was lensed through their legs
+            # (laugh_tax v01, 2026-11-30)
+            face = first_victim or "centre"
         a = dict(kinds[n], mark=f"{n}_m", face=face if face in names else (f"{face}_m" if f"{face}_m" in marks else "centre"))
         if a["kind"] == "human":
             a["blaster"] = n in shooters
@@ -362,6 +384,8 @@ def direct(script, manifest, scene_id):
                 b["ability"] = p["ability"]
             if p["mood"] and p["slug"] == "Floppy":
                 b["mood"] = p["mood"]
+            if p["quick"]:  # a montage hit: the hero cameras at real speed, so no pause is needed in the narration
+                b["slowmo"] = "none"
             timeline.append(b)
         elif p["kind"] == "walk":
             tgt = marks.get(f"{p['to']}_m") or marks.get(p["to"])
@@ -392,7 +416,22 @@ def direct(script, manifest, scene_id):
             forced.append(t)
         elif p["kind"] == "hold":
             holds.append((t, p["seconds"]))
-    shots = plan_shots(phrases(lines, total), names, lead, kinds, forced, holds, [r["at"] for r in reactions], total)
+    # Someone knocked back walks back on before they're hit again (off camera: an instant move once the knockback has
+    # played, as the hand-directed hero test does), facing whoever shoots next.
+    shoots = sorted((b for b in timeline if b.get("action") == "shoot"), key=lambda b: b["time"])
+    down = []  # (victim, from, until): knocked down, so no close-up frames them (v01 filmed the floor)
+    for i, b in enumerate(shoots):
+        if not b.get("knockback"):
+            continue
+        nxt = next((x for x in shoots[i + 1:] if x.get("victim") == b["victim"]), None)
+        at = round(min(b["time"] + 3.2, nxt["time"] - 0.6) if nxt else b["time"] + 3.2, 3)
+        down.append((b["victim"], b["time"], at + 0.1))
+        if at > b["time"] + 1.8 and at < total:
+            timeline.append({"time": at, "actor": b["victim"], "action": "move_to", "mark": f"{b['victim']}_m", "duration": 0.02})
+            timeline.append({"time": round(at + 0.03, 3), "actor": b["victim"], "action": "face",
+                             "target": nxt["actor"] if nxt else lead, "duration": 0.02})
+    shots = plan_shots(phrases(lines, total), names, lead, kinds, forced, holds, [r["at"] for r in reactions], total,
+                       down)
     spent = sum(s["duration"] for s in shots)
     if spent < total:
         shots[-1]["duration"] = round(shots[-1]["duration"] + total - spent, 3)
@@ -416,7 +455,7 @@ def direct(script, manifest, scene_id):
             spec["ambient"]["reactions"] = reactions
     warnings = []
     for b in spec["timeline"]:
-        if b.get("action") == "shoot":
+        if b.get("action") == "shoot" and b.get("slowmo") != "none":
             t = b["time"]
             spoken = [(ln["n"], w["text"]) for ln in lines for w in ln.get("words", [])
                       if w["end"] > t - 0.05 and w["start"] < t + 0.9]  # the slow-motion window (scene.py checks exactly)

@@ -76,7 +76,7 @@ esearch\ (for ChatGPT)
 | PVP | real gameplay duel | crop to fill, word-by-word captions, yellow accent |
 | PROMO | direct game pitch | crop, end card "Roblox creature combat - in development" |
 | CHOICE | "which slug?" decision | green accent, end card asks the question |
-| WORLD | In My World story | blur fill, **"Fictional story"** label stays on screen |
+| WORLD | In My World story | blur fill, one-word captions, no label (obvious story; owner 2026-11-30) |
 | SKIT | character comedy/dance | blur fill, "Skit" label, no end card |
 | AISCENE | Flow / AI clip | **"AI-generated scene"** label stays on screen |
 | TEST | toolkit tests | "TEST - not gameplay" label |

@@ -22,7 +22,7 @@ Our own posted results override all of the above once they exist.
 
 ## MUST (non-negotiable)
 
-1. **Game truth.** No gameplay claim unless `docs/game-truth.md` allows it; re-check `../slugshot/docs/status.md` for anything mechanical. Floppy is the weakest slug, not useless: it deals 7 damage, never "does nothing" and never transforms. Fiction carries the on-screen "Fictional story" label. Generated or AI scenes are never presented as gameplay.
+1. **Game truth.** No gameplay claim unless `docs/game-truth.md` allows it; re-check `../slugshot/docs/status.md` for anything mechanical. Floppy is the weakest slug, not useless: it deals 7 damage, never "does nothing" and never transforms. An obvious story (In My World) needs no on-screen label; say "story" in the caption or hashtags. Staged footage that could pass for real gameplay carries the "Fictional story" label (owner, 2026-11-30). Generated or AI scenes are never presented as gameplay.
 2. **Originality and IP.**
    - Original premises and dialogue. No copied or reskinned scripts.
    - Borrow a format's grammar, never someone's exact edit, lines, characters, footage or music.

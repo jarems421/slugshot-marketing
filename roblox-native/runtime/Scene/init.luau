@@ -549,25 +549,29 @@ function Scene.prepare(id: string, options: any?): any
 	-- again), so the camera keeps its framing and nobody blocks the hit. Pulling the camera in front of them instead
 	-- landed it among the ring of watchers (hero_test v03). Actors don't take raycasts (CanQuery off), so each extra is
 	-- an upright body. Only for shots that ask (`solid_extras`, the hero shots).
+	-- Cast members too, on a shot framed on one subject (laugh_tax v01, 2026-11-30: a medium on Kai is lensed 17 studs
+	-- down his eyeline, so Mira's hair from the victims' row filled the frame; Kai's legs filled Floppy's close-up). Only
+	-- the strictly-between test and a tighter lens radius apply to them, so a cast member beside the shot stays in it.
 	local PARKED = CFrame.new(0, -4000, 0)
-	local function clearExtras(cf: CFrame, aim: Vector3, t: number)
+	local function clearExtras(cf: CFrame, aim: Vector3, t: number, subject: string?)
 		local lens = cf.Position
 		local seg = aim - lens
 		local flat = Vector3.new(seg.X, 0, seg.Z)
 		local flen = flat.Magnitude
 		for name, a in actors do
-			if string.sub(name, 1, 4) ~= "amb_" or not a.model.Parent then
+			local extra = string.sub(name, 1, 4) == "amb_"
+			if not a.model.Parent or name == subject or not (extra or subject) then
 				continue
 			end
 			local feet = frameAt(name, t).Position
 			local top = feet.Y + (a.height or 5) + 0.4
-			local near = Vector3.new(feet.X - lens.X, 0, feet.Z - lens.Z).Magnitude < 4.5
+			local near = Vector3.new(feet.X - lens.X, 0, feet.Z - lens.Z).Magnitude < (if extra then 4.5 else 2.5)
 				and lens.Y > feet.Y - 1 and lens.Y < top + 2
 			local blocking = false
 			if flen > 1e-3 then
 				local u = Vector3.new(feet.X - lens.X, 0, feet.Z - lens.Z):Dot(flat) / (flen * flen)
 				local q = lens + seg * math.clamp(u, 0, 1)
-				blocking = u > 0 and u < 0.97 and Vector3.new(q.X - feet.X, 0, q.Z - feet.Z).Magnitude < 1.6
+				blocking = u > 0 and u < (if extra then 0.97 else 0.9) and Vector3.new(q.X - feet.X, 0, q.Z - feet.Z).Magnitude < 1.6
 					and q.Y > feet.Y - 0.5 and q.Y < top
 			end
 			if near or blocking then
@@ -608,7 +612,7 @@ function Scene.prepare(id: string, options: any?): any
 		if shot.extras then
 			-- a moving hero camera has no fixed subject: what it looks at, 18 studs out, so nobody stands between it and
 			-- a victim thrown back (hero_test v08: 8 studs left a watcher in front of the knockback)
-			clearExtras(cf, if shot.subject then where(shot.subject, t) else cf.Position + cf.LookVector * 18, t)
+			clearExtras(cf, if shot.subject then where(shot.subject, t) else cf.Position + cf.LookVector * 18, t, shot.subject)
 		end
 		cf = accents(t, cf)
 		workspace:SetAttribute("FilmNow", t)
