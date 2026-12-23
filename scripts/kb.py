@@ -123,7 +123,9 @@ def game_truth_rows():
     for line in GAME_TRUTH.read_text(encoding="utf-8").splitlines():
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         if len(cells) >= 3 and cells[1] and not set(cells[1]) <= set("-: ") and cells[0] != "Claim":
-            rows[cells[0]] = cells[1].split()[0].strip(",").upper()
+            label = cells[1].split()[0].strip(",").upper()
+            if label in GT_LABELS:  # the sheet's other tables (each slug's damage and abilities) aren't claims
+                rows[cells[0]] = label
     return rows
 
 

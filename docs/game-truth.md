@@ -6,6 +6,8 @@ Labels: **OK** = safe to say/show. **CAPTURE** = only with real footage from the
 
 ## Claims
 
+Knowledge-bank entries quote the claim column word for word: after rewording a claim, run `ss kb validate`.
+
 | Claim | Label | Why |
 |---|---|---|
 | Slugshot is a Roblox creature-combat game where you shoot slugs from a blaster | OK | Core of `vision.md` and the built game place |
@@ -15,7 +17,7 @@ Labels: **OK** = safe to say/show. **CAPTURE** = only with real footage from the
 | Floppy belly-flops and hops back into its burrow after a shot | CAPTURE | In the game |
 | Floppy deals light damage (7 of 100 HP) with no knockback; the weakest slug, not a useless one | CAPTURE | Owner raised it from 5 to 7 on 2026-11-01. Build-dependent: re-check before stating a number |
 | Floppy does nothing / deals zero damage | NO | Contradicts the build. OK only as an obviously exaggerated joke, never as a game fact or Floppy's defining line |
-| Slugs transform mid-flight when fired | CAPTURE, per slug | Inferno, Aquabeek, Rammstone, Tormato, Boon Doc, Phosphoro, Tazerling and Arachnet have transformed forms in the game place |
+| Slugs transform mid-flight when fired (Inferno, Aquabeek, Boon Doc, Tormato, Phosphoro, Rammstone) | CAPTURE | Transformed forms are in the game place. Tazerling and Arachnet have them too since December |
 | Each slug has a Q main and E passive ability | CAPTURE, per slug | See the slug table: some are built, some are range-only, Tazerling's aren't built |
 | The lobby: glowing cavern, Slug Grove, portals, volcano | CAPTURE | Heavily reworked in December; the owner's review of the latest pass is still open. 24 resident slugs live in the grove |
 | Training happens in Ember Hollow, a lantern-lit cave with a shooting range and a floating-rock parkour lap | CAPTURE | Replaced the old training island on 2026-12-22. The owner approved the look; fixes from their first play await a verdict |
