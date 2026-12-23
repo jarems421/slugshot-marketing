@@ -1,5 +1,5 @@
 {
-  "_about": "Slugshot terms for captions and voiceover. 'misheard': what Whisper has written instead (matched as whole words, case-insensitive, punctuation ignored). 'say': respelling for TTS only. Names taken from ../slugshot/docs/status.md on 2026-11-24; add new ones as the game changes.",
+  "_about": "Slugshot terms for captions and voiceover. 'misheard': what Whisper has written instead (matched as whole words, case-insensitive, punctuation ignored). 'say': respelling for TTS only. Names taken from ../slugshot/docs/status.md on 2026-12-23; add new ones as the game changes.",
   "terms": [
     {"term": "Slugshot", "say": "Slug-shot", "misheard": ["slug shot", "slug's hoe", "slugs hot", "slug shop", "slugs shot", "slug's shot", "slogshot", "slug-shot"]},
     {"term": "Roblox", "misheard": ["roblocks", "row blocks", "robloxs"]},
@@ -26,6 +26,8 @@
     {"term": "Livewire", "misheard": ["live wire"]},
     {"term": "Cinder Rift", "misheard": ["cinder rift", "cinderift"]},
     {"term": "Slug Grove", "misheard": ["slug grove"]},
-    {"term": "Veylume", "say": "Vay-loom", "misheard": ["vay loom", "veil loom", "valume"]}
+    {"term": "Veylume", "say": "Vay-loom", "misheard": ["vay loom", "veil loom", "valume"]},
+    {"term": "Ember Hollow", "misheard": ["amber hollow", "ember hollo"]},
+    {"term": "Aqua Mist", "misheard": ["aquamist"]}
   ]
 }

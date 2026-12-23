@@ -40,7 +40,9 @@ after the hit: put a [beat] in the script there. Runtime: runtime/Scene/Cameras.
 Shots.luau (flight, stop, wisps, moods, Shove Punch), init.luau (speed curves, crowd cheating).
 """
 import copy
+import json
 import math
+from pathlib import Path
 
 AIM_LEAD = 0.9  # the aim shot starts this long before launch
 CUT_TO_RIDE = 0.07  # after launch: the slug is seen leaving the muzzle first
@@ -79,8 +81,8 @@ def speed_curve(mode, T, hit, punch):
         end = [[hit + 0.025, 0.06], [hit + 0.11, 1.0]]
     return [[round(t, 3), r] for t, r in start + approach + end]
 MOODS = {"nervous", "scared", "determined", "smug", "sleepy", "happy"}  # runtime/Scene/Actors.luau MOODS
-GLOW = {"Floppy": [225, 255, 190], "Inferno": [255, 170, 90], "Rammstone": [255, 150, 110], "Aquabeek": [160, 220, 255],
-        "BoonDoc": [205, 255, 200], "Tormato": [255, 170, 170], "Phosphoro": [255, 240, 170]}
+GLOW = {name: look["glow"] for name, look in json.loads(
+    (Path(__file__).resolve().parent.parent / "library" / "library.json").read_text(encoding="utf-8"))["species"].items()}
 
 
 def wanted(spec, beat):

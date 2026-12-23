@@ -42,7 +42,7 @@ First run (pipeline-test, 22 s, 2026-11-30): 14.2 min end to end with Studio ren
 
 ## Actors and acting (what's available)
 
-- **Real slugs**: `{"kind": "slug", "species": "Floppy|Inferno|Aquabeek|Rammstone|Tormato|BoonDoc|Phosphoro"}`.
+- **Real slugs**: `{"kind": "slug", "species": "Floppy|Inferno|Aquabeek|Rammstone|Tormato|BoonDoc|Phosphoro|Tazerling|Arachnet"}`. The list lives in `library/library.json` (`species`); add a new slug there once and every tool knows it.
   - Clones the rig from `ReplicatedStorage.CombatAssets` (icon pose).
   - Inked with a charcoal Highlight, performed by `SlugIdle`. Floppy's face comes through `FloppyFace`.
 - **Acting channels** (`express`, eased): `smile`, `react` (each slug's in-character "notice" answer), `angry` (Rammstone's grimace), `look_up`, `squint` (Floppy's lids), `lean`, `open` (mouth).
@@ -57,7 +57,7 @@ First run (pipeline-test, 22 s, 2026-11-30): 14.2 min end to end with Studio ren
   - Rammstone and Boon Doc: mouth only (painted eyes); they act with head and body.
   - Tormato: spinning eyes, mouth.
   - Inferno: shaped mouth bones not yet driven.
-  - Phosphoro: no face bones.
+  - Phosphoro, Tazerling and Arachnet: mouth only (the December rigs). Tazerling's antennae spark by themselves. Not yet seen on film: check a still before writing a close-up around them.
 - **Humans** (2026-11-26): `{"kind": "human", "human": "kai|mira|raf|juno"}` (or an inline `look`). Blocky R6 like the game's players (owner's R6 ADR). Details and the move list: [references/humans.md](references/humans.md).
   - `move_to` takes `gait`: walk, run, sprint, back. Feet follow distance travelled; starts and stops ease.
   - `gesture` (a `human_moves` entry, over a body `mask`), `aim` / `point` (at an actor or mark), `shoot`, `equip` / `holster` (needs `"blaster": true|false`; `loaded` picks the slug in the chamber), `hold` (a slug in one or both hands, `facing` holder|out).
@@ -65,7 +65,7 @@ First run (pipeline-test, 22 s, 2026-11-30): 14.2 min end to end with Studio ren
 
 ## Places, crowds and framing (2026-11-27)
 
-- **Sets**: the hub plaza, Slug Grove and training arena, plus temporary locations (`bedroom`, `classroom`, `wild_cavern`, `market`) via `"set": {"kind": "location", "location": "<name>"}`, which bring their own named marks. Spots, origins and how to add a location: [references/sets.md](references/sets.md).
+- **Sets**: the hub plaza and Slug Grove (Ember Hollow, the new training cave, still needs scouting), plus temporary locations (`bedroom`, `classroom`, `wild_cavern`, `market`) via `"set": {"kind": "location", "location": "<name>"}`, which bring their own named marks. Spots, origins and how to add a location: [references/sets.md](references/sets.md).
 - **Background life**: an `ambient` block adds dressed extras and slugs (a busy hangout for talking scenes; nobody, a ring of watchers or a scatter for duels), the grove's recreated residents, and crowd `reactions` anchored to script lines. Format: [references/scene-specs.md](references/scene-specs.md).
 - **Floors**: saved floor maps keep extras off cracks; the runtime grounds every actor on solid floor. `ss roblox validate` warns about hero marks on a crack.
 - **Slug shots** (2026-11-30): every `shoot` beat becomes a hero shot (aim, ride, impact, speed ramp, wisps); write `victim`, `knockback`, `mood` or `ability` on the beat and leave a pause in the narration. [references/directing.md](references/directing.md) §9.

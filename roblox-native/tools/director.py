@@ -55,7 +55,7 @@ LIBRARY = json.loads((ROOT / "library" / "library.json").read_text(encoding="utf
 CAST = json.loads((REPO / "config" / "cast.json").read_text(encoding="utf-8"))["characters"]
 PLACES = {"plaza": [19, 0, 20], "grove": [120, 0, 10]}
 LOCATIONS = ROOT / "library" / "locations"
-SPECIES = {s.lower(): s for s in ("Floppy", "Inferno", "Aquabeek", "Rammstone", "Tormato", "BoonDoc", "Phosphoro")}
+SPECIES = {s.lower(): s for s in LIBRARY["species"]}
 CHANNELS = {"smiles": {"smile": 1}, "sleeps": {"squint": 1}, "wakes": {"squint": 0}, "is angry": {"angry": 1}, "reacts": {"react": 1}, "looks up": {"look_up": 1},
             "squints": {"squint": 0.6}, "smirks": {"smirk": 1}, "leans in": {"lean": 1}, "gasps": {"open": 1}}
 CROWD = {"gasps": "gasp", "cheers": "cheer", "laughs": "laugh", "scatters": "scatter", "points": "point", "flinches": "flinch"}

@@ -60,6 +60,8 @@ Slugs have no arms, so acting lives in head, body, eyes and timing:
 - **Tormato:** can't stay still. Frequent small hops; spinning eyes come from his idle.
 - **Boon Doc:** gentle, fussy carer. `react` for his nod; quiet reactions.
 - **Phosphoro:** curious. Small hops toward whatever's new; looks at things, not people.
+- **Tazerling** (draft): jumpy, always about to spark. Quick small moves, `react` often, never quite still; his antennae twitch just before the sparks.
+- **Arachnet** (draft): sly and patient. Still body, long `look`s, slightly narrowed eyes; one precise move when everyone else has finished.
 - **Inferno:** playful flame with a temper. Excited `react` and a hop when he's the topic.
 - **Background slugs** are actors too: give each a `phase` (so they don't breathe in sync), `auto_look: false`, and a beat or two of life. The game's own grove residents are hidden during takes because they run on real time.
 

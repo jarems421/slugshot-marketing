@@ -37,6 +37,8 @@ The goal is lines people would actually say, in voices you can tell apart, that 
 | TORMATO | bouncy, chaotic, changes topic mid-sentence | coherence |
 | BOONDOC | gentle, fussy healer; the grown-up; nods along | sarcasm |
 | PHOSPHORO | small, curious, "wait, why?"; delighted by facts | cynicism |
+| TAZERLING (draft, no approved voice) | fast, twitchy, interrupts himself mid-spark | long calm lines |
+| ARACHNET (draft, no approved voice) | sly, unhurried, always a thread ahead; lets others talk themselves into trouble | shouting, menace |
 | KAI | Floppy's proud, overconfident partner; fast talker; loves a reveal | doubting Floppy |
 | MIRA | dry, deadpan comeback | hype |
 | JUNO | cool ace; few words, big entrance | chatter |

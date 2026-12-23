@@ -1,16 +1,18 @@
 # Sets: where scenes can be filmed (scouted 2026-11-26 in the marketing place)
 
-The world is built at play time (HubArt about 2 min, Training about 3.5 min); in Edit mode the workspace is empty, so scout in a playtest. Marks are relative to a spec's `set.origin`, so one spec can span sets: write marks as (set origin - spec origin) + local position, and move actors between sets with an instant `move_to` (`duration: 0.02`) exactly on a cut.
+**The lobby was reworked in December and hasn't been scouted since.** Same layout and origins, but new crystals, vines, baked light and joining screen. The floor maps are from November: `ss roblox validate` says so until `ss roblox survey` re-reads them. Look at a still before trusting an old mark.
+
+The world is built at play time (HubArt about 2 min; the training cave took 20 to 27 s in the game's own test); in Edit mode the workspace is empty, so scout in a playtest. Marks are relative to a spec's `set.origin`, so one spec can span sets: write marks as (set origin - spec origin) + local position, and move actors between sets with an instant `move_to` (`duration: 0.02`) exactly on a cut.
 
 | Set | World origin | Floor | Look | Good for |
 |---|---|---|---|---|
 | **Hub plaza** (spawn island) | (19, 0, 20) | y 0 (hub-rock.Top) | The best-looking set: glowing mushrooms, portals, lava arches, waterfalls, bridges | social scenes, setup, endings. Clear duel lane along -Z from (17, 0, 16) to (21, 0, -4); the west side (x 10-14) is open for fire lanes, the east has rope posts |
-| **Training arena** (floating island) | (6000, 0, 0) | y 0 (TrainingSolids.Footing), about 300 x 300 open | Dark purple stone and mist against a black void (the game's own arena light), cover blocks, grey R6 training dummies, target boards, a green portal | duels, practice, montage. Actors read well at medium and wide (checked); keep marks clear of the dummies |
+| **Ember Hollow** (training cave, replaced the floating training island on 2026-12-22) | (6000, 0, 0); you arrive at (6000, 4.5, 50), portal at (6000, 0, 70) | uneven rock and boardwalk over a slime chasm (slime at y -14); no floor map yet | Small lantern-lit cave: shooting range with targets on both banks, drifting-rock parkour, glowing runes in the roof, Floppy dancing at the finish | **scout first**: duels across the chasm, practice, travel. Marks and wides from the old island don't apply |
 | **Cinder Rift** (1v1 PvP greybox) | (-6000, ~0, 0) | indoor under a roof at y 60 | Grey-box walls, orange lava, unlit | not yet: it reads as unfinished |
 
 **Living sets (2026-11-27).**
 - **Hub plaza** (spec coords, origin (19, 0, 20)): the floor is cut by diagonal cracks and pits, now mapped (`python roblox-native/tools/floormap.py show hub_plaza`). The widest clean patch for heroes is around (-12, -19) (x -22..-4, z -24..-14); the big open crowd area is north-west (x -40..-22, z -46..-30). Face the heroes so the camera looks north-west across the crowd; east of x 0 the background is the cave wall and pillars. The pilot's Floppy and Raf marks stood on cracks.
-- **Slug Grove**: origin (120, 0, 10) frames the pond. `residents` brings back the game's 14 residents at their real spots; the pond trio (Rammstone, Aquabeek, Floppy) sits around (-5.2, 0, -3.1), with the waterfall behind from the south-west (orbit angles about 205-250, radius 9, height 3.2). Visitors fit in [-14, -10, 8, 14]. Tall flora in the foreground blocks wider orbits.
+- **Slug Grove**: origin (120, 0, 10) frames the pond. `residents` brings back the game's 24 residents at their real spots (`library/grove.json`, from `ss roblox grove`): Tazerling twice, and Arachnet twice under the big mushroom caps; the pond trio (Rammstone, Aquabeek, Floppy) sits around (-5.2, 0, -3.1), with the waterfall behind from the south-west (orbit angles about 205-250, radius 9, height 3.2). Visitors fit in [-14, -10, 8, 14]. Tall flora in the foreground blocks wider orbits.
 
 **Temporary locations (2026-11-27).** Quick reusable sets outside the lobby, in the Slugshot look, so videos can go anywhere (owner: "one-shotted", not production quality, but our identity). Use `"set": {"kind": "location", "location": "<name>"}`; the location's origin, named marks and lighting come with it.
 

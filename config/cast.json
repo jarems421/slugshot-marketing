@@ -250,6 +250,37 @@
         "style": "curious, wide-eyed and eager, soft and quick, delighted gasps"
       }
     },
+    "TAZERLING": {
+      "actor": "tazerling",
+      "caption": "#ffee58",
+      "status": "proposed (2026-12-23; the owner hasn't heard or approved a voice)",
+      "gender": "male",
+      "persona": "Jumpy and always about to spark: fast, twitchy, interrupts himself; his antennae give him away just before the sparks fly.",
+      "gemini": {
+        "voice": "Zubenelgenubi",
+        "candidates": [
+          "Zubenelgenubi",
+          "Iapetus"
+        ],
+        "style": "jittery, quick and buzzing, words catching like static, sudden bursts of excitement"
+      }
+    },
+    "ARACHNET": {
+      "actor": "arachnet",
+      "caption": "#c9a7ff",
+      "status": "proposed (2026-12-23; the owner hasn't heard or approved a voice)",
+      "gender": "neutral",
+      "persona": "A sly spider slug, always a thread ahead: patient, dry, lets others walk into it.",
+      "gemini": {
+        "voice": "Erinome",
+        "candidates": [
+          "Erinome",
+          "Umbriel",
+          "Callirrhoe"
+        ],
+        "style": "sly, silky and unhurried, amused, a smile behind every line"
+      }
+    },
     "KAI": {
       "actor": "kai",
       "caption": "#7fb8ff",

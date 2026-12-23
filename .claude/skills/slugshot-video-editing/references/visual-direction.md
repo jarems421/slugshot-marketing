@@ -32,6 +32,8 @@ Transferable principles from the owner's Slugterra handbook (`docs/creative/READ
   - Tormato: spinning storm eyes.
   - Boon Doc: halo and wings.
   - Phosphoro: light.
+  - Tazerling: sparks along the antennae and eye rims.
+  - Arachnet: silk threads, hanging upside down.
   - Inferno: fire.
 - **The ink.** Charcoal outlines on characters (the runner adds them), heavier ink on rock. It is the signature: keep it in every look.
 - **One font.** Kalam Bold, the game's UI font (owner, 2026-11-22), in all on-screen text with a charcoal ink edge.

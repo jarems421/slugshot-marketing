@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 ROOT = Path(__file__).resolve().parent.parent
 SCENES = ROOT / "scenes"
 LIBRARY = json.loads((ROOT / "library" / "library.json").read_text(encoding="utf-8"))
+SPECIES = set(LIBRARY["species"])
 
 MODES = {"authentic_gameplay", "staged_gameplay", "staged_fiction", "hybrid_bridge"}
 MECHANICS = {"real", "none", "fictional"}
@@ -36,7 +37,6 @@ ACTOR_KINDS = {"standin_humanoid", "standin_slug", "clone", "slug", "human"}
 HUMAN_ACTIONS = {"gesture", "aim", "point", "shoot", "hold", "equip", "holster"}
 GAITS = {"walk", "run", "sprint", "back", "fly"}  # fly: thrown through the air (arc, tumble), humans only
 HANDS = {"right", "left", "shoulder", "shoulder_left"}  # one hand or a shoulder (owner, 2026-11-26)
-SPECIES = {"Floppy", "Inferno", "Aquabeek", "Rammstone", "Tormato", "BoonDoc", "Phosphoro"}
 CHANNELS = {"smile", "angry", "react", "look_up", "squint", "open", "lean", "smirk"}  # smirk: humans' painted faces
 REPO = ROOT.parent
 SET_KINDS = {"cyc", "place", "location"}
@@ -546,6 +546,11 @@ def main():
         for x in ([] if errs else floor_warnings(spec) + framing_warnings(spec) + interaction_warnings(spec)):
             print("     warning: " + x)
         bad += bool(errs)
+    import floormap
+    old = floormap.outdated()
+    if old:
+        print(f"note: floor maps {', '.join(old)} were read from an older game build than the marketing place; crack and "
+              "ledge warnings may be wrong until `ss roblox survey` re-reads them")
     sys.exit(1 if bad else 0)
 
 

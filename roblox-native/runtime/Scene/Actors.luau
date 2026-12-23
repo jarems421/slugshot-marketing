@@ -18,17 +18,9 @@ Actors.humans = nil
 
 local TAU = 2 * math.pi
 
--- Species -> the model in CombatAssets. Icon models are in the pose SlugIdle is written for (+Y up, -Z face).
-local SPECIES = {
-	Floppy = "FloppyFlight",
-	Inferno = "InfernoIcon",
-	Aquabeek = "AquabeekIcon",
-	Rammstone = "RammstoneIcon",
-	Tormato = "TormatoIcon",
-	BoonDoc = "BoonDocIcon",
-	Phosphoro = "PhosphoroIcon",
-}
-Actors.SPECIES = SPECIES
+-- Species -> { model = its model in CombatAssets, lip = talking range }, from library.json (the runner binds it). Icon
+-- models are in the pose SlugIdle is written for (+Y up, -Z face).
+Actors.species = {} :: { [string]: { model: string, lip: number? } }
 
 -- The game's FloppyFace/FloppyIdle LocalScripts drive any model named "Floppy"/"FloppyFlight" on real time. In a
 -- staged take they fought this runner and raced ahead of held film frames (owner, 2026-11-25: Floppy's face
@@ -165,7 +157,7 @@ function Actors.spawn(name: string, def: any, parent: Instance): any
 		model = standinSlug()
 	elseif kind == "clone" or kind == "slug" then
 		local path = if kind == "slug"
-			then `ReplicatedStorage.CombatAssets.{SPECIES[def.species] or error(`unknown species {def.species}`)}`
+			then `ReplicatedStorage.CombatAssets.{(Actors.species[def.species] or error(`unknown species {def.species}`)).model}`
 			else def.asset
 		local source = findPath(path)
 		assert(source and source:IsA("Model"), `actor {name}: no Model at {path}`)
@@ -704,8 +696,6 @@ local function rotate(actor: any, name: string, axis: Vector3, angle: number)
 	end
 end
 
--- Lower-lip gains from the game's SlugIdle MOUTH_GAIN (how far each painted mouth may open).
-local LIP_GAIN = { Aquabeek = 0.5, Rammstone = 0.4, Tormato = 0.5, BoonDoc = 0.4 }
 -- Constant outward set of the mouth corners, studs per unit (matches the game's SlugIdle MOUTH_GAIN spread).
 local MOUTH_SPREAD = { Aquabeek = 0.022 }
 
@@ -896,7 +886,9 @@ function Actors.pose(actor: any, t: number, where: (string, number) -> Vector3, 
 		idle.angry = channel(ch.angry, t, 0)
 		idle.lookUp = channel(ch.look_up, t, 0)
 		idle.press, idle.wobble = 0, 0 -- hops are the soft spring below, not the game's rigid squash
-		slugIdle().pose(idle, t + (actor.def.phase or 0))
+		-- One loop on: the game keeps the first loop for the canister behind glass, where Tazerling's electricity is on his
+		-- antennae alone. From the second he plays as he does in the lobby. The other slugs' loops repeat exactly.
+		slugIdle().pose(idle, t + (actor.def.phase or 0) + slugIdle().LOOP)
 	end
 	if stretch ~= 0 or lag ~= 0 then
 		-- Up the chain: the base flattens and spreads, the middle carries most of the stretch, the head rides its
@@ -938,7 +930,8 @@ function Actors.pose(actor: any, t: number, where: (string, number) -> Vector3, 
 		-- lip, about twice its idle mouthing). Larger drops, a forward push and pinched corners smeared the painted
 		-- mouth (owner, 2026-11-25: Aquabeek's "mouth movements look very weird").
 		local u = idle and idle.unit or 1
-		local lip = LIP_GAIN[actor.def.species] or 0.5
+		local known = Actors.species[actor.def.species]
+		local lip = known and known.lip or 0.5
 		offset(actor, "mouth_low", Vector3.new(0, -0.018 * lip * mouth * u, 0))
 		-- Aquabeek's mouth is a fifth longer (owner, 2026-11-25: "make the mouth longer"). The game's SlugIdle sets
 		-- this spread itself from then on (it marks that with MOUTH_SPREAD); older game builds get it here.

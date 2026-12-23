@@ -26,7 +26,7 @@ Also enforced:
 
 ## The marketing place
 
-- Built by `tools/make_marketing_place.py` from a snapshot of `../slugshot/build/SlugshotLobbyTraining.rbxlx` (hash and game commit in `studio/provenance.json`). Keeps the lobby, training arena, guns, slugs, VFX and lighting.
+- Built by `tools/make_marketing_place.py` from a snapshot of `../slugshot/build/SlugshotLobbyTraining.rbxlx` (hash and game commit in `studio/provenance.json`). Keeps the lobby, training cave, guns, slugs, VFX and lighting.
 - Marketing-only patches: both `SettingsStore.connect()` return `MarketingIsolated` (no DataStores ever); the marker and provenance values sit in ServerStorage.
 - The audit (`.\ss roblox audit`) found no HTTP requests, messaging, purchases, teleports, badges, analytics or dynamic code. `InsertService:LoadAsset` reads the game's own uploaded models (kept for fidelity).
 - Never publish it. The `.rbxlx` files are git-ignored (they hold the game's private asset IDs).

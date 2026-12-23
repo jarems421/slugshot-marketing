@@ -11,15 +11,28 @@ cells: gentle slopes pass, crack walls, pits, ledges and holes fail. A path is w
 standable.
 
   python roblox-native/tools/floormap.py show hub_plaza      a text picture of the standable cells
+  python roblox-native/tools/floormap.py import SURVEY.json  save the maps a playtest read (`ss roblox survey` says how)
+
+Each map records which game build it was read from. `scene.py validate` says when the place has moved on since.
 """
 import json
 import math
 import sys
+from datetime import date
 from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FLOORS = ROOT / "library" / "floors"
+PROVENANCE = ROOT / "studio" / "provenance.json"
+ABOUT = ("Solid-floor heights (CanCollide only), read by Scene.survey in a playtest of SlugshotMarketing.rbxlx. World studs; "
+         "rows +z from origin z, columns +x from origin x; cell = chr(48 + round((y + 4) * 8)), '!' = no floor. "
+         "tools/floormap.py reads it.")
+SURVEY_HELP = """Re-reading the lobby's floors (needs Studio on the marketing place, in a playtest, client side):
+  1. run   return require(game.ReplicatedStorage.SlugshotMarketing.Scene).survey()
+     and save the JSON it returns as data/local/survey.json (ignored by git)
+  2. ss roblox survey data/local/survey.json
+  3. ss roblox validate"""
 STEP = 0.3        # studs between neighbouring cells (0.5 apart) that still counts as walkable floor
 RADIUS = 1.25     # studs of clear floor needed around a standing spot
 
@@ -45,6 +58,7 @@ def decode_rle(text):
 class Floor:
     def __init__(self, data):
         self.name = data["name"]
+        self.source = data.get("source_sha256")
         self.x0, self.z0 = data["origin"]
         self.step = data["step"]
         self.rows = data["rows"]
@@ -106,6 +120,43 @@ def walkable(a, b):
     return True if f is None else f.walkable(a, b)
 
 
+def outdated(floors=None, built_from=None):
+    """Names of the maps read from a different game build than the marketing place was made from."""
+    if built_from is None:
+        built_from = json.loads(PROVENANCE.read_text(encoding="utf-8")).get("source_sha256") if PROVENANCE.exists() else None
+    return [f.name for f in (all_floors() if floors is None else floors) if built_from and f.source != built_from]
+
+
+def import_survey(path, folder=FLOORS):
+    """Saves a Scene.survey result as floor maps. Refuses a half-built lobby or an area that is mostly holes."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not data.get("hub_built"):
+        raise SystemExit("the survey was taken before the lobby finished building; run it again")
+    source = data.get("source") or {}
+    maps = []
+    for f in data["floors"]:
+        rows = decode_rle(f["rle"])
+        if len({len(r) for r in rows}) != 1:
+            raise SystemExit(f"{f['name']}: the rows have different lengths, so the survey was cut short; run it again")
+        holes = sum(r.count("!") for r in rows) / sum(map(len, rows))
+        if holes > 0.6:
+            raise SystemExit(f"{f['name']}: {holes:.0%} of it has no floor; the area has probably moved, check Survey.AREAS")
+        maps.append({"name": f["name"], "origin": f["origin"], "step": f["step"], "about": ABOUT, "read_on": date.today().isoformat(),
+                     "source_sha256": source.get("source_sha256"), "game_commit": source.get("game_commit"), "rows": rows})
+    for m in maps:
+        (Path(folder) / f"{m['name']}.json").write_text(json.dumps(m, indent=1), encoding="utf-8", newline="\n")
+        print(f"{m['name']}: {len(m['rows'])} rows saved")
+    missing = sorted(n for n, there in data.get("species", {}).items() if not there)
+    if missing:
+        print(f"no model loaded in the place for: {', '.join(missing)}")
+    if data.get("grove"):
+        saved = json.loads((ROOT / "library" / "grove.json").read_text(encoding="utf-8"))["slugs"]
+        near = lambda a, b: a["species"] == b["species"] and math.dist(a["at"], b["at"]) < 0.6
+        lost = [s for s in data["grove"] if not any(near(s, k) for k in saved)]
+        print(f"grove: {len(data['grove'])} residents standing, {len(saved)} in grove.json" + (f"; not where we expect: {lost}" if lost else ", all where expected"))
+    all_floors.cache_clear()
+
+
 def show(name):
     f = next(f for f in all_floors() if f.name == name)
     for j in range(f.h - 1, -1, -2):
@@ -115,5 +166,9 @@ def show(name):
 if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[1] == "show":
         show(sys.argv[2])
+    elif len(sys.argv) > 2 and sys.argv[1] == "import":
+        import_survey(sys.argv[2])
+    elif len(sys.argv) > 1 and sys.argv[1] == "import":
+        print(SURVEY_HELP)
     else:
         print(__doc__)

@@ -9,7 +9,7 @@ This repository is the working machinery behind Slugshot's short-form video mark
 
 It is built to be **operated by an AI agent**. [Claude Code](https://code.claude.com/docs/en/overview) runs the toolkit from short natural-language instructions ("collect today's research", "is this meme still growing?", "make the Floppy duel edit"). ChatGPT designs research and writes scripts; Gemini/Flow analyses footage and generates visuals; the owner makes decisions and approves anything consequential.
 
-> **Status, 27 November 2026.** Infrastructure is frozen and content production is underway. The first pilot video was filmed natively in Roblox, and the production engine now adds living environments (background crowds and stories, resident slugs, crowd reactions, four handcrafted-looking locations), an automatic acting pass and a world-sound track. YouTube EN/ES, TikTok EN/ES and Buffer for TikTok EN/ES and Instagram EN were live-validated; the first test posts await owner approval. Player analytics awaits launch. [Capability inventory](docs/INVENTORY.md) · [Live validation](reports/archive/live-integration-validation-2026-11-25.md)
+> **Status, 23 December 2026.** Infrastructure is frozen and content production is underway. The production engine films the game natively, with living environments, an automatic acting pass, hero slug shots and a one-command pipeline (`ss make`). It has just been brought up to the December game (reworked lobby, new training cave, nine slugs); the first take on that build is still to be filmed. YouTube EN/ES, TikTok EN/ES and Buffer for TikTok EN/ES and Instagram EN were live-validated; the first test posts await owner approval. Player analytics awaits launch. [Capability inventory](docs/INVENTORY.md) · [Live validation](reports/archive/live-integration-validation-2026-11-25.md)
 
 ---
 
@@ -217,7 +217,7 @@ Not in git: `.env`, `media/`, `exports/`, `data/local/`, `models/`, `out/`, `ven
 .\.venv\Scripts\python tests/run_offline.py
 ```
 
-The offline runner runs 203 project tests and 207 pinned scholarly tests in separate processes. It skips FFmpeg calibration to keep the run media-free and skips the upstream POSIX-path assertion on Windows. DPAPI tests run on Windows.
+The offline runner runs 248 project tests and 207 pinned scholarly tests in separate processes, four at a time (about half a minute); `--verbose` prints every suite. It skips FFmpeg calibration to keep the run media-free and skips the upstream POSIX-path assertion on Windows. DPAPI tests run on Windows.
 
 For a configured local workspace, these smoke commands run extra checks and write reports:
 

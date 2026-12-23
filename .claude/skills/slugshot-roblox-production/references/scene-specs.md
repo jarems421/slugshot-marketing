@@ -47,7 +47,7 @@ One JSON file per scene: `roblox-native/scenes/<group>/<id>.json`, where `id` eq
   - Anchors resolve when the spec is built, so changing the voice re-times the scene.
 - **actors**:
   - `kind`:
-    - `slug` (real rig: `species` Floppy, Inferno, Aquabeek, Rammstone, Tormato, BoonDoc, Phosphoro; performed by the game's SlugIdle/FloppyFace; species sets canon identity);
+    - `slug` (real rig: `species` Floppy, Inferno, Aquabeek, Rammstone, Tormato, BoonDoc, Phosphoro, Tazerling, Arachnet; performed by the game's SlugIdle/FloppyFace; species sets canon identity);
     - `clone` (any Model in the place: `asset` = dotted path; a puppet);
     - `standin_humanoid` / `standin_slug` (tests only).
   - Options:

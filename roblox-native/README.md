@@ -2,6 +2,8 @@
 
 **Roblox first, AI-enhanced second.** Most Slugshot videos are real Roblox footage: gameplay, staged scenes, Roblox-native comedy, characters and cinematics, filmed in an isolated copy of the game. Flow and other AI tools add short anime/manga/cinematic cutaways only.
 
+Status (2026-12-23): **brought up to the December game.** The place is rebuilt from the game of 23 December (reworked lobby, Ember Hollow training cave, 24 grove residents), Tazerling and Arachnet can be cast, and `build` now says what no longer fits instead of stopping at the first problem. **Not yet run in Studio:** no take has been filmed since the rebuild. First session: a floor survey (`ss roblox survey`), then a short test take checking the two new slugs, Phosphoro's mouth and the lobby's motion between passes.
+
 Status (2026-11-27): **living environments** (dressed background crowds and slugs, the grove's residents, crowd reactions on story beats, floor-aware grounding, framing checks) and **four temporary locations** outside the lobby, on top of the 2026-11-26 human actors and the 2026-11-25 engine (real slug actors, deterministic film mode, dialogue-driven acting; pilot 01 filmed with 0 repeated frames; `docs/production-quality.md`). Status 2026-11-24: infrastructure validated with stand-ins. Claude's working instructions are in the skill `.claude/skills/slugshot-roblox-production/`.
 
 ## Commands
@@ -11,7 +13,10 @@ Status (2026-11-27): **living environments** (dressed background crowds and slug
 | `.\ss roblox validate [files]` | checks every scene spec: structure, references, presets, actions, library entries, timing, truth rules, canon |
 | `.\ss roblox list` | lists scenes with truth mode and length |
 | `.\ss roblox audit` | read-only risk audit of the marketing place (`--json out.json` for the full list) |
-| `.\ss roblox build` | rebuilds `studio/SlugshotMarketing.rbxlx` with Studio's marketing window closed (`--source` to use the snapshot instead of the current game build) |
+| `.\ss roblox build` | rebuilds `studio/SlugshotMarketing.rbxlx` from the current game build, with Studio's marketing window closed (`--source` to use the snapshot instead). If the game changed under a patch it lists every misfit and writes nothing |
+| `.\ss roblox build --check` | is our copy behind the game, and do the patches still fit? Writes nothing |
+| `.\ss roblox grove [--check]` | re-reads where the lobby's resident slugs live from the game's layout files (no Studio needed) |
+| `.\ss roblox survey [survey.json]` | saves the floor maps a playtest read; without a file, says how to take the survey |
 | `.\ss roblox rebuild` | saves and closes the marketing window, rebuilds from the snapshot with the runtime and all valid scenes, reopens it |
 | `.\ss roblox switch` | **only when the owner asks:** stops a playtest, saves and closes the open place(s), opens the marketing place |
 | `.\ss roblox guard` | runs the Studio target check once and prints the verdict |
@@ -25,11 +30,11 @@ Status (2026-11-27): **living environments** (dressed background crowds and slug
 | Path | Contents | In git? |
 |---|---|---|
 | `studio/` | `SlugshotMarketing.rbxlx` (built place), `.source.rbxlx` (game snapshot), `marker.json`, `provenance.json` | place files no (they hold the game's private asset IDs); json yes |
-| `runtime/Scene/` | our Luau engine: `init` (prepare a scene as a pure function of time; drivers `run`, `film`, `still`; footprint grounding; camera collision with solid art and decor at the lens), `Cameras` (presets incl. `medium`/`wide`, portrait roll), `Actors` (real slugs via the game's SlugIdle/FloppyFace, acting tracks, dialogue mouths and eyelines), `Humans` (R6 players: gaits, gestures, blasters, holding slugs), `Locations` (temporary sets built at play time), `Canon` (truth and canon checks) | yes |
+| `runtime/Scene/` | our Luau engine: `init` (prepare a scene as a pure function of time; drivers `run`, `film`, `still`; footprint grounding; camera collision with solid art and decor at the lens), `Cameras` (presets incl. `medium`/`wide`, portrait roll), `Actors` (real slugs via the game's SlugIdle/FloppyFace, acting tracks, dialogue mouths and eyelines), `Humans` (R6 players: gaits, gestures, blasters, holding slugs), `Locations` (temporary sets built at play time), `Survey` (reads the place's floors and residents for the offline tools), `Canon` (truth and canon checks) | yes |
 | `runtime/vendor/Reel/` | Reel, unmodified (MIT, `SOURCE.txt` records commit 4b810e9) | yes |
 | `scenes/<group>/*.json` | declarative scene specs | yes |
-| `library/library.json` | human looks and moves, the extras wardrobe, animation and sound registry | yes |
-| `library/locations/`, `library/floors/`, `library/grove.json` | temporary locations, floor height maps of the plaza and grove, the grove's 14 resident slugs | yes |
+| `library/library.json` | the slug registry (`species`: model, mouth range, glow; every tool reads it, so a new slug is added here once), human looks and moves, the extras wardrobe, animation and sound registry | yes |
+| `library/locations/`, `library/floors/`, `library/grove.json` | temporary locations, floor height maps of the plaza and grove, the grove's resident slugs (written by `tools/grove.py`) | yes |
 | `tools/` | Python: build, audit, guard, switch, scene validation (incl. framing and floor warnings), `ambient` (crowds and reactions), `floormap`, take compare/import/film, window recorder | yes |
 | `baseline/` | game repo state before this work (HEAD, status hash, build hash) and the source audit | yes |
 | `capture/` | take manifests and guard log | no |
@@ -37,13 +42,14 @@ Status (2026-11-27): **living environments** (dressed background crowds and slug
 ## The marketing place
 
 `studio/SlugshotMarketing.rbxlx` is built by `tools/make_marketing_place.py` from a snapshot of the game's integrated place:
-- **Source:** `../slugshot/build/SlugshotLobbyTraining.rbxlx` (read only). SHA-256 and game commit are in `studio/provenance.json` (game 08fee46). It keeps the real lobby, training arena, guns, slugs, VFX, HUD and lighting.
+- **Source:** `../slugshot/build/SlugshotLobbyTraining.rbxlx` (read only). SHA-256 and game commit are in `studio/provenance.json` (game ea46f56 plus that day's uncommitted work, which the build includes; the file records how many files). It keeps the real lobby, Ember Hollow, guns, slugs, VFX, HUD and lighting.
 - **Marketing-only patches:**
   - both `SettingsStore.connect()` return `nil, "MarketingIsolated"` before any DataStore call (the game already skips DataStores in unpublished files; this holds even if the copy were opened from a published universe);
+  - during a take the lobby's own motion follows scene time (`HubMotion`, `HubDetail`), its random flashes and glints pause, and the slugs' sparks, shivers and shot effects run on film time (`runtime/FilmTime.luau`);
   - `ServerStorage.SlugshotMarketingMarker` holds the token in `studio/marker.json`, and `SlugshotMarketingProvenance` records the source;
   - `ReplicatedStorage.SlugshotMarketing` holds the runtime (Reel, Scene, Library, Scenes). Only specs that pass validation are injected.
-- **Audit** (639 instances, 183 scripts):
-  - `asset_by_id` x20: `InsertService:LoadAsset` of the game's own uploaded models. These are reads, kept for fidelity.
+- **Audit** (774 instances, 265 scripts, 2026-12-23):
+  - `asset_by_id` x23: `InsertService:LoadAsset` of the game's own uploaded models. These are reads, kept for fidelity.
   - `persistent_data` x2: the patched `GetDataStore` lines, unreachable.
   - No HTTP requests, cross-server messaging, purchases, teleports, badges, analytics, live config or dynamic code.
 - **Never publish this place.** Open it as a local file only.
@@ -146,7 +152,7 @@ Source clones are in `../vendor/` (git-ignored). No plugins were bought or insta
 
 ## Deferred (production preparation)
 
-Built since this list was written: real slug actors, human actors, facial acting on the rigs that have face bones, finished sets with named marks (hub plaza, training arena, grove) and temporary locations.
+Built since this list was written: real slug actors, human actors, facial acting on the rigs that have face bones, finished sets with named marks (hub plaza, grove) and temporary locations.
 
 - **Animation library:** original animations (Animation Editor, R15 Animation Capture), the owner's approval per entry, and `library.json` rows with licence.
 - **Real PvP recording** and multi-client staged gameplay (StudioTestService).

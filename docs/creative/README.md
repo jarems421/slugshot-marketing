@@ -20,7 +20,7 @@ For collecting new references, see [Creative reference packs and the Apify pilot
 
 ## What is already applied (2026-11-25)
 
-- **Cast personas** (`config/cast.json`): game catalog personalities first (Floppy "weak, drowsy, slightly drunk/stoned"; Rammstone's angry face; Aquabeek's half-lidded cool; Tormato's spinning, bouncing energy; Boon Doc's gentle nods; Phosphoro's curious tilt; Inferno's playful flame). Handbook archetypes add colour as inspiration only: the stubborn underdog with dignity (Floppy), the theatrical braggart who is easy to rattle (Rammstone), the observant dry foil (Aquabeek), the warm fussy carer (Boon Doc).
+- **Cast personas** (`config/cast.json`): game catalog personalities first (Floppy "weak, drowsy, slightly drunk/stoned"; Rammstone's angry face; Aquabeek's half-lidded cool; Tormato's spinning, bouncing energy; Boon Doc's gentle nods; Phosphoro's curious tilt; Inferno's playful flame). Tazerling and Arachnet joined the game in December; their personas are drafts until the owner approves them. Handbook archetypes add colour as inspiration only: the stubborn underdog with dignity (Floppy), the theatrical braggart who is easy to rattle (Rammstone), the observant dry foil (Aquabeek), the warm fussy carer (Boon Doc).
 - **Visual identity** (`.claude/skills/slugshot-video-editing/references/visual-direction.md`): creature-as-companion, tactile caverns, sincere adventure with irreverent comedy.
 - **Directing** (`.claude/skills/slugshot-roblox-production/references/directing.md`): creature autonomy and wordless acting; the underdog wins through attitude, timing and other characters' mistakes, never invented power.
 

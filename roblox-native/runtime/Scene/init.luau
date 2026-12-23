@@ -25,6 +25,7 @@ local Cameras = require(script.Cameras)
 local Canon = require(script.Canon)
 local Humans = require(script.Humans)
 local Shots = require(script.Shots)
+local Survey = require(script.Survey)
 local Locations = require(script.Locations)
 local FilmTime = require(Root:WaitForChild("FilmTime"))
 
@@ -142,6 +143,7 @@ end
 
 local library = decode(Root:WaitForChild("Library"))
 Actors.humans = Humans
+Actors.species = library.species
 Humans.bind(Actors, library)
 
 local function v3(t: { number }): Vector3
@@ -624,6 +626,55 @@ function Scene.prepare(id: string, options: any?): any
 			end
 		end
 	end
+	-- How much of the 9:16 picture is covered by something right at the lens (0..1): a grid of rays through the frame,
+	-- 2.2 studs long, against the actors' parts as boxes (actors don't take raycasts) and the set. Finished videos had
+	-- a sleeve or a head of hair over the whole lens for a second at a time (Laugh Tax 11.6 s, Potential Man V03 69 s)
+	-- and nothing said so. Takes and previews note it in their manifest; take.py prints it.
+	local REACH = 2.2
+	local lensFov = 50
+	local lensParams = RaycastParams.new()
+	lensParams.FilterType = Enum.RaycastFilterType.Exclude
+	lensParams.FilterDescendantsInstances = { character }
+	local function lensCovered(cf: CFrame): number
+		local near = {}
+		for _, a in actors do
+			if a.model.Parent and (a.model:GetPivot().Position - cf.Position).Magnitude < 14 then
+				for _, p in a.model:GetDescendants() do
+					if p:IsA("BasePart") and p.Transparency < 0.7
+						and (p.Position - cf.Position).Magnitude < REACH + p.Size.Magnitude / 2 then
+						table.insert(near, p)
+					end
+				end
+			end
+		end
+		local tall = math.tan(math.rad(lensFov) / 2)
+		local hit, rays = 0, 0
+		for r = -3, 3 do
+			for c = -2, 2 do
+				rays += 1
+				local dir = cf:VectorToWorldSpace(Vector3.new(c / 2.5 * tall * 9 / 16, r / 3.5 * tall, -1)).Unit * REACH
+				local covered = workspace:Raycast(cf.Position, dir, lensParams) ~= nil
+				for _, p in near do
+					if covered then
+						break
+					end
+					local o, v, half = p.CFrame:PointToObjectSpace(cf.Position), p.CFrame:VectorToObjectSpace(dir), p.Size / 2
+					local t0, t1 = 0, 1
+					for _, axis in { "X", "Y", "Z" } do
+						if math.abs(v[axis]) < 1e-6 then
+							t1 = if math.abs(o[axis]) > half[axis] then -1 else t1
+						else
+							local u1, u2 = (-half[axis] - o[axis]) / v[axis], (half[axis] - o[axis]) / v[axis]
+							t0, t1 = math.max(t0, math.min(u1, u2)), math.min(t1, math.max(u1, u2))
+						end
+					end
+					covered = t0 <= t1
+				end
+				hit += if covered then 1 else 0
+			end
+		end
+		return hit / rays
+	end
 	local function frame(t: number): (CFrame, number, number)
 		workspace:SetAttribute("FilmClock", worldClock + t)
 		-- The game's effect modules run on this (FilmTime); going back in time drops what was born later.
@@ -667,7 +718,7 @@ function Scene.prepare(id: string, options: any?): any
 		FilmTime.step(t)
 		fov = fov or 50
 		local plain = cf
-		lensAt = plain.Position
+		lensAt, lensFov = plain.Position, fov
 		if portrait then
 			cf, fov = Cameras.portrait(cf, fov)
 		end
@@ -791,7 +842,7 @@ function Scene.prepare(id: string, options: any?): any
 
 	return {
 		spec = spec, duration = total, frame = frame, cues = cues, destroy = destroy, shots = shots,
-		dialogue = dialogue, actors = actors, warp = warp,
+		dialogue = dialogue, actors = actors, warp = warp, lensCovered = lensCovered,
 	}
 end
 
@@ -801,6 +852,23 @@ local function newManifest(spec: any, take: string, mode: string): any
 		dialogue = spec._dialogue and spec._dialogue.id or nil,
 		marks = {}, cues = {}, camera = {}, started_ms = now(),
 	}
+end
+
+-- Notes any stretch where a quarter of the picture or more is covered at the lens, in scene seconds.
+local COVERED = 0.25
+local function checkLens(st: any, manifest: any, t: number, cf: CFrame, shot: number)
+	local share = st.lensCovered(cf)
+	manifest.covered = manifest.covered or {}
+	local last = manifest.covered[#manifest.covered]
+	if share < COVERED then
+		if last then
+			last.open = nil
+		end
+	elseif last and last.open and last.shot == shot then
+		last["until"], last.share = t, math.max(last.share, share)
+	else
+		table.insert(manifest.covered, { shot = shot, from = t, ["until"] = t, share = share, open = true })
+	end
 end
 
 local function sample(manifest: any, t: number, cf: CFrame)
@@ -818,7 +886,7 @@ function Scene.run(id: string, options: any?): any
 	local speed = opts.speed or 1
 	local ok, err = pcall(function()
 		local t0 = os.clock()
-		local lastShot, nextSample = 0, 0
+		local lastShot, nextSample, rendered = 0, 0, 0
 		table.insert(manifest.marks, { kind = "start", shot = 1, elapsed = 0, at = now() })
 		while true do
 			local out = (os.clock() - t0) * speed
@@ -835,6 +903,10 @@ function Scene.run(id: string, options: any?): any
 			if t >= nextSample then
 				sample(manifest, nextSample, select(1, st.frame(nextSample)))
 				nextSample += st.spec.capture and st.spec.capture.sample or 0.5
+			end
+			rendered += 1
+			if rendered % 8 == 0 then
+				checkLens(st, manifest, t, cf, shot)
 			end
 			RunService.RenderStepped:Wait()
 		end
@@ -891,6 +963,43 @@ end
 -- Frame-stepped filming. Holds scene frame i (t = i/30) for `hold` rendered frames, stamped with i. A pre-roll
 -- of frame 0 and a post-roll of the last frame give the recorder room to start and stop. Particle emitters in
 -- the world are slowed to match, so ambient motion keeps its real speed in the finished video.
+-- The lobby is ready to film when its solid art is built (the game's HubArt marks that with workspace.HubSolidParts,
+-- about two minutes after play starts; takes started earlier filmed walls appearing mid-shot, seen as dark-to-light
+-- flashes: owner, 2026-11-26) and the joining screen has finished (workspace.LobbyArrivalSeconds; it covers the view and
+-- turns the camera round the whole lobby first). Waits for both, at most 4 minutes; returns whether the art was built
+-- and how long it waited.
+local function lobbyReady(): (boolean, number)
+	local from = os.clock()
+	local scripts = Players.LocalPlayer:FindFirstChild("PlayerScripts")
+	local function arriving(): boolean
+		return workspace:GetAttribute("LobbyArrivalSeconds") == nil and scripts ~= nil
+			and scripts:FindFirstChild("LobbyArrival", true) ~= nil
+	end
+	while workspace:FindFirstChild("HubArt") and os.clock() - from < 240
+		and (workspace:GetAttribute("HubSolidParts") == nil or arriving()) do
+		task.wait(0.5)
+	end
+	return workspace:GetAttribute("HubSolidParts") ~= nil, math.floor((os.clock() - from) * 10) / 10
+end
+
+-- The lobby drops to Low detail by itself when it renders under 24 fps for 15 s, which a frame-stepped take always
+-- does: no glows, bloom or sparkle, switched off partway through. A take holds High; the returned function puts back
+-- whatever was set before.
+local function fullDetail(): () -> ()
+	local before = workspace:GetAttribute("HubReduceDetail")
+	workspace:SetAttribute("HubReduceDetail", false)
+	return function()
+		workspace:SetAttribute("HubReduceDetail", before)
+	end
+end
+
+-- The place as it stands, for the tools' offline copies: `ss roblox survey` explains the round trip.
+function Scene.survey(): string
+	local built = lobbyReady()
+	assert(built, "the lobby's solid art never finished building; its floors can't be read yet")
+	return Survey.json(library)
+end
+
 function Scene.film(id: string, options: any?): any
 	-- A still left standing (Scene.still) stays in the world until cleared: filmed after one, its posed actors
 	-- appeared as doubles (living plaza demo, 2026-11-27: a second Raf floating behind the real one).
@@ -908,6 +1017,8 @@ function Scene.film(id: string, options: any?): any
 	-- (Settable when the take is started from Studio MCP; a game script can't, and then this is a no-op.)
 	-- The frame-rate manager and distance-based mesh detail also change what is drawn while a take renders slowly:
 	-- frames came out softer at random, worst on close-ups (owner, 2026-11-26: "randomly everything goes blurry").
+	local built, waited = lobbyReady()
+	local restoreDetail = fullDetail()
 	local quality, frm, meshDetail = nil, nil, nil
 	pcall(function()
 		quality = settings().Rendering.QualityLevel
@@ -922,6 +1033,7 @@ function Scene.film(id: string, options: any?): any
 	local manifest = newManifest(st.spec, takeName, "film")
 	manifest.quality = if quality then "Level21" else "unlocked"
 	manifest.silent = true
+	manifest.hub_built, manifest.hub_wait_s = built, waited
 	local warp = st.warp
 	local frames = math.ceil(warp.duration * Scene.FPS)
 	local gui, squares = mountStamp()
@@ -954,14 +1066,6 @@ function Scene.film(id: string, options: any?): any
 		-- dark and light (owner, 2026-11-26). Load what the take shows, then look through every shot once so the
 		-- renderer has it all resident before frame `first` is filmed. (frame(t) is pure; no cues fire here.)
 		local warm = os.clock()
-		-- The lobby's solid art (cavern walls, roof, rocks) is built by the game's HubArt over about two minutes after
-		-- play starts; it marks the end with workspace.HubSolidParts. Takes started earlier filmed walls appearing
-		-- mid-shot, seen as dark-to-light flashes (owner, 2026-11-26). Wait for it (at most 4 minutes).
-		while workspace:GetAttribute("HubSolidParts") == nil and workspace:FindFirstChild("HubArt")
-			and os.clock() - warm < 240 do
-			task.wait(0.5)
-		end
-		manifest.hub_built = workspace:GetAttribute("HubSolidParts") ~= nil
 		-- Bounded: PreloadAsync never returned while Studio's own TexturePack uploads were failing (HTTP 429), and the
 		-- take sat in it for 6+ minutes (2026-11-26). The look-through and queue drain below still settle assets.
 		local preloaded = false
@@ -1055,6 +1159,9 @@ function Scene.film(id: string, options: any?): any
 			if i % 15 == 0 then
 				sample(manifest, t, cf)
 			end
+			if i % 4 == 0 then
+				checkLens(st, manifest, t, cf, shot)
+			end
 			squares[1].BackgroundColor3 = Color3.new(0, 0, 0) -- unstamped while the motion advances
 			paceTo(scale * hold * warp.rateAt(t)) -- one frame of scene time over one render
 			RunService.RenderStepped:Wait()
@@ -1101,6 +1208,7 @@ function Scene.film(id: string, options: any?): any
 	end
 	gui:Destroy()
 	st.destroy()
+	restoreDetail()
 	if quality then
 		pcall(function()
 			settings().Rendering.QualityLevel = quality
@@ -1125,6 +1233,8 @@ function Scene.live(id: string, options: any?): any
 	local vp = workspace.CurrentCamera.ViewportSize
 	assert(opts.allow_small or (vp.Y >= 1000 and vp.X >= vp.Y * 16 / 9),
 		`viewport {math.floor(vp.X)}x{math.floor(vp.Y)} is too small for native 1080x1920: maximise the Studio window`)
+	local built, waited = lobbyReady()
+	local restoreDetail = fullDetail()
 	local quality, frm, meshDetail = nil, nil, nil
 	pcall(function()
 		quality = settings().Rendering.QualityLevel
@@ -1137,15 +1247,13 @@ function Scene.live(id: string, options: any?): any
 	local st = Scene.prepare(id, { portrait = opts.portrait ~= false, seed = opts.seed })
 	local manifest = newManifest(st.spec, opts.take or `{st.spec.id}_{os.date("!%Y%m%dT%H%M%S")}`, "live")
 	manifest.silent = true
+	manifest.hub_built, manifest.hub_wait_s = built, waited
 	assert(#st.warp.segments == 0, "Scene.live plays in real time: a take with slow motion needs Scene.film")
 	local frames = math.ceil(st.warp.duration * Scene.FPS)
 	local gui, squares = mountStamp()
 	local ok, err = pcall(function()
 		-- warm-up as Scene.film: the hub built, then every shot looked through once so its textures are resident
 		local warm = os.clock()
-		while workspace:GetAttribute("HubSolidParts") == nil and workspace:FindFirstChild("HubArt") and os.clock() - warm < 240 do
-			task.wait(0.5)
-		end
 		for _, s in st.shots do
 			for _, k in { 0, 0.5, 0.95 } do
 				st.frame(s.start + s.duration * k)
@@ -1183,6 +1291,9 @@ function Scene.live(id: string, options: any?): any
 				sample(manifest, out, cf)
 				nextSample += 0.5
 			end
+			if rendered % 8 == 0 then
+				checkLens(st, manifest, out, cf, shot)
+			end
 			rendered += 1
 			RunService.RenderStepped:Wait()
 		end
@@ -1199,6 +1310,7 @@ function Scene.live(id: string, options: any?): any
 	manifest.quality = if quality then "Level21" else "unlocked"
 	gui:Destroy()
 	st.destroy()
+	restoreDetail()
 	if quality then
 		pcall(function()
 			settings().Rendering.QualityLevel = quality

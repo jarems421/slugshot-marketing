@@ -1,5 +1,17 @@
 {
  "_about": "Reusable production assets referenced by scene specs. Empty until production preparation. Animation entry: {\"id\": \"rbxassetid://...\", \"rig\": \"R15|slug:<species>\", \"source\": \"how it was made\", \"licence\": \"original|...\", \"approved\": false, \"markers\": {\"FIRE\": {\"type\": \"vfx\", \"effect\": \"burst\"}}}. Sound entry: {\"id\": \"rbxassetid://...\", \"volume\": 0.6, \"licence\": \"...\"}. Only add assets the owner has approved; never Floppy transform/ability animations.",
+ "_species": "Every slug the engine can film, in one place: scene.py, director.py, ambient.py, hero.py and the runtime all read it. model: its rest-pose model in ReplicatedStorage.CombatAssets; lip: how far its painted mouth opens when talking (the game's SlugIdle MOUTH_GAIN lip); glow: its hero-shot flash (RGB). Add a slug here once its models are in the game place, then rebuild.",
+ "species": {
+  "Floppy": {"model": "FloppyFlight", "glow": [225, 255, 190]},
+  "Inferno": {"model": "InfernoIcon", "glow": [255, 170, 90]},
+  "Aquabeek": {"model": "AquabeekIcon", "lip": 0.5, "glow": [160, 220, 255]},
+  "Rammstone": {"model": "RammstoneIcon", "lip": 0.4, "glow": [255, 150, 110]},
+  "Tormato": {"model": "TormatoIcon", "lip": 0.5, "glow": [255, 170, 170]},
+  "BoonDoc": {"model": "BoonDocIcon", "lip": 0.4, "glow": [205, 255, 200]},
+  "Phosphoro": {"model": "PhosphoroIcon", "lip": 1.7, "glow": [255, 240, 170]},
+  "Tazerling": {"model": "TazerlingIcon", "lip": 1.1, "glow": [255, 240, 130]},
+  "Arachnet": {"model": "ArachnetIcon", "lip": 1.0, "glow": [205, 170, 255]}
+ },
  "animations": {},
  "sounds": {},
  "_humans": "Human actors (kind 'human', runtime/Scene/Humans.luau). humans: reusable characters; clothing and hair are Roblox catalog items applied by ID in Studio (nothing bought; other creators' designs, so no brand logos); face_style picks the painted face kit (boy|girl, tools/faces.py). human_moves: {clip} = the game's own movement clips; {animation} = a Roblox-owned default animation; {catalog} = a free Roblox emote; {keys} = an authored pose in the game's R15 pose terms, degrees (Shoulder/Hip +X swings forward, right limbs abduct +Z, left -Z; Waist/Neck -X leans forward, +Y turns left, +Z tilts left). Options: mask (full|upper|arms|right_arm|left_arm|head), loop, rate, speed (studs/s a locomotion cycle covers at rate 1). approved: false until the owner has seen them in a video. mannerisms: each named human's acting profile for tools/acting.py (baseline face, posture sway, idle/talk/listen/after moves with weights and rates, an optional resting pose), from the cast personas.",

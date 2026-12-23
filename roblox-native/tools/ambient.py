@@ -46,7 +46,7 @@ from pathlib import Path
 import floormap
 
 ROOT = Path(__file__).resolve().parent.parent
-SPECIES = ["Floppy", "Inferno", "Aquabeek", "Rammstone", "Tormato", "BoonDoc", "Phosphoro"]
+SPECIES = list(json.loads((ROOT / "library" / "library.json").read_text(encoding="utf-8"))["species"])
 SKINS = [[234, 184, 146], [224, 172, 132], [196, 140, 104], [141, 96, 70], [246, 205, 170], [120, 82, 60]]
 HOP_STRIDE, HOP_AIR, HOP_GAP = 1.6, 0.42, 0.18      # a background slug's hop: studs per hop, seconds up, seconds down
 WALK_SPEED, RUN_SPEED = 4.2, 9.0                     # studs per second
@@ -523,6 +523,8 @@ PERSONA = {
     "Inferno": {"move": 3, "hop": 3, "react": 3, "look": 1, "gap": (0.3, 0.9)},
     "BoonDoc": {"move": 2, "look": 3, "react": 3, "rest": 1, "gap": (0.6, 1.4)},
     "Rammstone": {"move": 2, "look": 2, "react": 2, "hop": 1, "rest": 1, "gap": (0.5, 1.2), "face": {"lean": 0.2}},
+    "Tazerling": {"move": 3, "hop": 2, "react": 4, "look": 2, "gap": (0.2, 0.7)},  # jittery, always about to spark
+    "Arachnet": {"move": 1, "look": 5, "away": 1, "rest": 1, "gap": (0.9, 1.8), "face": {"squint": 0.25}},  # sly, watching
 }
 DEFAULT_PERSONA = {"move": 3, "look": 2.5, "hop": 1.5, "react": 1.3, "away": 1.2, "gap": (0.3, 1.2)}
 

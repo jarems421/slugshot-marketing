@@ -173,6 +173,12 @@ def lighting_frames(plan, best, alt):
     return want
 
 
+def covered(take):
+    """Lines naming the stretches where something at the lens hid a quarter or more of the picture (Scene checkLens)."""
+    return [f"shot {c['shot']}, {c['from']:.1f}-{c['until']:.1f}s of the scene: {c['share']:.0%} of the picture is covered"
+            for c in take.get("covered") or [] if c["until"] - c["from"] >= 0.2]
+
+
 def film(take_path, videos, out, crf):
     """Film-mode recordings (Scene.film) -> exact 30 fps, upright 1080x1920 footage from native pixels.
 
@@ -188,6 +194,8 @@ def film(take_path, videos, out, crf):
     if take.get("quality") == "unlocked":
         print("WARNING: filmed at Studio's Automatic quality: passes can be lit differently and flicker when mixed; "
               "start takes from Studio MCP so Scene.film can lock the quality level")
+    for line in covered(take):
+        print(f"WARNING: something is right at the lens: {line}; move the camera or whoever is in the way, then re-film")
     st, (vw, vh) = take["stamp"], take["viewport"]
     frames = take["frames"]
     # Each recording's viewport rectangle: the magenta calibration card (window recordings from tools/rec.py), or

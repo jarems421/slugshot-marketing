@@ -26,7 +26,7 @@ results = []
 
 
 def run(cmd, **kw):
-    return subprocess.run([str(c) for c in cmd], capture_output=True, text=True, cwd=ROOT, **kw)
+    return subprocess.run([str(c) for c in cmd], capture_output=True, encoding="utf-8", errors="replace", cwd=ROOT, **kw)
 
 
 def check(name, fn):
