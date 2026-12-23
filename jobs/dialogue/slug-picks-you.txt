@@ -1,0 +1,74 @@
+# In My World story, 2026-12-01, pitch A (owner picked it): "In my world, your slug picks you."
+# v3 (owner review of V02, 2026-12-01: "it's not really a story ... there's no punchline and it's very slow paced ...
+# maybe your slug picks you and then you have to battle ... it should feel more like a ceremony where there's an
+# instructor who's got clear authority. People are stood in a line ... one by one ... more slugs, more of each slug").
+# Shape: rule (pick, then fight) -> the instructor's three rules, planted (rule three is the whole payoff) -> picks one
+# by one at speed -> thirteen slugs, twelve say no -> the asleep one picks Kai by falling asleep on him -> the fight:
+# rule three makes Floppy untouchable, Kai wins -> Floppy wakes and hits after the bell: disqualified. Status reversal
+# twice in four seconds, the punchline as the shortest line, nothing after it but Floppy's button.
+# Loop logic: nobody hits Floppy because the instructor's rule says so (planted in her first line); the fight ends on
+# her call, so a hit after it is a foul by the same authority.
+# Caption: "In my world, your slug picks you. Then you fight."
+# Game truth: Floppy is the weakest slug and deals 7 damage (said, and true); he never transforms. Only Floppy is named
+# aloud; the other slugs are shown, not named. Kids and the instructor are marketing characters. An obvious story: no
+# on-screen label.
+#@ location: plaza
+#@ me: kai
+#@ cast: juno, raf, mira, dex
+#@ layout: lineup
+#@ instructor: vane
+#@ pen: inferno 2, phosphoro 2, rammstone 2, boondoc 2
+#@ crowd: ring
+#@ format: WORLD
+#@ mood: comedy
+NARRATOR (hooking the viewer in, dry and quick): In my world, you don't pick your slug. Your slug picks you. And then you fight with it. Same day.
+#> wide
+NARRATOR (quick, matter-of-fact): Once a year, Instructor Vane lines every kid up in the plaza.
+VANE (barking fast, total authority, rattling the rules off in one breath like she's said them a thousand times): Rule one: the slug chooses. Rule two: you fight today. Rule three: nobody touches a sleeping slug. Nobody!
+#> inferno hops to juno over 1.2
+#> show inferno
+NARRATOR (quick, dry): Juno got picked first. Obviously.
+JUNO (cool, unbothered): Knew it.
+#> rammstone hops to raf over 1.0
+#> show rammstone
+NARRATOR (quick): Then Raf.
+RAF (loud, thrilled): LET'S GO!
+#> phosphoro hops to mira over 0.9
+#> @L8.start+0.6 boondoc hops to dex over 0.9
+NARRATOR (fast, ticking them off, no pauses): Mira. Dex. One by one.
+#> wide
+NARRATOR (dry, building to it): There were thirteen slugs in that plaza. Twelve of them took one look at me and said no.
+#> kai is sad
+#> show floppy
+#> floppy sleeps
+NARRATOR (deadpan): Number thirteen was asleep.
+#> floppy wakes
+#> floppy hops to kai over 2.4
+NARRATOR (deadpan, slowing for the last part): He woke up, hopped over, looked me dead in the eye... and fell asleep on my foot.
+#> floppy sleeps
+VANE (flat, no argument): That counts. Kai. Juno. Fight!
+#> music showdown
+#> inferno hops to floppy over 1.0
+#> wide
+NARRATOR (fast and punchy, then a hard stop): Juno's slug charged straight at him. And stopped.
+INFERNO (outraged, sputtering): He's ASLEEP!
+VANE (flat): Rule three.
+#> juno is angry
+NARRATOR (dry and quick): Nobody could touch him. For forty minutes.
+JUNO (seething, through her teeth): This is so stupid.
+VANE (grudging, flat): Winner. Kai.
+#> kai smiles
+[beat 0.5]
+#> floppy wakes
+#> @L19.start+1.4 floppy hops to inferno over 0.5
+#> show floppy
+NARRATOR (deadpan, then quick): That's when he woke up. And hit Juno's slug for seven damage.
+#> inferno reacts
+INFERNO (yelping): OW!
+[beat 0.3]
+VANE (flat, final): After the bell. Disqualified.
+[beat 0.6]
+#> music comedy
+#> kai is sad
+NARRATOR (dry, wrapping it up): So my slug picked me, won my first fight, and lost it. In four seconds.
+FLOPPY (drowsy, pleased with himself): Mm. Good fight.

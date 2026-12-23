@@ -6,6 +6,8 @@
  "label": "",
  "language": "en",
  "dialogue": "out/dialogue/potential-man/warped/pm1/dialogue.json",
+ "_alert": "V02 (owner 2026-12-01: 'a better alert style intro'): scene 1 opens with the full emergency-broadcast takeover from jobs/meme/potential-man-alert.py; the card says the intro's words, so captions start after it",
+ "captions": "out/dialogue/potential-man/warped/pm1/captions_after_alert.words.json",
  "music": "out/takes/pm/music.wav",
  "music_db": -9,
  "ambience": "out/takes/pm/world.wav",
@@ -57,7 +59,7 @@
   {"src": "assets/sfx/fail_horn.wav", "at": "L26.end+0.05", "db": -8}
  ],
  "scenes": [
-  {"kind": "video", "src": "out/takes/pm1_s1.mp4", "seconds": 7.248, "fit": "crop", "volume": 0},
+  {"kind": "video", "src": "out/takes/pm1_s1_alert.mp4", "seconds": 7.248, "fit": "crop", "volume": 0},
   {"kind": "video", "src": "out/takes/pm1_s2.mp4", "seconds": 30.637, "fit": "crop", "volume": 0, "transition": "fade"},
   {"kind": "video", "src": "out/takes/pm1_s3.mp4", "seconds": 15.783, "fit": "crop", "volume": 0, "transition": "fade"},
   {"kind": "video", "src": "out/takes/pm1_s4.mp4", "seconds": 32.49, "fit": "crop", "volume": 0, "transition": "fade"}

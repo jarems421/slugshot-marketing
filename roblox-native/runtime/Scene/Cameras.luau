@@ -87,6 +87,81 @@ Cameras.presets = {
 		return ctx.Shot.dolly({ from = CFrame.lookAt(from, aim), to = CFrame.lookAt(to, aim), duration = s.duration,
 			fov = s.fov or 50, ease = ctx.Curve.rise(0, 1) })
 	end,
+	-- A slow glide through the set (the lobby tour, owner 2026-12-01: "very chill, slow, just very scenic"): the lens
+	-- moves from mark `from` to mark `to` while the aim moves from `look_from` to `look_to` (or stays on `look`), eased
+	-- in and out. Marks carry heights, so a glide can crane down a light column or rise over a bridge.
+	glide = function(s, ctx)
+		local function at(name: string): Vector3
+			local cf = ctx.target(name)()
+			assert(cf, `glide: no mark {name}`)
+			return cf.Position
+		end
+		local a, b = at(s.from), at(s.to)
+		local la, lb = at(s.look_from or s.look), at(s.look_to or s.look)
+		-- ease "linear" keeps a steady drift (glides chained across cuts); the default eases in and out
+		local curve = if s.ease == "linear"
+			then function(k: number): number
+				return k
+			end
+			else ctx.Curve.rise(0, 1)
+		-- fov_from -> fov_to: open wide on the whole place, then close in as the lens travels (owner, 2026-12-01: "it
+		-- should start zoomed out and then slowly zoom in ... you can't see the full thing")
+		local fov: any = s.fov or 55
+		if s.fov_from and s.fov_to then
+			local f0, f1 = s.fov_from, s.fov_to
+			fov = function(k: number): number
+				return f0 + (f1 - f0) * curve(k)
+			end
+		end
+		return ctx.Shot.dolly({ from = CFrame.lookAt(a, la), to = CFrame.lookAt(b, lb), duration = s.duration,
+			fov = fov, ease = curve })
+	end,
+	-- A drone flight through waypoints (owner, 2026-12-01: "almost like you're a drone ... flying around everywhere"):
+	-- `path` is a list of { at = seconds into the shot, pos = mark, look = mark, fov = number? }. The lens and the aim
+	-- each follow a smooth curve through their marks (Hermite, tangents from the neighbouring waypoints over their
+	-- times), so an orbit sampled every 30 degrees flies as a circle and speed carries through each waypoint. The
+	-- first and last waypoints are still: the flight eases out of the first and into the last.
+	path = function(s, ctx)
+		local function at(name: string): Vector3
+			local cf = ctx.target(name)()
+			assert(cf, `path: no mark {name}`)
+			return cf.Position
+		end
+		local ts, ps, ls, fs = {}, {}, {}, {}
+		for i, w in s.path do
+			ts[i], ps[i], ls[i] = w.at, at(w.pos), at(w.look)
+			fs[i] = w.fov or (fs[i - 1] or s.fov or 60)
+		end
+		local n = #ts
+		local function tangent(list: { any }, i: number): any
+			if i == 1 or i == n then
+				return list[i] * 0
+			end
+			return (list[i + 1] - list[i - 1]) / (ts[i + 1] - ts[i - 1])
+		end
+		local function curve(list: { any }, t: number): any
+			if t <= ts[1] then
+				return list[1]
+			elseif t >= ts[n] then
+				return list[n]
+			end
+			local i = 1
+			while ts[i + 1] < t do
+				i += 1
+			end
+			local h = ts[i + 1] - ts[i]
+			local u = (t - ts[i]) / h
+			local u2, u3 = u * u, u * u * u
+			return list[i] * (2 * u3 - 3 * u2 + 1) + tangent(list, i) * (h * (u3 - 2 * u2 + u))
+				+ list[i + 1] * (-2 * u3 + 3 * u2) + tangent(list, i + 1) * (h * (u3 - u2))
+		end
+		return {
+			duration = s.duration,
+			pose = function(t: number)
+				return CFrame.lookAt(curve(ps, t), curve(ls, t)), curve(fs, t), nil
+			end,
+		}
+	end,
 	-- Low, close, looking up: makes a small slug look big.
 	slug_low_angle = function(s, ctx)
 		local f = ctx.frame(s.target)
@@ -129,6 +204,15 @@ Cameras.presets = {
 		local head = ctx.head(s.target)
 		local fov = s.fov or 30
 		local dist = (s.size or 1.3) * h / (2 * math.tan(math.rad(fov) / 2))
+		-- A long lens far off showed a character's clothing at low resolution: Roblox composites clothes sharper for
+		-- characters near the camera, and Raf filmed from 18.5+ studs among a dozen nearer people came out blocky while
+		-- every subject filmed from 15 studs or less was sharp (laugh_tax v01/v02, owner 2026-12-01: clothes "flicker" to
+		-- low quality). Close-ups and mediums move in and widen the lens instead, keeping the same framing.
+		local maxDist = s.max_dist or (if (s.size or 1.3) <= 3.2 then 13 else nil)
+		if maxDist and dist > maxDist then
+			fov = math.deg(2 * math.atan((s.size or 1.3) * h / (2 * maxDist)))
+			dist = maxDist
+		end
 		local dir = (f * CFrame.Angles(0, math.rad(s.side or 18), 0)).LookVector
 		local at = head + dir * dist + Vector3.new(0, (s.eye or 0) * h, 0)
 		local aim = head - Vector3.new(0, (s.headroom or 0.12) * h, 0)

@@ -1,9 +1,9 @@
 {
- "built_utc": "2026-11-30T10:50:52+00:00",
+ "built_utc": "2026-12-01T12:20:26+00:00",
  "source": "roblox-native/studio/SlugshotMarketing.source.rbxlx",
  "source_sha256": "dd6f7f50f30e794157fa2972c1e3a581afc1401d4918f71d17af7e3874db6b5b",
  "game_commit": "08fee46d4ee318c875d3c089115e8ee41c3ad993",
- "output_sha256": "40efbe3fcd170b1ae15ec8f276b6bf7d51e9e7af3839b2b497bd5a2144a6a3d5",
+ "output_sha256": "7cd6eba0d07b2f31c2f6a0e350e3eb9dae61b07dca6678e03c1a4d7c66c70016",
  "patches": [
   "SettingsStore.connect -> MarketingIsolated (x2)",
   "HubMotion follows workspace.FilmClock during takes",
@@ -14,6 +14,9 @@
   "ServerScriptService.SlugshotMarketingCast (human actor rigs and emotes)"
  ],
  "scenes": [
+  "laugh_tax",
+  "pipeline_test",
+  "slug_picks_you",
   "bench_floppy_seven",
   "bench_floppy_seven_qc",
   "bench_floppy_seven_qd",
@@ -32,7 +35,9 @@
   "imw_pick",
   "most_feared_slug",
   "most_feared_slug_v02",
+  "pm_alert",
   "potential_man",
-  "smoke_floppy_standin"
+  "smoke_floppy_standin",
+  "lobby_tour"
  ]
 }

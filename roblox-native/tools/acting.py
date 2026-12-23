@@ -19,10 +19,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BUSY = {"gesture", "aim", "point", "shoot", "hold", "equip", "holster"}
 CLIP = 1.6           # seconds assumed for a gesture without a duration (most authored clips are 0.8-1.8 s)
+# Big moves need a cause (owner, 2026-12-01: cheers and claps "when nothing's going on ... too overstimulated"): idle
+# filler and listening never use them, and a reaction after someone's line only does when that line is exclaimed.
+BIG = {"cheer", "applaud", "laugh", "happy", "wave", "hello", "dance", "jump", "salute", "disbelief", "hands_up",
+       "facepalm", "point_emote", "snap"}
+IDLE_SLOWER = 2.0    # idle mannerisms come this many times less often than a profile's own gap asks
 
 
 def _library():
     return json.loads((ROOT / "library" / "library.json").read_text(encoding="utf-8"))
+
+
+def _calm(weighted, fallback="nod"):
+    calm = [(m, w) for m, w in weighted if m not in BIG]
+    return calm or [[fallback, 1]]
 
 
 def _pick(rng, weighted):
@@ -106,13 +116,13 @@ def expand(spec, duration, dialogue=None, words=None):
             for w in ws[:max(1, int((ln["end"] - ln["start"]) / 3))]:
                 t = w["startMs"] / 1000
                 if rng.random() < prof.get("listen_rate", 0.5) and busy.free(t, 0.8):
-                    beat(t, name, "gesture", move=_pick(rng, prof.get("listen", [["nod", 1]])), mask="head")
+                    beat(t, name, "gesture", move=_pick(rng, _calm(prof.get("listen", [["nod", 1]]))), mask="head")
                     busy.add(t, 0.8)
             nxt = lines[i + 1] if i + 1 < len(lines) else None
             t = ln["end"] + 0.12
             if prof.get("after") and rng.random() < prof.get("after_rate", 0.5) and busy.free(t, 1.4) \
                     and not (nxt and nxt.get("actor") == name and nxt["start"] < t + 0.6):
-                move = _pick(rng, prof["after"])
+                move = _pick(rng, prof["after"] if "!" in ln.get("text", "") else _calm(prof["after"]))
                 beat(t, name, "gesture", move=move, mask="upper")
                 face = prof.get("after_face")
                 if face and not set(face) & set_channels:
@@ -135,9 +145,9 @@ def expand(spec, duration, dialogue=None, words=None):
         # 2. idle mannerisms in the gaps (talking characters gesture on their own longer lines too)
         for s, e in own:
             if e - s >= 2.2 and busy.free(s + 0.25, CLIP) and rng.random() < prof.get("talk_rate", 0.6):
-                beat(s + 0.25, name, "gesture", move=_pick(rng, prof.get("talk", prof.get("idle", [["explain", 1]]))), mask="upper")
+                beat(s + 0.25, name, "gesture", move=_pick(rng, _calm(prof.get("talk", prof.get("idle", [["explain", 1]])), "explain")), mask="upper")
                 busy.add(s + 0.25, CLIP)
-        lo, hi = prof.get("gap", [3.5, 7.0])
+        lo, hi = (g * IDLE_SLOWER for g in prof.get("gap", [3.5, 7.0]))
         rest = prof.get("rest")
         for s, e in list(busy.gaps(0.3, duration - 0.5, 2.5)):
             if rest:
@@ -145,7 +155,7 @@ def expand(spec, duration, dialogue=None, words=None):
                 continue
             t = s + rng.uniform(0.3, lo / 2)
             while t + CLIP < e:
-                beat(t, name, "gesture", move=_pick(rng, prof["idle"]), mask=prof.get("idle_mask", "upper"))
+                beat(t, name, "gesture", move=_pick(rng, _calm(prof["idle"])), mask=prof.get("idle_mask", "upper"))
                 t += CLIP + rng.uniform(lo, hi)
     timeline.extend(sorted(added, key=lambda b: b["time"]))
     return spec

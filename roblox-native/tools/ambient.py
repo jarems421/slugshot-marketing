@@ -53,6 +53,10 @@ WALK_SPEED, RUN_SPEED = 4.2, 9.0                     # studs per second
 # Room around everyone (owner, 2026-11-27: crowds "too cramped ... squished and mushed together", even busy ones).
 # Centre-to-centre studs between standing spots; a zone that can't fit everyone at this spacing gets fewer extras.
 PERSON_GAP, SLUG_GAP = 4.0, 2.5
+# What a watcher does while nothing is happening: small and rare. Cheers, applause and pointing come only from
+# `reactions` (owner, 2026-12-01: "over-exaggerated waves and cheers and claps when nothing's going on ... feel a bit
+# too overstimulated").
+CALM_WATCH = ["nod", "think", "nod"]
 REACT_MOVES = {"cheer": ["cheer", "applaud"], "gasp": ["disbelief", "hands_up"], "flinch": ["flinch", "cower"],
                "point": ["point_emote"], "laugh": ["laugh"], "turn": ["think", "tilt"], "scatter": []}
 SLUG_REACT = {"cheer": {"smile": 1}, "gasp": {"react": 1}, "flinch": {"react": 1}, "point": {"react": 1},
@@ -213,8 +217,8 @@ def expand(spec, duration):
                     actors[name]["face"] = faces[name] = focus
                 t = rng.uniform(1, 4)
                 while t < stop:
-                    beat(t, name, "gesture", move=rng.choice(["cheer", "applaud", "point_emote", "nod", "think"]), mask="upper")
-                    t += rng.uniform(3, 7)
+                    beat(t, name, "gesture", move=rng.choice(CALM_WATCH), mask="upper")
+                    t += rng.uniform(6, 12)
             else:
                 _stroll(rng, name, p, zone, world, stop, mark, beat)
         for _ in range(int(g.get("slugs", 0))):
@@ -493,8 +497,8 @@ def _ring(rng, g, world, focus, centre, stop, person, slug, beat, faces):
         beat(0, name, "face", target=focus, duration=0.05)
         t = rng.uniform(0.5, 3)
         while t < stop:
-            beat(t, name, "gesture", move=rng.choice(["cheer", "applaud", "point_emote", "nod", "arms_crossed"]), mask="upper")
-            t += rng.uniform(2.5, 6)
+            beat(t, name, "gesture", move=rng.choice(CALM_WATCH + ["arms_crossed"]), mask="upper")
+            t += rng.uniform(6, 12)
     for _ in range(int(g.get("slugs", 0))):
         a = rng.uniform(0, 360)
         if opened(a):

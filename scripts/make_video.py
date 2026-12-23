@@ -220,7 +220,9 @@ def finish(script, a):
         clock.stage("slowmo", lambda: run([PY, TOOLS / "take.py", "warp", take_json, manifest]))
         dialogue = manifest.parent / "warped" / take / "dialogue.json"
     world = ROOT / "out" / "takes" / f"{take}_world.wav"
-    murmur = [] if st.get("murmur", "off").lower() in ("on", "yes", "true") else ["--no-murmur"]
+    on = ("on", "yes", "true")
+    murmur = [] if st.get("murmur", "off").lower() in on else ["--no-murmur"]
+    murmur += [] if st.get("ambience", "off").lower() in on else ["--no-bed"]  # the noise bed hissed (2026-12-01)
     clock.stage("world", lambda: run([PY, ROOT / "scripts" / "soundscape.py", scene_id, take_json, world, *murmur]))
     hits = json.loads(subprocess.run([PY, TOOLS / "scene.py", "sfx", scene_id], cwd=ROOT, capture_output=True,
                                      text=True, encoding="utf-8", check=True).stdout or "[]")

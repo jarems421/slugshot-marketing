@@ -1,0 +1,32 @@
+# Lobby tour, 2026-12-01 (owner: "a scenic tour of the lobby with nice chill music ... like a nice tour guide").
+# v3 (owner, 2026-12-01): our usual narrator ("the narrator's voice has changed"), every shot opens wide and slowly
+# pushes in, the grove's slugs in shot, and the far "infinite" cavern added.
+# v4 (owner, 2026-12-01): a drone flight after the welcome ("from the center, it goes around and looks up ... like
+# you're a drone"): the long beat is the orbit around the whole lobby, and the Sky Well line lands as it tilts up.
+# Music-led: short lines, long musical breaths between them; each line opens its shot (roblox-native/scenes/tour).
+# Game truth: everything said is in the built lobby today. Veylume is sealed; falling into the Maelstrom respawns you
+# (no barriers, by design); the PvP gate is described as the arena's gate, not a playable mode. No "play now"
+# (nothing is published): the close is a follow line about the gates opening.
+NARRATOR (warm and unhurried, a calm tour guide welcoming you somewhere he loves): Welcome to the outpost. We're a long way underground.
+[beat 20.7]
+NARRATOR (warm, unhurried, a little awed): That light? It comes all the way down the Sky Well.
+[beat 3.0]
+NARRATOR (gentle, a little amused): And below us, the Maelstrom. Try not to fall in.
+[beat 3.0]
+NARRATOR (warm, unhurried): Every bridge starts at a runestone gate. This one takes you to the portals.
+[beat 3.0]
+# The portal line is one take cut at its own pauses into three, with beats between, so the camera glides from portal
+# to portal instead of whipping (owner, 2026-12-01: "it doesn't go fully to the right").
+NARRATOR (warm, a touch of mystery on the last part): Training on the left.
+[beat 1.3]
+NARRATOR (warm, a touch of mystery on the last part): The arena in the middle.
+[beat 1.3]
+NARRATOR (warm, a touch of mystery on the last part): And Veylume. Nobody's been through that one yet.
+[beat 3.0]
+NARRATOR (warm, unhurried): On the west side, Slugworks. That's where the blasters live.
+[beat 3.0]
+NARRATOR (soft, fond): And on the east side, the Slug Grove. Wild slugs, a glowing pond, and the best waterfall in the cavern.
+[beat 3.0]
+NARRATOR (quiet, a little awed): And behind us, the cavern the whole outpost was built in. It just keeps going.
+[beat 3.0]
+NARRATOR (warm, quiet, a smile in the voice): That's the outpost. Follow along, so you're here when the gates open.

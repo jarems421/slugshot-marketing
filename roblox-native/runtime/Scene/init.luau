@@ -193,16 +193,38 @@ local function applyLook(look: any?): () -> ()
 			end
 		end
 	end
+	local made = {}
+	local function set(inst: Instance, key: string, value: any)
+		table.insert(undo, { inst, key, (inst :: any)[key] })
+		;(inst :: any)[key] = if type(value) == "table" then Color3.fromRGB(value[1], value[2], value[3]) else value
+	end
 	if look then
 		for key, value in look.lighting or {} do
-			table.insert(undo, { Lighting, key, Lighting[key] })
-			Lighting[key] = if type(value) == "table" then Color3.fromRGB(value[1], value[2], value[3]) else value
+			set(Lighting, key, value)
+		end
+		-- A film grade (the lobby tour, owner 2026-12-01: "enhance the shaders"): post effects by class, e.g.
+		-- effects = { BloomEffect = { Intensity = 0.6 }, Atmosphere = { Haze = 1.5 } }. The place's own effect of that
+		-- class is adjusted (or one is added for the take), and everything is put back afterwards.
+		for class, props in look.effects or {} do
+			local inst = Lighting:FindFirstChildOfClass(class)
+			if not inst then
+				inst = Instance.new(class)
+				inst.Name = "SS_look"
+				inst.Parent = Lighting
+				table.insert(made, inst)
+			end
+			for key, value in props do
+				set(inst, key, value)
+			end
 		end
 	end
 	return function()
 		for i = #undo, 1, -1 do
 			local u = undo[i]
 			u[1][u[2]] = u[3]
+		end
+		for _, inst in made do
+			inst:Destroy()
 		end
 	end
 end
@@ -571,8 +593,11 @@ function Scene.prepare(id: string, options: any?): any
 			if flen > 1e-3 then
 				local u = Vector3.new(feet.X - lens.X, 0, feet.Z - lens.Z):Dot(flat) / (flen * flen)
 				local q = lens + seg * math.clamp(u, 0, 1)
-				blocking = u > 0 and u < (if extra then 0.97 else 0.9) and Vector3.new(q.X - feet.X, 0, q.Z - feet.Z).Magnitude < 1.6
-					and q.Y > feet.Y - 0.5 and q.Y < top
+				-- a head just under the sight line still fills the bottom of a long-lens frame (slug_picks_you v05: the
+				-- line to the taller instructor's face cleared Juno's head by a stud, and Juno's hair filled every
+				-- close-up of her), so anyone whose head comes within 1.5 studs under it counts
+				blocking = u > 0 and u < (if extra then 0.97 else 0.9) and Vector3.new(q.X - feet.X, 0, q.Z - feet.Z).Magnitude < 1.8
+					and q.Y > feet.Y - 0.5 and q.Y < top + 1.5
 			end
 			if near or blocking then
 				a.model:PivotTo(PARKED)
@@ -580,6 +605,25 @@ function Scene.prepare(id: string, options: any?): any
 		end
 	end
 	local lastT = -math.huge
+	-- The portals' swirls (HubMotion, tag HubPortalSwirl) are emitted on a 10-16 s beat, and Roblox doesn't run
+	-- particles far from the camera: a camera that cuts in from across the cavern saw only the centre glow (owner,
+	-- 2026-12-01: "not the full spiral glow"). Like the game does when you reach a portal, each cut restarts every
+	-- swirl, one already at its peak fading out and one fading in, so they are whole at once (far ones too).
+	local lastIndex = 0
+	local function restartSwirls()
+		for _, e in CollectionService:GetTagged("HubPortalSwirl") do
+			local surface = e.Parent
+			if e:IsA("ParticleEmitter") and e.Enabled and surface then
+				local start = surface:FindFirstChild(e.Name .. "Start")
+				e:Clear()
+				if start and start:IsA("ParticleEmitter") then
+					start:Clear()
+					start:Emit(1)
+				end
+				e:Emit(1)
+			end
+		end
+	end
 	local function frame(t: number): (CFrame, number, number)
 		workspace:SetAttribute("FilmClock", worldClock + t)
 		-- The game's effect modules run on this (FilmTime); going back in time drops what was born later.
@@ -606,6 +650,10 @@ function Scene.prepare(id: string, options: any?): any
 			lt = math.clamp((warp.outAt(t) - a) / math.max(b - a, 1e-6), 0, 1) * shot.duration
 		end
 		local cf, fov = shot.pose(lt)
+		if index ~= lastIndex then
+			lastIndex = index
+			restartSwirls()
+		end
 		if shot.subject and not opts.no_unblock then
 			cf = clearDecor(unblock(cf, where(shot.subject, t)), where(shot.subject, t))
 		end
@@ -1066,6 +1114,104 @@ function Scene.film(id: string, options: any?): any
 	return manifest
 end
 
+-- Live filming: the take plays in real time while every render is stamped with its 30 fps output index, so
+-- `take.py film` decodes it like a frame-stepped take. For scenes whose life is the world's own motion (the lobby tour,
+-- owner 2026-12-01: "the waterfall's jittering ... even the sparkles and the mist"): the lobby's client scripts run on
+-- os.clock and real dt and ignore FilmTimeScale, so a frame-stepped take, crawling at a quarter speed, caught them
+-- after uneven slices of real time. Live, they move at their own speed and render continuously. No slow motion.
+function Scene.live(id: string, options: any?): any
+	Scene.clear()
+	local opts = options or {}
+	local vp = workspace.CurrentCamera.ViewportSize
+	assert(opts.allow_small or (vp.Y >= 1000 and vp.X >= vp.Y * 16 / 9),
+		`viewport {math.floor(vp.X)}x{math.floor(vp.Y)} is too small for native 1080x1920: maximise the Studio window`)
+	local quality, frm, meshDetail = nil, nil, nil
+	pcall(function()
+		quality = settings().Rendering.QualityLevel
+		settings().Rendering.QualityLevel = Enum.QualityLevel.Level21
+		frm = settings().Rendering.FrameRateManager
+		settings().Rendering.FrameRateManager = Enum.FramerateManagerMode.Off
+		meshDetail = settings().Rendering.MeshPartDetailLevel
+		settings().Rendering.MeshPartDetailLevel = Enum.MeshPartDetailLevel.Level04
+	end)
+	local st = Scene.prepare(id, { portrait = opts.portrait ~= false, seed = opts.seed })
+	local manifest = newManifest(st.spec, opts.take or `{st.spec.id}_{os.date("!%Y%m%dT%H%M%S")}`, "live")
+	manifest.silent = true
+	assert(#st.warp.segments == 0, "Scene.live plays in real time: a take with slow motion needs Scene.film")
+	local frames = math.ceil(st.warp.duration * Scene.FPS)
+	local gui, squares = mountStamp()
+	local ok, err = pcall(function()
+		-- warm-up as Scene.film: the hub built, then every shot looked through once so its textures are resident
+		local warm = os.clock()
+		while workspace:GetAttribute("HubSolidParts") == nil and workspace:FindFirstChild("HubArt") and os.clock() - warm < 240 do
+			task.wait(0.5)
+		end
+		for _, s in st.shots do
+			for _, k in { 0, 0.5, 0.95 } do
+				st.frame(s.start + s.duration * k)
+				for _ = 1, 10 do
+					RunService.RenderStepped:Wait()
+				end
+			end
+		end
+		manifest.warmup_s = math.floor((os.clock() - warm) * 10) / 10
+		st.frame(0)
+		local card = gui:FindFirstChild("Calibration")
+		if card then
+			card.Visible = true
+			task.wait(0.6)
+			card.Visible = false
+		end
+		stamp(squares, 0)
+		task.wait(opts.preroll or 1)
+		local t0, rendered = os.clock(), 0
+		local lastShot, nextSample = 0, 0
+		table.insert(manifest.marks, { kind = "start", shot = 1, elapsed = 0, at = now() })
+		while true do
+			local out = os.clock() - t0
+			if out >= st.warp.duration then
+				break
+			end
+			local cf, _, shot = st.frame(out)
+			st.cues(out, manifest)
+			stamp(squares, math.min(frames - 1, math.floor(out * Scene.FPS)))
+			if shot ~= lastShot and lastShot ~= 0 then
+				table.insert(manifest.marks, { kind = "cut", shot = shot, elapsed = st.shots[shot].start, at = now() })
+			end
+			lastShot = shot
+			if out >= nextSample then
+				sample(manifest, out, cf)
+				nextSample += 0.5
+			end
+			rendered += 1
+			RunService.RenderStepped:Wait()
+		end
+		manifest.render_fps = rendered / math.max(os.clock() - t0, 1e-3)
+		table.insert(manifest.marks, { kind = "end", shot = #st.shots, elapsed = st.duration, at = now() })
+		stamp(squares, frames - 1)
+		task.wait(opts.postroll or 1)
+	end)
+	manifest.viewport = { workspace.CurrentCamera.ViewportSize.X, workspace.CurrentCamera.ViewportSize.Y }
+	manifest.stamp = STAMP
+	manifest.frames, manifest.fps, manifest.hold, manifest.portrait = frames, Scene.FPS, 1, opts.portrait ~= false
+	manifest.first, manifest.last = 0, frames - 1
+	manifest.duration_out, manifest.warp, manifest.splits = st.warp.duration, {}, {}
+	manifest.quality = if quality then "Level21" else "unlocked"
+	gui:Destroy()
+	st.destroy()
+	if quality then
+		pcall(function()
+			settings().Rendering.QualityLevel = quality
+			settings().Rendering.FrameRateManager = frm
+			settings().Rendering.MeshPartDetailLevel = meshDetail
+		end)
+	end
+	manifest.ended_ms = now()
+	manifest.completed = ok
+	manifest.error = if ok then nil else tostring(err)
+	return manifest
+end
+
 -- Pose at t (frames 0..t are run in order so eased state matches a filmed take) and leave the scene standing
 -- until Scene.clear(); returns the camera CFrame for a screenshot.
 local standing = nil
@@ -1093,7 +1239,9 @@ end
 function Scene.start(mode: string, id: string, options: any?)
 	_G.SlugshotTake = { running = true }
 	task.spawn(function()
-		local m = if mode == "film" then Scene.film(id, options) else Scene.run(id, options)
+		local m = if mode == "film" then Scene.film(id, options)
+			elseif mode == "live" then Scene.live(id, options)
+			else Scene.run(id, options)
 		_G.SlugshotTake = { running = false, json = HttpService:JSONEncode(m) }
 	end)
 end

@@ -41,3 +41,8 @@ Then run the checker for text signals. Never present its output as a quality ver
 - **Read every character line from inside that character.** Would they say it, here, given what they want? Pilot 01 had Inferno shout "FINALLY! Someone good!" as he was handed to Kai. The owner: it makes no sense, because Kai has spent months with Floppy and wouldn't be the "good" one to Inferno. If a line needs explaining, rewrite it.
 - **Every narrated event needs a picture.** "So did everyone else" must be filmable as each of them losing. If a claim can't be shown in a second or two, cut it or change it to something that can.
 - **Name who speaks.** A character line should come where the edit can show that character speaking.
+
+## Behaviour logic in a loop (owner review of Laugh Tax, 2026-12-01)
+
+- **A repeated action needs a reason to repeat.** Laugh Tax had people keep laughing at Floppy after being hit for it, and Raf came back to laugh again: "why would they still be laughing after being hit so many times? ... the loop just is kind of shit." Before production, ask of every repeat: why does this person do it again, knowing what happened last time? Good answers are a new person who didn't see it, a reason they can't help it that the video sets up, or a choice that costs them something visibly. "Because the joke needs it" is not an answer.
+- **The rule must make sense to the people living with it.** If a world rule punishes something, the cast act like people who know the rule: they avoid it, game it or fall into it by accident. A rule everyone ignores reads as a broken premise, not a funny one.

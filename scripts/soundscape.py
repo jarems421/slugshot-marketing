@@ -1,6 +1,6 @@
 r"""The world's sound for a filmed scene (owner, 2026-11-27: "spatial ambience, crowd audio and environmental sounds").
 
-  python scripts/soundscape.py <scene_id> <take_manifest.json> <out.wav> [--no-murmur]
+  python scripts/soundscape.py <scene_id> <take_manifest.json> <out.wav> [--no-murmur] [--no-bed]
 
 Reads the scene spec (expanded the way the runtime films it: crowds, reactions, acting) and the take manifest's
 camera samples, and writes one stereo track to mix under dialogue and music (`"ambience"` in an ss assemble edit):
@@ -143,13 +143,16 @@ def seen(cam, p):
     return w, max(-1, min(1, pan))
 
 
-def build(scene_id, manifest_path, out, murmur=True):
+def build(scene_id, manifest_path, out, murmur=True, bed=True):
     spec = load_spec(scene_id)
     manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
     seconds = float(manifest.get("duration_out") or manifest["frames"] / 30)
     origin = spec["set"].get("origin", [0, 0, 0])
     rng = np.random.default_rng(zlib.crc32(scene_id.encode()))  # stable across runs (hash() is salted)
-    world = ambience(place_kind(spec), seconds, rng)
+    # The place's bed is filtered noise (cavern air, far waterfalls, rumble) held under the whole video: under a music
+    # bed and a narrator it reads as a constant hiss (owner, 2026-12-01: "almost like white noise ... always there ...
+    # makes it all sound low quality"). --no-bed keeps only the sounds of events.
+    world = ambience(place_kind(spec), seconds, rng) if bed else np.zeros((int(seconds * RATE), 2))
     cams = Camera(manifest.get("camera", []))
     people = [n for n in spec["actors"] if n.startswith("amb_p")]
     n = len(world)
@@ -215,8 +218,8 @@ def build(scene_id, manifest_path, out, murmur=True):
 
 
 if __name__ == "__main__":
-    args = [x for x in sys.argv[1:] if x != "--no-murmur"]
+    args = [x for x in sys.argv[1:] if x not in ("--no-murmur", "--no-bed")]
     if len(args) != 3:
         print(__doc__)
     else:
-        print(build(*args, murmur="--no-murmur" not in sys.argv))
+        print(build(*args, murmur="--no-murmur" not in sys.argv, bed="--no-bed" not in sys.argv))

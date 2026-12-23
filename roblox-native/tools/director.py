@@ -14,6 +14,7 @@ The script is the ordinary `ss dialogue` file. Two kinds of comment lines (which
   #@ mood: comedy               ss make's music bed: comedy, silly, mystery, sad, wholesome, tense, horror, showdown,
                                 awkward, chase, victory (default the house bed); or #@ music: <licensed file>
   #@ murmur: on                 ss make: keep the constant crowd murmur (off by default; reactions always stay)
+  #@ ambience: on               ss make: keep the place's noise bed (cavern air, waterfalls; off by default: it hissed)
   #@ label: Fictional story     ss make: an on-screen label (none by default for an obvious story)
 
   #> kai shoots Floppy at raf                     a hero slug shot (any species; "with shove punch", "nervous";
@@ -26,6 +27,11 @@ The script is the ordinary `ss dialogue` file. Two kinds of comment lines (which
   #> kai shrugs | raf laughs | juno facepalms | mira cheers   (any human move in library.json)
   #> floppy hops
   #> crowd gasps | crowd cheers | crowd laughs | crowd scatters
+  #> floppy hops to kai [slowly] [over 9]   a slug crosses the ground in hops to someone ("over" times the crossing)
+  #> show floppy                    the camera's subject from here (narration that doesn't name who it's about)
+  #@ layout: lineup               kids in a row facing the plaza, each slug opposite the kid it hops to; a slow one at the back
+  #@ instructor: vane             (lineup) the adult running it: in front of the row's left end, facing the kids, taller
+  #@ pen: inferno 2, phosphoro 2  (lineup) slugs waiting at the back that pick nobody, hopping now and then
   #> wide                                         the next shot is a wide (a new place, a group moment)
   #> hold 3                                       hold one shot for 3 s from here (a payoff to watch)
 
@@ -50,7 +56,7 @@ CAST = json.loads((REPO / "config" / "cast.json").read_text(encoding="utf-8"))["
 PLACES = {"plaza": [19, 0, 20], "grove": [120, 0, 10]}
 LOCATIONS = ROOT / "library" / "locations"
 SPECIES = {s.lower(): s for s in ("Floppy", "Inferno", "Aquabeek", "Rammstone", "Tormato", "BoonDoc", "Phosphoro")}
-CHANNELS = {"smiles": {"smile": 1}, "is angry": {"angry": 1}, "reacts": {"react": 1}, "looks up": {"look_up": 1},
+CHANNELS = {"smiles": {"smile": 1}, "sleeps": {"squint": 1}, "wakes": {"squint": 0}, "is angry": {"angry": 1}, "reacts": {"react": 1}, "looks up": {"look_up": 1},
             "squints": {"squint": 0.6}, "smirks": {"smirk": 1}, "leans in": {"lean": 1}, "gasps": {"open": 1}}
 CROWD = {"gasps": "gasp", "cheers": "cheer", "laughs": "laugh", "scatters": "scatter", "points": "point", "flinches": "flinch"}
 SETTING = re.compile(r"^#@\s*(\w+)\s*:\s*(.+?)\s*$")
@@ -152,6 +158,13 @@ def parse_direction(text, names):
     m = re.match(r"^hold ([0-9.]+)$", t)
     if m:
         return {"kind": "hold", "seconds": float(m.group(1))}
+    m = re.match(r"^(\w+) hops to (\w+)(?: (slowly))?(?: over ([0-9.]+))?$", t)
+    if m:  # a slug crossing the ground in hops; "over N" times the whole crossing to N seconds
+        return {"kind": "hopto", "actor": m.group(1), "to": m.group(2), "slow": bool(m.group(3)),
+                "over": float(m.group(4)) if m.group(4) else None}
+    m = re.match(r"^show (\w+)$", t)
+    if m:  # the camera's subject from here, for narration that doesn't name who it's about
+        return {"kind": "show", "actor": m.group(1)}
     m = re.match(r"^(\w+) hops$", t)
     if m:
         return {"kind": "hop", "actor": m.group(1)}
@@ -201,6 +214,78 @@ def stage(names, settings, directions, kinds):
     victims = [d["parsed"]["victim"] for d in shots]
     marks, home = {}, {}
     small = loc not in PLACES
+    if settings.get("layout", "").lower() == "lineup":
+        # "Your slug picks you" (2026-12-01): the kids stand in a row facing the plaza, each slug waits opposite the kid
+        # it will hop to, and a slug that crosses "slowly" starts far at the back. The narrator ends the row.
+        picks = {}
+        for d in directions:  # a slug's pick is its first crossing (a later one, at a rival, isn't where it waits)
+            if d.get("parsed", {}).get("kind") == "hopto":
+                picks.setdefault(d["parsed"]["actor"], d["parsed"])
+        # The adult running the ceremony stands out in front of the row's left end, facing the kids (owner, 2026-12-01:
+        # "an instructor who's got clear authority"), and the pen's slugs wait at the back ("more of each slug").
+        boss = (settings.get("instructor") or "").strip().lower() or None
+        kids = [n for n in names if kinds[n]["kind"] == "human" and n not in (lead, boss)] + [lead]
+        pen = []
+        for part in re.split(r"\s*,\s*", settings.get("pen", "").strip()):
+            m = re.match(r"^(\w+)(?:\s+(\d+))?$", part.lower())
+            if m and m.group(1) in SPECIES:
+                pen += [(f"pen_{m.group(1)}_{i + 1}", SPECIES[m.group(1)]) for i in range(int(m.group(2) or 1))]
+        rng = __import__("random").Random(11)
+        rng.shuffle(pen)  # mixed, not grouped by species
+        # rows of five behind the slugs that pick, staggered, offsets from the row's middle (x) and line (z)
+        pen_at = [(((i % 5) - 2) * 2.6 + (1.3 if (i // 5) % 2 else 0), -10.5 - 2.6 * (i // 5)) for i in range(len(pen))]
+        settings["_pen"] = pen
+        far, near_back = 14.0, 6.0
+        SPACING = 4.4  # wide enough that a close-up of one kid has no neighbour's arm in it
+        if loc in PLACES:
+            # the whole lineup on clean floor: every kid, every landing spot in front of them, the slugs' starts and the
+            # slow one's start far back (the plaza in front of the default centre is crossed by cracks)
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            import floormap
+            o = PLACES[loc]
+
+            def clean(x, z):
+                return floormap.floor_at(o[0] + x, o[2] + z) and floormap.standable(o[0] + x, o[2] + z)
+            best = None
+            for cx in range(-40, 41):
+                for cz in range(-50, 31):
+                    xs = [cx + SPACING * (i - (len(kids) - 1) / 2) for i in range(len(kids))]
+                    pts = [(x, cz + 4) for x in xs] + [(x, cz + 2.2) for x in xs] + [(x, cz + 4 - near_back) for x in xs] \
+                        + [(xs[-1], cz + 4 - far)] + [(cx + dx, cz + 4 + dz) for dx, dz in pen_at] \
+                        + ([(cx, cz + 4 - 8.0)] if boss else [])
+                    if all(clean(x, z) for x, z in pts):
+                        d = math.hypot(cx - centre[0], cz - centre[2])
+                        if best is None or d < best[0]:
+                            best = (d, cx, cz)
+            if best:
+                centre = [float(best[1]), 0.0, float(best[2])]
+        for i, k in enumerate(kids):
+            home[k] = [centre[0] + SPACING * (i - (len(kids) - 1) / 2), 0.0, centre[2] + 4.0]
+        if boss:
+            # centred 8 studs in front of the row, facing it, the pen behind her: the ceremony picture, and every kid
+            # sees her with a head turn under 45 degrees (off at the row's end, the kids turned their heads 74 degrees
+            # to her and their close-ups showed the backs of their heads; her own close-ups were lensed through Juno)
+            home[boss] = [centre[0], 0.0, centre[2] + 4.0 - 8.0]
+        for (n, _), (dx, dz) in zip(pen, pen_at):
+            home[n] = [centre[0] + dx, 0.0, centre[2] + 4.0 + dz]
+        for s in (n for n in names if kinds[n]["kind"] != "human"):
+            p = picks.get(s)
+            x = home[p["to"]][0] if p and p["to"] in home else centre[0]
+            slow = p and (p["slow"] or (p["over"] or 0) >= 5)
+            home[s] = [x, 0.0, centre[2] + 4.0 - (far if slow else near_back)]
+        if loc in PLACES:
+            for n, p in home.items():
+                home[n] = safe_ground(p, PLACES[loc])
+        for n, p in home.items():
+            look = [p[0], 0, p[2] + (-10 if n in kinds and kinds[n]["kind"] == "human" else 10)]
+            if n == boss:
+                look = [centre[0], 0, centre[2] + 4.0]
+            elif n.startswith("pen_"):  # milling about, roughly toward the kids
+                look = [p[0] + rng.uniform(-8, 8), 0, p[2] + 10]
+            marks[f"{n}_m"] = [round(p[0], 2), 0, round(p[2], 2), yaw_to(p, look)]
+        marks["row_m"] = [centre[0], 0, centre[2] + 4.0, 0]
+        marks["centre"] = [centre[0], 0, centre[2], 0]
+        return marks, lead, owners, loc
     near = 2.5 if small else 4.0
     home[lead] = [centre[0], 0.0, centre[2] + (near if not shots else 4.0)]
     others = [n for n in names if n != lead and n not in owners]
@@ -220,12 +305,21 @@ def stage(names, settings, directions, kinds):
             ang = -50 + 100 * i / (len(arc) - 1)
         r = 4.5 if small else 6.0
         home[n] = [centre[0] + r * math.sin(math.radians(ang)), 0.0, centre[2] - r * math.cos(math.radians(ang)) + (0 if not shots else -1)]
-    for slug, owner in owners.items():
-        o = home.get(owner, home[lead])
-        home[slug] = [o[0] + 1.4, 0.0, o[2] - 0.8]
     if loc in PLACES:  # off cracks, pits and ledges (library/floors), nearest safe ground first
         for n, p in home.items():
             home[n] = safe_ground(p, PLACES[loc])
+    # A companion stands clear of its owner's legs and hanging arm (R6: arms out to 2 studs). At 1.4 studs, and snapped to
+    # safe ground on its own, Floppy stood inside Kai's leg (laugh_tax v02, owner 2026-12-01). Placed after the owner is
+    # snapped; the other side if snapping pulls it back in.
+    for slug, owner in owners.items():
+        o = home.get(owner, home[lead])
+        for dx in (2.3, -2.3):
+            p = [o[0] + dx, 0.0, o[2] - 0.6]
+            if loc in PLACES:
+                p = safe_ground(p, PLACES[loc])
+            if math.hypot(p[0] - o[0], p[2] - o[2]) >= 2.0:
+                break
+        home[slug] = p
     for n, p in home.items():
         look_at = home[lead] if n != lead else (home[victims[0]] if victims else centre)
         if n in owners:
@@ -285,11 +379,20 @@ def subject_of(p, names, lead, last):
     return last or lead
 
 
-def plan_shots(phr, names, lead, kinds, forced, holds, crowd_times, total, down=()):
+def plan_shots(phr, names, lead, kinds, forced, holds, crowd_times, total, down=(), shows=(), hoptos=()):
     shots, last_subject, last_key, side = [], None, None, 1
 
     def up(n, t0, t1):
         return not any(v == n and t0 < until and t1 > since for v, since, until in down)
+
+    def shown(t):
+        """A `show X` direction holds the camera on X until the next one (at most 9 s)."""
+        current = None
+        for i, (at, who) in enumerate(shows):
+            end = min(at + 9.0, shows[i + 1][0] if i + 1 < len(shows) else at + 9.0)
+            if at - 0.1 <= t < end:
+                current = who
+        return current
     tight_budget = 0.0
     hold_until = -1.0
     for i, p in enumerate(phr):
@@ -298,17 +401,32 @@ def plan_shots(phr, names, lead, kinds, forced, holds, crowd_times, total, down=
             shots[-1]["duration"] = round(shots[-1]["duration"] + (p["end"] - p["start"]), 3)
             continue
         subj = subject_of(p, names, lead, last_subject)
+        speaking = CAST.get(p["line"]["speaker"], {}).get("actor")
+        if shown(p["start"]) in names and not (speaking and speaking in names):
+            subj = shown(p["start"])
         if not up(subj, p["start"], p["end"]):
             subj = lead
+        # Someone speaking their own line, someone the narration names, or a `show` is who the shot is of; the
+        # reaction rule below only fills narration about nobody in particular (v1 of "your slug picks you" cut away
+        # from Juno's "Knew it." and Raf's "YES! Let's GO!" to Kai).
+        mentioned = any(w.lower().strip(".,!?;:…'\"") in names for w in p["text"].split())
+        explicit = (speaking in names) or mentioned or shown(p["start"]) in names
         dur = max(0.25, p["end"] - p["start"])
         crowd = any(p["start"] <= t < p["end"] for t in crowd_times)
         pause_before = p["words"][0]["start"] - (phr[i - 1]["words"][-1]["end"] if i else 0)
         if i == 0 or any(p["start"] - 0.1 <= t < p["end"] for t in forced) or crowd:
             shot = {"preset": "wide", "target": subj, "size": 4.5, "side": 15 * side, "fov": 46}
-        elif pause_before >= 0.35 and len(names) > 1 and last_subject:
+            goal = next((h["to"] for h in hoptos if h["actor"] == subj and h["time"] <= p["start"] + 0.1), None)
+            if kinds.get(subj, {}).get("kind") != "human" and goal in names:
+                # a wide of a slug crossing toward someone: over that person's shoulder, the slug small across the
+                # ground between them (a slug-sized "wide" was still a close-up)
+                shot = {"preset": "over_shoulder", "from": goal, "target": subj, "fov": 40, "shoulder": side}
+        elif pause_before >= 0.35 and len(names) > 1 and last_subject and not explicit:
             # after a held pause: the reaction, on someone other than the last speaker
-            other = next((n for n in names if n != last_subject and kinds[n]["kind"] == "human"
-                          and up(n, p["start"], p["end"])), subj)
+            # the least-seen person so far, so reactions go round the group (v1 gave Juno five in a row)
+            seen = {n: sum(1 for s in shots if s.get("target") == n) for n in names}
+            pool = [n for n in names if n != last_subject and kinds[n]["kind"] == "human" and up(n, p["start"], p["end"])]
+            other = min(pool, key=lambda n: (seen[n], names.index(n))) if pool else subj
             shot = {"preset": "close_up", "target": other, "size": 1.6, "side": 25 * side, "fov": 36,
                     "tight": "reaction after a pause"}
         elif subj == CAST.get(p["line"]["speaker"], {}).get("actor") and i % 3 == 1:
@@ -358,19 +476,37 @@ def direct(script, manifest, scene_id):
         own_target = next((d["parsed"]["victim"] for d in directions if d["parsed"]["kind"] == "shoot" and d["parsed"]["actor"] == n), None)
         face = ((first_victim or "centre") if n == lead else own_target
                 or (owners.get(n) if n in owners and owners[n] != lead else lead))
+        if settings.get("layout", "").lower() == "lineup":
+            # a row faces the plaza (turned to the lead, close-ups on the kids looked down the row through the
+            # backs of their neighbours' heads: "your slug picks you" v1)
+            face = "centre"
         if n in owners and owners[n] == lead:
             # a companion faces where its owner does: turned to them, its close-up was lensed through their legs
             # (laugh_tax v01, 2026-11-30)
             face = first_victim or "centre"
+        if n == (settings.get("instructor") or "").strip().lower():
+            face = "row"
         a = dict(kinds[n], mark=f"{n}_m", face=face if face in names else (f"{face}_m" if f"{face}_m" in marks else "centre"))
         if a["kind"] == "human":
             a["blaster"] = n in shooters
             loaded = next((d["parsed"]["slug"] for d in directions if d["parsed"]["kind"] == "shoot" and d["parsed"]["actor"] == n), None)
             if loaded:
                 a["loaded"] = loaded
+            if n == (settings.get("instructor") or "").strip().lower():
+                a["scale"] = 1.22  # an adult among the kids
         actors[n] = a
     total = round(dia["duration"] + 1.0, 3)
-    timeline, reactions, forced, holds = [], [], [], []
+    timeline, reactions, forced, holds, shows, hoptos = [], [], [], [], [], []
+    # The pen's slugs: on set but never a shot's subject, each hopping on the spot now and then so the plaza is alive.
+    rng = __import__("random").Random(5)
+    for n, species in settings.get("_pen", []):
+        actors[n] = {"kind": "slug", "species": species, "mark": f"{n}_m"}
+        t = rng.uniform(0.5, 4.0)
+        while t < total - 1:
+            timeline.append({"time": round(t, 3), "actor": n, "action": "hop", "height": rng.choice([0.3, 0.4, 0.5]),
+                             "duration": 0.45})
+            t += rng.uniform(2.5, 6.0)
+    now = {n: marks[f"{n}_m"] for n in actors}  # where each actor is as the directions play (hops move slugs)
     for d in directions:
         p, t = d["parsed"], d["time"]
         if p["kind"] == "shoot":
@@ -409,6 +545,32 @@ def direct(script, manifest, scene_id):
             timeline.append({"time": t, "actor": p["actor"], "action": "gesture", "move": p["move"], "duration": 1.6})
         elif p["kind"] == "hop":
             timeline.append({"time": t, "actor": p["actor"], "action": "hop", "height": 0.4, "duration": 0.45})
+        elif p["kind"] == "hopto":
+            # from where it is now to where they are now ("inferno hops to floppy" after Floppy has crossed to Kai)
+            src, tgt = now[p["actor"]], now[p["to"]]
+            dist = math.hypot(tgt[0] - src[0], tgt[2] - src[2])
+            # stop just in front of them, on safe ground: back along the path until the floor is clean (snapping a
+            # spot on a crack to the nearest clean ground put Floppy on Kai's feet)
+            for stop in (1.8, 2.2, 2.6, 3.0, 3.4, 3.8):
+                k = stop / max(0.1, dist)
+                spot = [round(tgt[0] + (src[0] - tgt[0]) * k, 2), 0, round(tgt[2] + (src[2] - tgt[2]) * k, 2)]
+                if loc not in PLACES or safe_ground(spot, PLACES[loc]) == spot:
+                    break
+            spot = spot[:3] + [yaw_to(spot, tgt)]
+            name = f"{p['actor']}_to_{p['to']}"
+            marks[name] = spot
+            n, air = max(1, round(dist * (1 - k) / 1.3)), 0.42
+            if p["slow"] or (p["over"] or 0) >= 5:
+                # a long crossing is a plod of many small hops, not a few big ones with long waits
+                n = max(n, round((p["over"] or n * 1.0) / 1.0))
+            gap = (max(0.08, (p["over"] - n * air) / max(1, n - 1)) if p["over"]
+                   else 0.5 if p["slow"] else 0.2)
+            timeline.append({"time": t, "actor": p["actor"], "action": "move_to", "mark": name, "gait": "hop",
+                             "hops": n, "hop_time": air, "gap": round(gap, 3)})
+            hoptos.append({"time": t, "actor": p["actor"], "to": p["to"]})
+            now[p["actor"]] = spot
+        elif p["kind"] == "show":
+            shows.append((t, p["actor"]))
         elif p["kind"] == "crowd":
             focus = next((b.get("victim") or b["actor"] for b in reversed(timeline) if b.get("action") == "shoot"), lead)
             reactions.append({"at": t, "kind": p["react"], "focus": focus, "hold": 1.6})
@@ -431,7 +593,20 @@ def direct(script, manifest, scene_id):
             timeline.append({"time": round(at + 0.03, 3), "actor": b["victim"], "action": "face",
                              "target": nxt["actor"] if nxt else lead, "duration": 0.02})
     shots = plan_shots(phrases(lines, total), names, lead, kinds, forced, holds, [r["at"] for r in reactions], total,
-                       down)
+                       down, sorted(shows), hoptos)
+    if settings.get("layout", "").lower() == "lineup":
+        boss = (settings.get("instructor") or "").strip().lower()
+        row_x = marks["row_m"][0]
+        for s in shots:
+            if s.get("preset") != "close_up":
+                continue
+            if s.get("target") == boss:
+                s["max_dist"] = 7.5  # in front of the row: a 13-stud lens would stand among the kids
+            elif kinds.get(s.get("target"), {}).get("kind") == "human" and s.get("target") != boss:
+                # the lens on the side the kid looks to (the instructor, the middle of the row): on the far side it
+                # filmed the back of a head turned to her. Positive side turns the lens to the subject's left (-x).
+                x = marks[f"{s['target']}_m"][0]
+                s["side"] = abs(s.get("side", 18)) * (1 if x > row_x else -1)
     spent = sum(s["duration"] for s in shots)
     if spent < total:
         shots[-1]["duration"] = round(shots[-1]["duration"] + total - spent, 3)
@@ -446,11 +621,15 @@ def direct(script, manifest, scene_id):
             "marks": marks, "actors": actors, "shots": shots, "timeline": sorted(timeline, key=lambda b: b["time"])}
     if crowd != "none" and loc in PLACES:
         c = marks["centre"]
-        groups = ([{"activities": ["ring"], "focus": "centre", "people": 10, "slugs": 3, "radius": 13, "open": [150, 210]}]
+        # a lineup with its instructor and pen spans about 31 studs: the watching ring stands well outside it (at 17 a
+        # watcher stood between the instructor and her close-up camera)
+        ring = 22 if settings.get("layout", "").lower() == "lineup" else 13
+        groups = ([{"activities": ["ring"], "focus": "centre", "people": 12 if ring > 13 else 10, "slugs": 3,
+                    "radius": ring, "open": [150, 210]}]
                   if crowd == "ring" else
                   [{"zone": [c[0] - 14, c[2] - 22, c[0] + 14, c[2] - 12], "people": 6, "slugs": 3,
                     "activities": ["stroll", "chat", "watch"]}])
-        spec["ambient"] = {"seed": 7, "clear": [f"{n}_m" for n in names], "clear_radius": 3, "groups": groups}
+        spec["ambient"] = {"seed": 7, "clear": [f"{n}_m" for n in actors], "clear_radius": 3, "groups": groups}
         if reactions:
             spec["ambient"]["reactions"] = reactions
     warnings = []

@@ -13,6 +13,7 @@ Only use music and SFX you have rights to (see assets\LICENSES.csv). For trendin
 add them in each platform's app instead of baking them in.
 """
 import argparse
+import json
 import subprocess
 from pathlib import Path
 
@@ -39,7 +40,10 @@ def tidy(a):
 def mix(a):
     inputs = ["-i", a.narration]
     count = 1
-    graph = ["[0:a]aresample=48000,asplit=2[voice][key]"]
+    # The mix runs to the video's end (owner, 2026-12-01: "the music cuts off even though the video is still playing"):
+    # amix stops with the voice, so the voice is padded to the video length and the bed fades out on the last frames.
+    pad = f",apad=whole_dur={a.length}" if a.length else ""
+    graph = [f"[0:a]aresample=48000{pad},asplit=2[voice][key]"]
     layers = ["[voice]"]
     if a.music:
         inputs += ["-stream_loop", "-1", "-i", a.music]
@@ -47,8 +51,14 @@ def mix(a):
         # Every bed is levelled to -16 LUFS first, so music_db means the same for any track. Gentle ducking: the old 10:1
         # duck held beds about 13 dB under narration that fills ~90% of an In My World video, inaudible on a phone
         # (owner, 2026-11-26: "I can only hear the narrator"). Measured with music_db -6: about 9 dB under the voice.
-        graph.append(f"[1:a]aresample=48000,loudnorm=I=-16:TP=-2:LRA=11,volume={a.music_db}dB[bed]")
-        graph.append("[bed][key]sidechaincompress=threshold=0.05:ratio=3:attack=20:release=250[ducked]")
+        # The voice sits on a clean bed (owner, 2026-12-01: "doesn't sound like a clean overlay ... some sort of
+        # interface between them"): a 20 ms / 250 ms duck pumped the bed on every syllable. Now the duck rides phrases
+        # (slow attack, long release, gentle ratio) and the bed is carved where speech lives instead.
+        graph.append(f"[1:a]aresample=48000,loudnorm=I=-16:TP=-2:LRA=11,volume={a.music_db}dB,"
+                     "equalizer=f=2500:t=o:w=1.5:g=-4"
+                     + (f",afade=t=out:st={max(a.length - 2.5, 0):.3f}:d=2.5" if a.length else "") + "[bed]")
+        graph.append("[key]highpass=f=90,lowpass=f=5000[keyf]")
+        graph.append("[bed][keyf]sidechaincompress=threshold=0.04:ratio=2:attack=180:release=1400:knee=4[ducked]")
         layers.append("[ducked]")
     else:
         graph.append("[key]anullsink")
@@ -61,9 +71,19 @@ def mix(a):
         graph.append(f"[{count}:a]aresample=48000,volume={db}dB,adelay={ms}|{ms}[sfx{i}]")
         layers.append(f"[sfx{i}]")
         count += 1
-    graph.append(f"{''.join(layers)}amix=inputs={len(layers)}:duration=first:normalize=0,"
-                 "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[out]")
-    run([*inputs, "-filter_complex", ";".join(graph), "-map", "[out]", a.output])
+    graph.append(f"{''.join(layers)}amix=inputs={len(layers)}:duration=first:normalize=0,aresample=48000[out]")
+    raw = Path(a.output).with_name(Path(a.output).stem + "_raw.wav")
+    run([*inputs, "-filter_complex", ";".join(graph), "-map", "[out]", str(raw)])
+    # Loudness to -14 LUFS with one fixed gain (two-pass, linear): single-pass loudnorm rode the gain of the whole mix,
+    # so the bed breathed between lines.
+    probe = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(raw), "-af",
+                            "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
+                           capture_output=True, text=True).stderr
+    m = json.loads(probe[probe.rindex("{"):probe.rindex("}") + 1])
+    run(["-i", str(raw), "-af", f"loudnorm=I=-14:TP=-1.5:LRA=11:linear=true:measured_I={m['input_i']}:"
+         f"measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:"
+         f"offset={m['target_offset']},aresample=48000", a.output])
+    raw.unlink(missing_ok=True)
     print(a.output)
 
 
@@ -85,6 +105,7 @@ def main():
     m.add_argument("--music-db", type=float, default=-6, help="bed gain after levelling to -16 LUFS; -6 sits about 9 dB under the voice")
     m.add_argument("--sfx", nargs="*", help="file@seconds[@dB]")
     m.add_argument("--sfx-db", type=float, default=-6)
+    m.add_argument("--length", type=float, help="video length in seconds: the mix runs to it and the bed fades out at the end")
     a = ap.parse_args()
     Path(a.output).parent.mkdir(parents=True, exist_ok=True)
     {"tidy": tidy, "mix": mix}[a.cmd](a)

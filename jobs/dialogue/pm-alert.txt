@@ -1,0 +1,7 @@
+# The huss alert intro (owner, 2026-12-01): "a Roblox avatar saying 'This is not...' with stuff around it", the huss
+# "in our narrator's voice". v3: one standalone clip reused before any video ("just do a separate clip of just the
+# alarm ... it's going to be the same clip every time"), and a performance with real emotion ("the narrator's voice
+# just seems very dead and flat"). Kai presents it to camera in the narrator's voice (cast ANCHOR), lip-synced.
+ANCHOR (panicked, breathless, cutting in live, outraged and LOUD on "NOT", bouncing the three huss like he can't believe he has to say it): ALERT! This is NOT a huss huss huss video!
+[beat 0.25]
+ANCHOR (suddenly dead serious, slamming it shut, low and firm): Sit down.

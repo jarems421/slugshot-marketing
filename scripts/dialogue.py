@@ -326,11 +326,22 @@ def transcribe(files, texts, model_name):
     import whisper
     model = whisper.load_model(model_name, device="cpu")
     out = []
-    for f, text in zip(files, texts):
-        r = model.transcribe(str(f), word_timestamps=True, fp16=False, initial_prompt=text,
+    def heard(f, prompt):
+        r = model.transcribe(str(f), word_timestamps=True, fp16=False, initial_prompt=prompt,
                              condition_on_previous_text=False, hallucination_silence_threshold=0.3)
-        words = [w for seg in r["segments"] for w in seg.get("words", [])
-                 if w.get("probability", 1) >= 0.15 and seg.get("no_speech_prob", 0) < 0.8]
+        return [w for seg in r["segments"] for w in seg.get("words", [])
+                if w.get("probability", 1) >= 0.15 and seg.get("no_speech_prob", 0) < 0.8]
+
+    for f, text in zip(files, texts):
+        words = heard(f, text)
+        # The prompt can make Whisper skip what it "already has": lobby tour line 8 came back as its last two words,
+        # so every other word got one interpolated time and the captions bunched. Any word short: try unprompted too,
+        # and keep whichever heard more (without overshooting the script).
+        want = len(text.split())
+        if len(words) < want:
+            plain = heard(f, None)
+            if want + 2 >= len(plain) > len(words):
+                words = plain
         words, _ = glossary.fix_words(words)
         out.append(words)
     return out

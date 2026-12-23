@@ -761,6 +761,65 @@
     }
    ],
    "source": "Parody lookalike (owner exception 2026-11-28, risk accepted): clothing templates and meshes from free public Creator Store models, applied by ID at play time (runtime/CastServer); nothing bought or uploaded. Store models: 12322488367 (hair, tinted black); suit colours and armour are ours"
+  },
+  "vane": {
+   "note": "Instructor Vane: crimson shirt with a black jacket, black jeans, black ponytail; an adult (the director scales her 1.22)",
+   "skin": [
+    196,
+    142,
+    105
+   ],
+   "shirt": 133089196017050,
+   "pants": 382537569,
+   "hair": [
+    376527350
+   ],
+   "face_style": "girl",
+   "source": "Free Roblox-made classic clothing and hair from the extras wardrobe (creator Roblox, price 0), applied by ID; nothing bought",
+   "approved": false,
+   "mannerisms": {
+    "note": "drill instructor: stands square, arms folded, points to give orders; barely smiles",
+    "base": {
+     "squint": 0.3
+    },
+    "sway": 0.03,
+    "rest": "arms_crossed",
+    "idle": [
+     [
+      "tilt",
+      1
+     ]
+    ],
+    "gap": [
+     6.0,
+     10.0
+    ],
+    "talk": [
+     [
+      "explain",
+      1
+     ],
+     [
+      "point_emote",
+      1
+     ]
+    ],
+    "talk_rate": 0.45,
+    "listen": [
+     [
+      "nod",
+      1
+     ]
+    ],
+    "listen_rate": 0.2,
+    "after": [
+     [
+      "nod",
+      1
+     ]
+    ],
+    "after_rate": 0.2
+   }
   }
  },
  "human_moves": {

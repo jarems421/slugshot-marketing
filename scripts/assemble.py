@@ -154,7 +154,8 @@ def main():
 
     # 2. Captions from the clean voice (before music is added).
     captions = edit.get("captions")
-    if dialogue:
+    if dialogue and not (captions and captions != "auto" and Path(captions).exists()):
+        # an edit may name its own words file, e.g. without an intro whose card already says the words
         captions = str(Path(edit["dialogue"]).with_name("dialogue.words.json"))
     elif captions == "auto":
         if not voice:
@@ -166,6 +167,10 @@ def main():
     mix = voice
     if voice and (edit.get("music") or edit.get("sfx") or edit.get("ambience")):
         cmd = [PY, "scripts/audio.py", "mix", work / "mix.wav", "--narration", voice]
+        length = sum(float(s["seconds"]) for s in edit["scenes"])
+        if edit.get("end_card", preset["endCard"]):
+            length += 2  # endCardSeconds
+        cmd += ["--length", round(length, 3)]
         if edit.get("music"):
             cmd += ["--music", edit["music"], "--music-db", edit.get("music_db", -6)]
         sfx = [f"{s['src']}@{when(s['at'], dialogue)}" + (f"@{s['db']}" if "db" in s else "") for s in edit.get("sfx", [])]

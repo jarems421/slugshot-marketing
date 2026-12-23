@@ -1,0 +1,45 @@
+{
+ "_about": "made by ss make from jobs/dialogue/slug-picks-you.txt (auto-directed take slug_picks_you_v07)",
+ "concept": "SlugPicksYou",
+ "hook_id": "Auto",
+ "format": "WORLD",
+ "label": "",
+ "language": "en",
+ "dialogue": "out/dialogue/slug-picks-you/dialogue.json",
+ "music": "out/make/slug_picks_you/music.wav",
+ "music_db": -6,
+ "ambience": "out/takes/slug_picks_you_v07_world.wav",
+ "sfx": [],
+ "emphasis": [
+  "Kai",
+  "Vane",
+  "Juno",
+  "Raf",
+  "Inferno",
+  "Floppy",
+  "Mira",
+  "Dex",
+  "Rammstone",
+  "Phosphoro",
+  "Boondoc",
+  "Pen_Inferno_2",
+  "Pen_Inferno_1",
+  "Pen_Phosphoro_1",
+  "Pen_Rammstone_2",
+  "Pen_Phosphoro_2",
+  "Pen_Rammstone_1",
+  "Pen_Boondoc_1",
+  "Pen_Boondoc_2"
+ ],
+ "hook": "",
+ "end_card": false,
+ "scenes": [
+  {
+   "kind": "video",
+   "src": "out/takes/slug_picks_you_v07.mp4",
+   "seconds": 76.433,
+   "fit": "crop",
+   "volume": 0
+  }
+ ]
+}

@@ -49,6 +49,36 @@
         "style": "bright, bubbly storytime narrator, gasping and giggling at her own story, big dramatic emphasis"
       }
     },
+    "GUIDE": {
+      "actor": null,
+      "caption": "#ffffff",
+      "status": "rejected by the owner (2026-12-01: 'the narrator's voice has changed'); the tour uses NARRATOR",
+      "gender": "female",
+      "persona": "Lobby tour guide: warm, unhurried and quietly proud of the place, like a friendly ranger walking you through somewhere she loves.",
+      "gemini": {
+        "voice": "Sulafat",
+        "candidates": [
+          "Sulafat",
+          "Vindemiatrix",
+          "Achernar"
+        ],
+        "style": "warm, calm tour guide speaking softly over chill music, unhurried, a gentle smile in the voice, never salesy"
+      }
+    },
+    "ANCHOR": {
+      "actor": "kai",
+      "caption": "#ffffff",
+      "status": "NARRATOR's own voice on screen (owner, 2026-12-01: the alert intro should be 'a Roblox avatar saying' it, and the huss 'in our narrator's voice')",
+      "gender": "male",
+      "persona": "The narrator, on camera as an emergency-broadcast presenter: the same voice, now delivering the alert straight to the lens.",
+      "gemini": {
+        "voice": "Algieba",
+        "candidates": [
+          "Algieba"
+        ],
+        "style": "The same storyteller voice, now a breathless, genuinely alarmed emergency-broadcast anchor cutting into the programme: urgent and loud, voice rising with real panic and outrage, big emotional swings, hitting the key word like a slammed desk (owner, 2026-12-01: v2 sounded 'very dead and flat ... not emotional enough'); loud but clean, never distorted."
+      }
+    },
     "FLOPPY": {
       "actor": "floppy",
       "caption": "#c8e66a",
@@ -302,6 +332,27 @@
           "Fenrir"
         ],
         "style": "loud, breathless, hyped young guy who just ran in, enthusiastic"
+      }
+    },
+    "VANE": {
+      "actor": "vane",
+      "caption": "#ffb36b",
+      "status": "proposed (2026-12-01, Slug Picks You v3): not yet heard by the owner",
+      "gender": "female",
+      "persona": "Instructor Vane (marketing character): runs the slug-picking ceremony; a drill instructor with total authority; short, loud, flat; never explains a rule twice.",
+      "kokoro": {
+        "voice": "af_sarah",
+        "speed": 1.0,
+        "pitch": 0
+      },
+      "gemini": {
+        "voice": "Gacrux",
+        "candidates": [
+          "Gacrux",
+          "Alnilam",
+          "Kore"
+        ],
+        "style": "a stern adult drill instructor in charge of a crowd of kids: clipped, loud, completely in control, flat when unimpressed"
       }
     },
     "POTENTIAL": {

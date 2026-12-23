@@ -1,0 +1,136 @@
+{
+ "id": "pm_alert",
+ "note": "Huss alert intro v3 (owner, 2026-12-01): one standalone clip reused before any video. Kai presents the alert to camera in the narrator's voice (cast ANCHOR), now with real panic (v2 'very dead and flat'); the broadcast graphics go around him in the edit (jobs/meme/huss-alert.py). Filmed live (Scene.live).",
+ "format": "vertical",
+ "truth": {
+  "mode": "staged_fiction",
+  "source": "staged_runtime",
+  "gameplay_mechanics": "fictional",
+  "match_outcome": "n/a",
+  "label": "Skit"
+ },
+ "dialogue": "out/dialogue/pm-alert/dialogue.json",
+ "set": {
+  "kind": "place",
+  "origin": [
+   19,
+   0,
+   20
+  ],
+  "yaw": 0
+ },
+ "capture": {
+  "ui": "hidden",
+  "sample": 0.5
+ },
+ "acting": false,
+ "marks": {
+  "kai_m": [
+   0,
+   0,
+   -4.5,
+   180
+  ],
+  "cam": [
+   0,
+   4.5,
+   6,
+   0
+  ]
+ },
+ "actors": {
+  "kai": {
+   "kind": "human",
+   "human": "kai",
+   "mark": "kai_m",
+   "face": "cam",
+   "blaster": false
+  }
+ },
+ "shots": [
+  {
+   "preset": "push_in",
+   "target": "kai",
+   "from_size": 2.7,
+   "size": 1.65,
+   "side": 0,
+   "fov": 38,
+   "duration": 5.9
+  }
+ ],
+ "timeline": [
+  {
+   "time": 0.0,
+   "actor": "kai",
+   "action": "express",
+   "set": {
+    "open": 0.8,
+    "angry": 0.4
+   },
+   "ease": 0.08
+  },
+  {
+   "time": 0.02,
+   "actor": "kai",
+   "action": "gesture",
+   "move": "hands_up",
+   "mask": "upper",
+   "duration": 0.85
+  },
+  {
+   "time": 1.15,
+   "actor": "kai",
+   "action": "express",
+   "set": {
+    "angry": 0.9,
+    "open": 0.6
+   },
+   "ease": 0.08
+  },
+  {
+   "time": 1.9,
+   "actor": "kai",
+   "action": "gesture",
+   "move": "head_shake",
+   "mask": "upper"
+  },
+  {
+   "time": 3.7,
+   "actor": "kai",
+   "action": "express",
+   "set": {
+    "angry": 0.2,
+    "open": 0,
+    "squint": 0.7
+   },
+   "ease": 0.12
+  },
+  {
+   "time": 3.9,
+   "actor": "kai",
+   "action": "gesture",
+   "move": "point_emote",
+   "mask": "upper"
+  }
+ ],
+ "fx": [
+  {
+   "type": "shake",
+   "at": 0.02,
+   "duration": 0.45,
+   "amplitude": 0.35
+  },
+  {
+   "type": "shake",
+   "at": 1.2,
+   "duration": 0.3,
+   "amplitude": 0.2
+  },
+  {
+   "type": "shake",
+   "at": 3.91,
+   "duration": 0.35,
+   "amplitude": 0.3
+  }
+ ]
+}

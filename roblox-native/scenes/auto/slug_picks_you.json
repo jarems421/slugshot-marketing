@@ -1,0 +1,2034 @@
+{
+ "id": "slug_picks_you",
+ "note": "auto-directed from jobs/dialogue/slug-picks-you.txt (tools/director.py)",
+ "format": "vertical",
+ "truth": {
+  "mode": "staged_fiction",
+  "source": "staged_runtime",
+  "gameplay_mechanics": "fictional",
+  "match_outcome": "n/a",
+  "label": "Fictional story"
+ },
+ "dialogue": "out/dialogue/slug-picks-you/dialogue.json",
+ "set": {
+  "kind": "place",
+  "origin": [
+   19,
+   0,
+   20
+  ],
+  "yaw": 0
+ },
+ "capture": {
+  "ui": "hidden",
+  "sample": 0.5
+ },
+ "marks": {
+  "juno_m": [
+   -20.8,
+   0,
+   -11.0,
+   0.0
+  ],
+  "raf_m": [
+   -16.4,
+   0,
+   -11.0,
+   0.0
+  ],
+  "mira_m": [
+   -12.0,
+   0,
+   -11.0,
+   0.0
+  ],
+  "dex_m": [
+   -7.6,
+   0,
+   -11.0,
+   0.0
+  ],
+  "kai_m": [
+   -3.2,
+   0,
+   -11.0,
+   0.0
+  ],
+  "vane_m": [
+   -12.0,
+   0,
+   -19.0,
+   180.0
+  ],
+  "pen_inferno_2_m": [
+   -17.2,
+   0,
+   -21.5,
+   153.2
+  ],
+  "pen_inferno_1_m": [
+   -14.6,
+   0,
+   -21.5,
+   181.1
+  ],
+  "pen_phosphoro_1_m": [
+   -12.0,
+   0,
+   -21.5,
+   191.7
+  ],
+  "pen_rammstone_2_m": [
+   -9.4,
+   0,
+   -21.5,
+   205.1
+  ],
+  "pen_phosphoro_2_m": [
+   -6.8,
+   0,
+   -21.5,
+   147.0
+  ],
+  "pen_rammstone_1_m": [
+   -15.9,
+   0,
+   -24.1,
+   162.5
+  ],
+  "pen_boondoc_1_m": [
+   -13.3,
+   0,
+   -24.1,
+   146.8
+  ],
+  "pen_boondoc_2_m": [
+   -10.7,
+   0,
+   -24.1,
+   206.4
+  ],
+  "inferno_m": [
+   -20.8,
+   0,
+   -17.0,
+   180.0
+  ],
+  "floppy_m": [
+   -3.2,
+   0,
+   -17.0,
+   180.0
+  ],
+  "rammstone_m": [
+   -16.4,
+   0,
+   -17.0,
+   180.0
+  ],
+  "phosphoro_m": [
+   -12.0,
+   0,
+   -17.0,
+   180.0
+  ],
+  "boondoc_m": [
+   -7.6,
+   0,
+   -17.0,
+   180.0
+  ],
+  "row_m": [
+   -12.0,
+   0,
+   -11.0,
+   0
+  ],
+  "centre": [
+   -12.0,
+   0,
+   -15.0,
+   0
+  ],
+  "inferno_to_juno": [
+   -20.8,
+   0,
+   -12.8,
+   180.0
+  ],
+  "rammstone_to_raf": [
+   -16.4,
+   0,
+   -12.8,
+   180.0
+  ],
+  "phosphoro_to_mira": [
+   -12.0,
+   0,
+   -12.8,
+   180.0
+  ],
+  "boondoc_to_dex": [
+   -7.6,
+   0,
+   -12.8,
+   180.0
+  ],
+  "floppy_to_kai": [
+   -3.2,
+   0,
+   -12.8,
+   180.0
+  ],
+  "inferno_to_floppy": [
+   -5.0,
+   0,
+   -12.8,
+   270.0
+  ],
+  "floppy_to_inferno": [
+   -3.2,
+   0,
+   -12.8,
+   90.0
+  ]
+ },
+ "actors": {
+  "kai": {
+   "kind": "human",
+   "human": "kai",
+   "mark": "kai_m",
+   "face": "centre",
+   "blaster": false
+  },
+  "vane": {
+   "kind": "human",
+   "human": "vane",
+   "mark": "vane_m",
+   "face": "row_m",
+   "blaster": false,
+   "scale": 1.22
+  },
+  "juno": {
+   "kind": "human",
+   "human": "juno",
+   "mark": "juno_m",
+   "face": "centre",
+   "blaster": false
+  },
+  "raf": {
+   "kind": "human",
+   "human": "raf",
+   "mark": "raf_m",
+   "face": "centre",
+   "blaster": false
+  },
+  "inferno": {
+   "kind": "slug",
+   "species": "Inferno",
+   "mark": "inferno_m",
+   "face": "centre"
+  },
+  "floppy": {
+   "kind": "slug",
+   "species": "Floppy",
+   "mark": "floppy_m",
+   "face": "centre"
+  },
+  "mira": {
+   "kind": "human",
+   "human": "mira",
+   "mark": "mira_m",
+   "face": "centre",
+   "blaster": false
+  },
+  "dex": {
+   "kind": "human",
+   "human": "dex",
+   "mark": "dex_m",
+   "face": "centre",
+   "blaster": false
+  },
+  "rammstone": {
+   "kind": "slug",
+   "species": "Rammstone",
+   "mark": "rammstone_m",
+   "face": "centre"
+  },
+  "phosphoro": {
+   "kind": "slug",
+   "species": "Phosphoro",
+   "mark": "phosphoro_m",
+   "face": "centre"
+  },
+  "boondoc": {
+   "kind": "slug",
+   "species": "BoonDoc",
+   "mark": "boondoc_m",
+   "face": "centre"
+  },
+  "pen_inferno_2": {
+   "kind": "slug",
+   "species": "Inferno",
+   "mark": "pen_inferno_2_m"
+  },
+  "pen_inferno_1": {
+   "kind": "slug",
+   "species": "Inferno",
+   "mark": "pen_inferno_1_m"
+  },
+  "pen_phosphoro_1": {
+   "kind": "slug",
+   "species": "Phosphoro",
+   "mark": "pen_phosphoro_1_m"
+  },
+  "pen_rammstone_2": {
+   "kind": "slug",
+   "species": "Rammstone",
+   "mark": "pen_rammstone_2_m"
+  },
+  "pen_phosphoro_2": {
+   "kind": "slug",
+   "species": "Phosphoro",
+   "mark": "pen_phosphoro_2_m"
+  },
+  "pen_rammstone_1": {
+   "kind": "slug",
+   "species": "Rammstone",
+   "mark": "pen_rammstone_1_m"
+  },
+  "pen_boondoc_1": {
+   "kind": "slug",
+   "species": "BoonDoc",
+   "mark": "pen_boondoc_1_m"
+  },
+  "pen_boondoc_2": {
+   "kind": "slug",
+   "species": "BoonDoc",
+   "mark": "pen_boondoc_2_m"
+  }
+ },
+ "shots": [
+  {
+   "preset": "wide",
+   "target": "kai",
+   "size": 4.5,
+   "side": 15,
+   "fov": 46,
+   "duration": 0.9,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "kai",
+   "size": 2.4,
+   "side": 20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.46,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "vane",
+   "size": 1.6,
+   "side": 25,
+   "fov": 36,
+   "tight": "reaction after a pause",
+   "duration": 1.76,
+   "solid_extras": true,
+   "max_dist": 7.5
+  },
+  {
+   "preset": "close_up",
+   "target": "juno",
+   "size": 1.6,
+   "side": -25,
+   "fov": 36,
+   "tight": "reaction after a pause",
+   "duration": 1.912,
+   "solid_extras": true
+  },
+  {
+   "preset": "wide",
+   "target": "kai",
+   "size": 4.5,
+   "side": 15,
+   "fov": 46,
+   "duration": 0.76,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "vane",
+   "size": 2.4,
+   "side": -20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.36,
+   "solid_extras": true,
+   "max_dist": 7.5
+  },
+  {
+   "preset": "close_up",
+   "target": "vane",
+   "size": 3.0,
+   "side": -20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.201,
+   "solid_extras": true,
+   "max_dist": 7.5
+  },
+  {
+   "preset": "close_up",
+   "target": "vane",
+   "size": 1.6,
+   "side": -22,
+   "fov": 36,
+   "tight": "speaker's face on their own line",
+   "duration": 0.86,
+   "solid_extras": true,
+   "max_dist": 7.5
+  },
+  {
+   "preset": "close_up",
+   "target": "vane",
+   "size": 2.4,
+   "side": 20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.98,
+   "solid_extras": true,
+   "max_dist": 7.5
+  },
+  {
+   "preset": "close_up",
+   "target": "vane",
+   "size": 3.0,
+   "side": 20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.04,
+   "solid_extras": true,
+   "max_dist": 7.5
+  },
+  {
+   "preset": "close_up",
+   "target": "vane",
+   "size": 1.6,
+   "side": 22,
+   "fov": 36,
+   "tight": "speaker's face on their own line",
+   "duration": 0.9,
+   "solid_extras": true,
+   "max_dist": 7.5
+  },
+  {
+   "preset": "close_up",
+   "target": "vane",
+   "size": 2.4,
+   "side": -20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 2.811,
+   "solid_extras": true,
+   "max_dist": 7.5
+  },
+  {
+   "preset": "close_up",
+   "target": "inferno",
+   "size": 3.2,
+   "side": 20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 2.347,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "juno",
+   "size": 1.6,
+   "side": -22,
+   "fov": 36,
+   "tight": "speaker's face on their own line",
+   "duration": 0.954,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "rammstone",
+   "size": 3.2,
+   "side": 20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.399,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "raf",
+   "size": 2.4,
+   "side": -20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.19,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "rammstone",
+   "size": 3.2,
+   "side": 20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.44,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "rammstone",
+   "size": 4.0,
+   "side": 20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.132,
+   "solid_extras": true
+  },
+  {
+   "preset": "over_shoulder",
+   "from": "raf",
+   "target": "rammstone",
+   "fov": 40,
+   "shoulder": 1,
+   "duration": 1.26,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "rammstone",
+   "size": 3.2,
+   "side": -20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.84,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "rammstone",
+   "size": 4.0,
+   "side": -20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.06,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "kai",
+   "size": 2.4,
+   "side": 20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.873,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "floppy",
+   "size": 3.2,
+   "side": 20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.54,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "floppy",
+   "size": 4.0,
+   "side": 20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.115,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "floppy",
+   "size": 3.2,
+   "side": 20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 0.98,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "floppy",
+   "size": 4.0,
+   "side": 20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.08,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "floppy",
+   "size": 3.2,
+   "side": 20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.06,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "floppy",
+   "size": 4.0,
+   "side": 20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.06,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "floppy",
+   "size": 3.2,
+   "side": 20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.513,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "vane",
+   "size": 2.4,
+   "side": -20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 3.398,
+   "solid_extras": true,
+   "max_dist": 7.5
+  },
+  {
+   "preset": "wide",
+   "target": "vane",
+   "size": 4.5,
+   "side": 15,
+   "fov": 46,
+   "duration": 1.54,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "vane",
+   "size": 2.4,
+   "side": -20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 2.318,
+   "solid_extras": true,
+   "max_dist": 7.5
+  },
+  {
+   "preset": "close_up",
+   "target": "inferno",
+   "size": 3.2,
+   "side": 20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 2.109,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "vane",
+   "size": 2.4,
+   "side": -20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.208,
+   "solid_extras": true,
+   "max_dist": 7.5
+  },
+  {
+   "preset": "close_up",
+   "target": "mira",
+   "size": 1.6,
+   "side": -25,
+   "fov": 36,
+   "tight": "reaction after a pause",
+   "duration": 1.52,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "dex",
+   "size": 1.6,
+   "side": 25,
+   "fov": 36,
+   "tight": "reaction after a pause",
+   "duration": 1.309,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "juno",
+   "size": 2.4,
+   "side": -20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 2.408,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "vane",
+   "size": 1.6,
+   "side": -22,
+   "fov": 36,
+   "tight": "speaker's face on their own line",
+   "duration": 2.486,
+   "solid_extras": true,
+   "max_dist": 7.5
+  },
+  {
+   "preset": "close_up",
+   "target": "floppy",
+   "size": 3.2,
+   "side": 20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.78,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "floppy",
+   "size": 4.0,
+   "side": 20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.12,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "floppy",
+   "size": 3.2,
+   "side": 20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.232,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "inferno",
+   "size": 3.2,
+   "side": -20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.017,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "vane",
+   "size": 2.4,
+   "side": 20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.52,
+   "solid_extras": true,
+   "max_dist": 7.5
+  },
+  {
+   "preset": "close_up",
+   "target": "vane",
+   "size": 1.6,
+   "side": -22,
+   "fov": 36,
+   "tight": "speaker's face on their own line",
+   "duration": 1.449,
+   "solid_extras": true,
+   "max_dist": 7.5
+  },
+  {
+   "preset": "close_up",
+   "target": "floppy",
+   "size": 3.2,
+   "side": 20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.74,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "kai",
+   "size": 2.4,
+   "side": 20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.12,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "kai",
+   "size": 3.0,
+   "side": 20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.48,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "kai",
+   "size": 2.4,
+   "side": 20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.666,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "floppy",
+   "size": 3.2,
+   "side": 20,
+   "fov": 38,
+   "headroom": 0.1,
+   "duration": 1.24,
+   "solid_extras": true
+  },
+  {
+   "preset": "close_up",
+   "target": "floppy",
+   "size": 1.6,
+   "side": -22,
+   "fov": 36,
+   "tight": "speaker's face on their own line",
+   "duration": 2.962,
+   "solid_extras": true
+  }
+ ],
+ "timeline": [
+  {
+   "time": 0.626,
+   "actor": "pen_boondoc_2",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 1.513,
+   "actor": "pen_inferno_1",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 1.572,
+   "actor": "pen_rammstone_2",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 1.752,
+   "actor": "pen_phosphoro_1",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 2.16,
+   "actor": "pen_rammstone_1",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 2.209,
+   "actor": "pen_phosphoro_2",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 2.436,
+   "actor": "pen_boondoc_1",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 2.68,
+   "actor": "pen_inferno_2",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 4.181,
+   "actor": "pen_boondoc_2",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 4.315,
+   "actor": "pen_phosphoro_1",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 5.801,
+   "actor": "pen_rammstone_1",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 5.821,
+   "actor": "pen_phosphoro_2",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 5.884,
+   "actor": "pen_boondoc_1",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 5.9,
+   "actor": "pen_inferno_1",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 6.265,
+   "actor": "pen_rammstone_2",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 6.435,
+   "actor": "pen_inferno_2",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 8.097,
+   "actor": "pen_phosphoro_1",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 8.589,
+   "actor": "pen_boondoc_2",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 9.068,
+   "actor": "pen_boondoc_1",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 9.339,
+   "actor": "pen_phosphoro_2",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 9.921,
+   "actor": "pen_rammstone_1",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 10.59,
+   "actor": "pen_inferno_1",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 11.178,
+   "actor": "pen_rammstone_2",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 12.234,
+   "actor": "pen_inferno_2",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 13.112,
+   "actor": "pen_boondoc_1",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 13.541,
+   "actor": "pen_phosphoro_1",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 14.243,
+   "actor": "pen_rammstone_2",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 14.418,
+   "actor": "pen_boondoc_2",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 14.687,
+   "actor": "pen_rammstone_1",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 14.996,
+   "actor": "pen_phosphoro_2",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 16.205,
+   "actor": "pen_phosphoro_1",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 16.245,
+   "actor": "pen_boondoc_1",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 16.383,
+   "actor": "pen_inferno_1",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 17.016,
+   "actor": "pen_inferno_2",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 17.024,
+   "actor": "inferno",
+   "action": "move_to",
+   "mark": "inferno_to_juno",
+   "gait": "hop",
+   "hops": 3,
+   "hop_time": 0.42,
+   "gap": 0.08
+  },
+  {
+   "time": 17.026,
+   "actor": "pen_rammstone_2",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 18.405,
+   "actor": "pen_rammstone_1",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 18.815,
+   "actor": "pen_phosphoro_2",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 19.376,
+   "actor": "pen_boondoc_1",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 19.572,
+   "actor": "pen_inferno_1",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 19.617,
+   "actor": "pen_inferno_2",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 20.272,
+   "actor": "pen_boondoc_2",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 20.325,
+   "actor": "rammstone",
+   "action": "move_to",
+   "mark": "rammstone_to_raf",
+   "gait": "hop",
+   "hops": 3,
+   "hop_time": 0.42,
+   "gap": 0.08
+  },
+  {
+   "time": 20.887,
+   "actor": "pen_phosphoro_1",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 21.394,
+   "actor": "pen_rammstone_2",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 22.023,
+   "actor": "pen_boondoc_1",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 22.114,
+   "actor": "pen_rammstone_1",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 22.914,
+   "actor": "phosphoro",
+   "action": "move_to",
+   "mark": "phosphoro_to_mira",
+   "gait": "hop",
+   "hops": 3,
+   "hop_time": 0.42,
+   "gap": 0.08
+  },
+  {
+   "time": 23.118,
+   "actor": "pen_inferno_1",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 23.514,
+   "actor": "boondoc",
+   "action": "move_to",
+   "mark": "boondoc_to_dex",
+   "gait": "hop",
+   "hops": 3,
+   "hop_time": 0.42,
+   "gap": 0.08
+  },
+  {
+   "time": 23.804,
+   "actor": "pen_phosphoro_1",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 24.005,
+   "actor": "pen_rammstone_2",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 24.239,
+   "actor": "pen_boondoc_2",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 24.674,
+   "actor": "pen_phosphoro_2",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 24.833,
+   "actor": "pen_inferno_2",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 25.839,
+   "actor": "pen_rammstone_1",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 27.07,
+   "actor": "pen_inferno_1",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 27.952,
+   "actor": "pen_boondoc_1",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 28.584,
+   "actor": "pen_rammstone_2",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 28.987,
+   "actor": "pen_boondoc_2",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 29.558,
+   "actor": "pen_phosphoro_1",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 29.605,
+   "actor": "pen_inferno_2",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 30.454,
+   "actor": "pen_phosphoro_2",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 30.494,
+   "actor": "pen_inferno_1",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 30.642,
+   "actor": "pen_boondoc_1",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 31.384,
+   "actor": "pen_rammstone_1",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 31.519,
+   "actor": "kai",
+   "action": "gesture",
+   "move": "sad",
+   "duration": 1.6
+  },
+  {
+   "time": 31.519,
+   "actor": "floppy",
+   "action": "express",
+   "set": {
+    "squint": 1
+   },
+   "ease": 0.25
+  },
+  {
+   "time": 32.501,
+   "actor": "pen_inferno_2",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 32.679,
+   "actor": "pen_rammstone_2",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 33.123,
+   "actor": "pen_boondoc_2",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 33.263,
+   "actor": "pen_phosphoro_1",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 33.53,
+   "actor": "pen_boondoc_1",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 33.585,
+   "actor": "pen_phosphoro_2",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 34.048,
+   "actor": "pen_inferno_1",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 34.174,
+   "actor": "floppy",
+   "action": "express",
+   "set": {
+    "squint": 0
+   },
+   "ease": 0.25
+  },
+  {
+   "time": 34.174,
+   "actor": "floppy",
+   "action": "move_to",
+   "mark": "floppy_to_kai",
+   "gait": "hop",
+   "hops": 3,
+   "hop_time": 0.42,
+   "gap": 0.57
+  },
+  {
+   "time": 35.458,
+   "actor": "pen_rammstone_1",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 35.688,
+   "actor": "pen_rammstone_2",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 37.038,
+   "actor": "pen_phosphoro_2",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 37.709,
+   "actor": "pen_boondoc_2",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 37.719,
+   "actor": "pen_boondoc_1",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 38.04,
+   "actor": "pen_inferno_2",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 38.303,
+   "actor": "pen_rammstone_2",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 38.6,
+   "actor": "pen_inferno_1",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 38.888,
+   "actor": "pen_phosphoro_1",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 39.867,
+   "actor": "floppy",
+   "action": "express",
+   "set": {
+    "squint": 1
+   },
+   "ease": 0.25
+  },
+  {
+   "time": 40.344,
+   "actor": "pen_boondoc_1",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 41.306,
+   "actor": "pen_rammstone_1",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 41.879,
+   "actor": "pen_boondoc_2",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 41.973,
+   "actor": "pen_rammstone_2",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 42.443,
+   "actor": "pen_inferno_2",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 42.574,
+   "actor": "pen_phosphoro_2",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 43.265,
+   "actor": "inferno",
+   "action": "move_to",
+   "mark": "inferno_to_floppy",
+   "gait": "hop",
+   "hops": 12,
+   "hop_time": 0.42,
+   "gap": 0.08
+  },
+  {
+   "time": 43.473,
+   "actor": "pen_inferno_1",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 44.073,
+   "actor": "pen_boondoc_1",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 44.102,
+   "actor": "pen_phosphoro_1",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 44.303,
+   "actor": "pen_rammstone_1",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 44.93,
+   "actor": "pen_rammstone_2",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 45.295,
+   "actor": "pen_phosphoro_2",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 45.816,
+   "actor": "pen_inferno_2",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 46.204,
+   "actor": "pen_inferno_1",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 47.498,
+   "actor": "pen_rammstone_1",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 47.767,
+   "actor": "pen_boondoc_2",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 48.666,
+   "actor": "pen_phosphoro_1",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 48.714,
+   "actor": "pen_boondoc_1",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 49.075,
+   "actor": "pen_inferno_2",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 49.404,
+   "actor": "pen_rammstone_2",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 50.226,
+   "actor": "pen_phosphoro_2",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 50.44,
+   "actor": "juno",
+   "action": "express",
+   "set": {
+    "angry": 1
+   },
+   "ease": 0.25
+  },
+  {
+   "time": 50.585,
+   "actor": "pen_boondoc_2",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 51.569,
+   "actor": "pen_inferno_1",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 51.929,
+   "actor": "pen_boondoc_1",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 52.212,
+   "actor": "pen_inferno_2",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 52.846,
+   "actor": "pen_phosphoro_2",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 53.088,
+   "actor": "pen_boondoc_2",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 53.279,
+   "actor": "pen_rammstone_1",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 54.11,
+   "actor": "pen_rammstone_2",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 54.175,
+   "actor": "pen_phosphoro_1",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 55.271,
+   "actor": "pen_inferno_2",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 56.506,
+   "actor": "pen_inferno_1",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 56.618,
+   "actor": "pen_phosphoro_2",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 56.729,
+   "actor": "pen_boondoc_2",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 56.769,
+   "actor": "pen_rammstone_1",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 56.983,
+   "actor": "pen_rammstone_2",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 57.59,
+   "actor": "pen_boondoc_1",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 58.163,
+   "actor": "kai",
+   "action": "express",
+   "set": {
+    "smile": 1
+   },
+   "ease": 0.25
+  },
+  {
+   "time": 58.163,
+   "actor": "floppy",
+   "action": "express",
+   "set": {
+    "squint": 0
+   },
+   "ease": 0.25
+  },
+  {
+   "time": 58.191,
+   "actor": "pen_phosphoro_1",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 58.256,
+   "actor": "pen_inferno_2",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 59.563,
+   "actor": "floppy",
+   "action": "move_to",
+   "mark": "floppy_to_inferno",
+   "gait": "hop",
+   "hops": 1,
+   "hop_time": 0.42,
+   "gap": 0.08
+  },
+  {
+   "time": 60.69,
+   "actor": "pen_inferno_1",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 60.789,
+   "actor": "pen_rammstone_2",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 61.117,
+   "actor": "pen_boondoc_2",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 61.317,
+   "actor": "pen_boondoc_1",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 61.421,
+   "actor": "pen_phosphoro_1",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 61.457,
+   "actor": "pen_phosphoro_2",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 61.788,
+   "actor": "pen_rammstone_1",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 62.295,
+   "actor": "inferno",
+   "action": "express",
+   "set": {
+    "react": 1
+   },
+   "ease": 0.25
+  },
+  {
+   "time": 62.313,
+   "actor": "pen_inferno_2",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 63.807,
+   "actor": "pen_inferno_1",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 64.819,
+   "actor": "pen_inferno_2",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 64.884,
+   "actor": "pen_phosphoro_2",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 65.746,
+   "actor": "pen_rammstone_1",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 65.82,
+   "actor": "pen_boondoc_2",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 66.058,
+   "actor": "pen_phosphoro_1",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 66.245,
+   "actor": "pen_rammstone_2",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 66.281,
+   "actor": "kai",
+   "action": "gesture",
+   "move": "sad",
+   "duration": 1.6
+  },
+  {
+   "time": 66.813,
+   "actor": "pen_boondoc_1",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 68.052,
+   "actor": "pen_inferno_2",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 69.24,
+   "actor": "pen_rammstone_2",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 69.636,
+   "actor": "pen_boondoc_2",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 69.72,
+   "actor": "pen_inferno_1",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 69.748,
+   "actor": "pen_phosphoro_1",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 69.89,
+   "actor": "pen_phosphoro_2",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 70.977,
+   "actor": "pen_rammstone_1",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 71.724,
+   "actor": "pen_boondoc_1",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 73.913,
+   "actor": "pen_inferno_2",
+   "action": "hop",
+   "height": 0.3,
+   "duration": 0.45
+  },
+  {
+   "time": 74.156,
+   "actor": "pen_phosphoro_1",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  },
+  {
+   "time": 74.664,
+   "actor": "pen_phosphoro_2",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 74.722,
+   "actor": "pen_rammstone_2",
+   "action": "hop",
+   "height": 0.5,
+   "duration": 0.45
+  },
+  {
+   "time": 75.285,
+   "actor": "pen_rammstone_1",
+   "action": "hop",
+   "height": 0.4,
+   "duration": 0.45
+  }
+ ],
+ "ambient": {
+  "seed": 7,
+  "clear": [
+   "kai_m",
+   "vane_m",
+   "juno_m",
+   "raf_m",
+   "inferno_m",
+   "floppy_m",
+   "mira_m",
+   "dex_m",
+   "rammstone_m",
+   "phosphoro_m",
+   "boondoc_m",
+   "pen_inferno_2_m",
+   "pen_inferno_1_m",
+   "pen_phosphoro_1_m",
+   "pen_rammstone_2_m",
+   "pen_phosphoro_2_m",
+   "pen_rammstone_1_m",
+   "pen_boondoc_1_m",
+   "pen_boondoc_2_m"
+  ],
+  "clear_radius": 3,
+  "groups": [
+   {
+    "activities": [
+     "ring"
+    ],
+    "focus": "centre",
+    "people": 12,
+    "slugs": 3,
+    "radius": 22,
+    "open": [
+     150,
+     210
+    ]
+   }
+  ]
+ }
+}

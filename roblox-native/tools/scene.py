@@ -25,7 +25,7 @@ MECHANICS = {"real", "none", "fictional"}
 OUTCOMES = {"organic", "scripted", "n/a"}
 PRESETS = {"static_wide", "two_shot", "orbit_reveal", "dolly_in", "slug_low_angle", "reaction_closeup",
            "follow", "snap_zoom", "whip_pan", "close_up", "push_in", "over_shoulder", "slug_shot", "slug_cam", "split",
-           "medium", "wide", "hero_aim", "hero_follow", "hero_impact"}
+           "medium", "wide", "hero_aim", "hero_follow", "hero_impact", "glide", "path"}
 SHOT_CAMERAS = {"slug_cam", "slug_shot", "hero_aim", "hero_follow", "hero_impact"}  # `target` is the shooter
 FX = {"flash", "shake"}
 CLOCKS = {"scene", "output"}
@@ -222,9 +222,22 @@ def validate(spec):
             e.append(f"shot {i}: unknown preset {s.get('preset')}")
         if not s.get("duration") or s["duration"] <= 0:
             e.append(f"shot {i}: needs a positive duration")
-        for key in ("target", "from", "to"):
+        for key in ("target", "from", "to", "look", "look_from", "look_to"):
             if key in s and isinstance(s[key], str) and s[key] not in named:  # orbit_reveal's from/to are degrees
                 e.append(f"shot {i}: {key} {s[key]} is not an actor or mark")
+        if s.get("preset") == "glide" and not (s.get("from") and s.get("to") and (s.get("look") or s.get("look_from"))):
+            e.append(f"shot {i}: a glide needs from, to and look (or look_from/look_to) marks")
+        if s.get("preset") == "path":
+            ways = s.get("path") or []
+            if len(ways) < 2:
+                e.append(f"shot {i}: a path needs at least two waypoints")
+            times = [w.get("at") for w in ways]
+            if any(not isinstance(t, (int, float)) for t in times) or times != sorted(set(times)):
+                e.append(f"shot {i}: path waypoint times must be numbers, strictly increasing")
+            for w in ways:
+                for key in ("pos", "look"):
+                    if w.get(key) not in named:
+                        e.append(f"shot {i}: path {key} {w.get(key)} is not a mark")
         for name in s.get("targets", []):
             if name not in named:
                 e.append(f"shot {i}: target {name} is not an actor or mark")

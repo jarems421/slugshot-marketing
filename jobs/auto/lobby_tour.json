@@ -1,0 +1,32 @@
+{
+ "_about": "lobby tour v4 (owner, 2026-12-01): scene roblox-native/scenes/tour/lobby_tour.json (make_lobby_tour.py) filmed live as take lobby_tour_v05: a drone orbit of the whole lobby up into the Sky Well, each portal in full with its spiral, slugs hopping behind the grove lineup; one-word captions; music runs to the last frame",
+ "concept": "LobbyTour",
+ "hook_id": "Guide",
+ "format": "PROMO",
+ "label": "",
+ "language": "en",
+ "dialogue": "out/dialogue/lobby-tour/dialogue.json",
+ "music": "out/make/lobby_tour/music.wav",
+ "music_db": -4,
+ "sfx": [],
+ "emphasis": [
+  "Sky Well",
+  "Maelstrom",
+  "Training",
+  "arena",
+  "Veylume",
+  "Slugworks",
+  "Slug Grove"
+ ],
+ "hook": "",
+ "end_card": false,
+ "scenes": [
+  {
+   "kind": "video",
+   "src": "out/takes/lobby_tour_v05.mp4",
+   "seconds": 94.843,
+   "fit": "crop",
+   "volume": 0
+  }
+ ]
+}
